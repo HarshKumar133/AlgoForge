@@ -1,13 +1,9 @@
-[00:00:01.355] Server  LOG     
-[00:00:01.355] Server  LOG       We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
-[00:00:01.356] Server  LOG       The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
-
-[00:00:01.356] Server  LOG       	- include was updated to add '.next/types/**/*.ts'
-[00:00:01.356] Server  LOG       	- include was updated to add '.next/dev/types/**/*.ts'
-[00:00:01.356] Server  LOG     
-[00:00:01.356] Server  LOG       The following mandatory changes were made to your tsconfig.json:
-
-[00:00:01.356] Server  LOG       	- jsx was set to react-jsx (next.js uses the React automatic runtime)
-[00:00:01.356] Server  LOG     
-[00:00:01.410] Server  LOG     ✓ Ready in 1259ms
-[00:00:23.287] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:00.411] Server  LOG     ✓ Ready in 266ms
+[00:00:05.968] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:24.398] Server  WARN    Error: Route "/problems/[slug]" used `params.slug`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+[00:04:04.817] Server  WARN    Error: Route "/learn/[slug]" used `params.slug`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+[00:04:19.987] Server  WARN    Error: Route "/problems/[slug]" used `params.slug`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+[00:04:38.130] Server  WARN    Error: Route "/problems/[slug]" used `params.slug`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+[00:08:44.778] Server  LOG     ✓ Compiled in 24ms
+[00:08:49.143] Server  LOG     ✓ Compiled in 16ms
+[00:08:59.649] Server  LOG     ✓ Compiled in 15ms

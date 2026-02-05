@@ -253,28 +253,73 @@ const lessonPlaylists = [
 ];
 const problems = [
     {
+        slug: "skyline-hikes",
         title: "Skyline Hikes",
         difficulty: "Medium",
         tag: "Two Pointers",
-        time: "20 min"
+        time: "20 min",
+        summary: "Pick two ridge camps so the valley area between them is maximized.",
+        statement: "You are given the heights of ridges along a trail. Choose two different indices i < j. The score is min(height[i], height[j]) * (j - i). Return the maximum possible score.",
+        inputFormat: "The first line contains n. The second line contains n space-separated integers for the ridge heights.",
+        outputFormat: "Output a single integer: the maximum score.",
+        constraints: [
+            "1 <= n <= 200000",
+            "0 <= height[i] <= 1e9"
+        ],
+        sampleInput: "9\n1 8 6 2 5 4 8 3 7",
+        sampleOutput: "49"
     },
     {
+        slug: "budget-relay",
         title: "Budget Relay",
         difficulty: "Easy",
         tag: "Prefix Sum",
-        time: "15 min"
+        time: "15 min",
+        summary: "Find the shortest streak of days that hits a target spend.",
+        statement: "You are given daily costs and a target T. Find the minimum length of a contiguous segment whose sum is at least T. Return 0 if no such segment exists.",
+        inputFormat: "The first line contains n and T. The second line contains n space-separated integers.",
+        outputFormat: "Output a single integer: the length of the shortest segment, or 0 if impossible.",
+        constraints: [
+            "1 <= n <= 200000",
+            "1 <= T <= 1e9",
+            "0 <= costs[i] <= 1e9"
+        ],
+        sampleInput: "6 11\n1 2 3 4 5 1",
+        sampleOutput: "3"
     },
     {
+        slug: "signal-relay",
         title: "Signal Relay",
         difficulty: "Hard",
         tag: "Graph",
-        time: "45 min"
+        time: "45 min",
+        summary: "Broadcast from a source node and compute hop counts to every station.",
+        statement: "Given a directed graph and a starting node s, compute the minimum number of edges needed to reach every node. Output -1 for nodes that cannot be reached.",
+        inputFormat: "The first line contains n, m, and s. The next m lines each contain two integers u v representing a directed edge u -> v.",
+        outputFormat: "Output n space-separated integers. The i-th integer is the minimum number of edges from s to i, or -1 if unreachable.",
+        constraints: [
+            "1 <= n <= 200000",
+            "0 <= m <= 300000"
+        ],
+        sampleInput: "5 5 1\n1 2\n1 3\n3 4\n2 4\n4 5",
+        sampleOutput: "0 1 1 2 3"
     },
     {
+        slug: "time-capsule",
         title: "Time Capsule",
         difficulty: "Medium",
         tag: "Dynamic Programming",
-        time: "35 min"
+        time: "35 min",
+        summary: "Pick non-adjacent artifacts to maximize total value.",
+        statement: "You are given values of artifacts laid out in a line. You may collect any artifacts as long as you never take two adjacent ones. Return the maximum total value you can collect.",
+        inputFormat: "The first line contains n. The second line contains n space-separated integers.",
+        outputFormat: "Output a single integer: the maximum total value.",
+        constraints: [
+            "1 <= n <= 200000",
+            "0 <= value[i] <= 1e9"
+        ],
+        sampleInput: "6\n2 7 9 3 1 4",
+        sampleOutput: "15"
     }
 ];
 const events = [
@@ -367,9 +412,11 @@ __turbopack_context__.s([
     ()=>ProblemsPage
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/app-dir/link.react-server.js [app-rsc] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Badge$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/Badge.tsx [app-rsc] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Button$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/Button.tsx [app-rsc] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$data$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/data.ts [app-rsc] (ecmascript)");
+;
 ;
 ;
 ;
@@ -388,7 +435,7 @@ function ProblemsPage() {
                                 label: "Problem Bank"
                             }, void 0, false, {
                                 fileName: "[project]/src/app/problems/page.tsx",
-                                lineNumber: 10,
+                                lineNumber: 11,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -396,7 +443,7 @@ function ProblemsPage() {
                                 children: "Daily drills built from real interviews."
                             }, void 0, false, {
                                 fileName: "[project]/src/app/problems/page.tsx",
-                                lineNumber: 11,
+                                lineNumber: 12,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -404,13 +451,13 @@ function ProblemsPage() {
                                 children: "Each problem includes multi-language solutions, trace replays, and structured hints."
                             }, void 0, false, {
                                 fileName: "[project]/src/app/problems/page.tsx",
-                                lineNumber: 12,
+                                lineNumber: 13,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/problems/page.tsx",
-                        lineNumber: 9,
+                        lineNumber: 10,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Button$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["Button"], {
@@ -419,13 +466,13 @@ function ProblemsPage() {
                         variant: "primary"
                     }, void 0, false, {
                         fileName: "[project]/src/app/problems/page.tsx",
-                        lineNumber: 16,
+                        lineNumber: 17,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/app/problems/page.tsx",
-                lineNumber: 8,
+                lineNumber: 9,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -443,7 +490,7 @@ function ProblemsPage() {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/problems/page.tsx",
-                                        lineNumber: 25,
+                                        lineNumber: 26,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -451,7 +498,15 @@ function ProblemsPage() {
                                         children: problem.title
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/problems/page.tsx",
-                                        lineNumber: 28,
+                                        lineNumber: 29,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                        className: "mt-2 text-sm text-white/70",
+                                        children: problem.summary
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/app/problems/page.tsx",
+                                        lineNumber: 30,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -462,7 +517,7 @@ function ProblemsPage() {
                                                 children: problem.tag
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/problems/page.tsx",
-                                                lineNumber: 30,
+                                                lineNumber: 32,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -470,19 +525,19 @@ function ProblemsPage() {
                                                 children: problem.time
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/problems/page.tsx",
-                                                lineNumber: 31,
+                                                lineNumber: 33,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/problems/page.tsx",
-                                        lineNumber: 29,
+                                        lineNumber: 31,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/problems/page.tsx",
-                                lineNumber: 24,
+                                lineNumber: 25,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -493,39 +548,39 @@ function ProblemsPage() {
                                         children: problem.difficulty
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/problems/page.tsx",
-                                        lineNumber: 35,
+                                        lineNumber: 37,
                                         columnNumber: 15
                                     }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Button$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["Button"], {
-                                        href: "/learn/two-pointers-warmup",
-                                        label: "Start",
-                                        variant: "outline"
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
+                                        href: `/problems/${problem.slug}`,
+                                        className: "text-sm text-electric",
+                                        children: "Open runner →"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/problems/page.tsx",
-                                        lineNumber: 38,
+                                        lineNumber: 40,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/problems/page.tsx",
-                                lineNumber: 34,
+                                lineNumber: 36,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, problem.title, true, {
                         fileName: "[project]/src/app/problems/page.tsx",
-                        lineNumber: 20,
+                        lineNumber: 21,
                         columnNumber: 11
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/src/app/problems/page.tsx",
-                lineNumber: 18,
+                lineNumber: 19,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/app/problems/page.tsx",
-        lineNumber: 7,
+        lineNumber: 8,
         columnNumber: 5
     }, this);
 }

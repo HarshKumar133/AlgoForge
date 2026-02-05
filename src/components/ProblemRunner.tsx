@@ -6,198 +6,215 @@ const LANGUAGES = ["Python", "Java", "C++"] as const;
 
 type Language = (typeof LANGUAGES)[number];
 
-type ProblemRunnerProps = {
-  title: string;
-  sampleInput: string;
-  sampleOutput: string;
+type SampleCase = {
+  label: string;
+  input: string;
+  output: string;
 };
 
-type RunMode = "sample" | "custom";
+type StarterCode = Record<Language, string>;
 
-type Verdict = "Ready" | "Running" | "Accepted" | "Pending" | "Error";
+type ProblemRunnerProps = {
+  title: string;
+  samples: SampleCase[];
+  starterCode: StarterCode;
+};
 
-const buildTemplates = (title: string) => ({
-  Python: `# ${title}
-import sys
+type RunMode = "sample" | "custom" | "tests";
 
+type Verdict = "Ready" | "Running" | "Accepted" | "Wrong Answer" | "Error" | "Pending";
 
-def solve(data):
-    # TODO: implement solution
-    return ""
+type TestResult = {
+  label: string;
+  status: "Pending" | "Passed" | "Failed" | "Error" | "Ran";
+  output?: string;
+  expected?: string;
+  timeMs?: number;
+  stderr?: string;
+};
 
+type ExecuteResponse = {
+  results: Array<{
+    stdout: string;
+    stderr: string;
+    exitCode: number | null;
+    timeMs: number;
+    expected?: string;
+    passed?: boolean;
+  }>;
+  error?: string;
+};
 
-def main():
-    data = sys.stdin.read().strip().split()
-    if not data:
-        return
-    result = solve(data)
-    sys.stdout.write(str(result))
-
-
-if __name__ == "__main__":
-    main()
-`,
-  Java: `// ${title}
-import java.io.*;
-import java.util.*;
-
-public class Main {
-    public static void main(String[] args) throws Exception {
-        FastScanner fs = new FastScanner(System.in);
-        List<Long> data = new ArrayList<>();
-        while (fs.hasNext()) {
-            data.add(fs.nextLong());
-        }
-        if (data.isEmpty()) return;
-        String result = solve(data);
-        System.out.print(result);
-    }
-
-    static String solve(List<Long> data) {
-        // TODO: implement solution
-        return "";
-    }
-
-    static class FastScanner {
-        private final InputStream in;
-        private final byte[] buffer = new byte[1 << 16];
-        private int ptr = 0, len = 0;
-
-        FastScanner(InputStream in) {
-            this.in = in;
-        }
-
-        boolean hasNext() throws IOException {
-            skipWhitespace();
-            return ptr < len || in.available() > 0;
-        }
-
-        String next() throws IOException {
-            StringBuilder sb = new StringBuilder();
-            int c;
-            while ((c = read()) != -1 && !Character.isWhitespace(c)) {
-                sb.append((char) c);
-            }
-            return sb.toString();
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        private void skipWhitespace() throws IOException {
-            int c;
-            while ((c = read()) != -1 && Character.isWhitespace(c)) {
-                // skip
-            }
-            if (c != -1) {
-                ptr--;
-            }
-        }
-
-        private int read() throws IOException {
-            if (ptr >= len) {
-                len = in.read(buffer);
-                ptr = 0;
-                if (len <= 0) return -1;
-            }
-            return buffer[ptr++];
-        }
-    }
-}
-`,
-  "C++": `// ${title}
-#include <bits/stdc++.h>
-using namespace std;
-
-string solve(vector<long long>& data) {
-    // TODO: implement solution
-    return "";
-}
-
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    vector<long long> data;
-    long long x;
-    while (cin >> x) {
-        data.push_back(x);
-    }
-    if (data.empty()) return 0;
-    cout << solve(data);
-    return 0;
-}
-`
-});
-
-export function ProblemRunner({
-  title,
-  sampleInput,
-  sampleOutput
-}: ProblemRunnerProps) {
-  const templates = useMemo(() => buildTemplates(title), [title]);
+export function ProblemRunner({ title, samples, starterCode }: ProblemRunnerProps) {
   const [language, setLanguage] = useState<Language>("Python");
-  const [codeByLang, setCodeByLang] = useState<Record<Language, string>>(
-    templates
-  );
+  const [codeByLang, setCodeByLang] = useState<Record<Language, string>>(starterCode);
   const [runMode, setRunMode] = useState<RunMode>("sample");
   const [customInput, setCustomInput] = useState<string>("");
-  const [output, setOutput] = useState<string>(sampleOutput);
+  const [output, setOutput] = useState<string>(samples[0]?.output ?? "");
   const [verdict, setVerdict] = useState<Verdict>("Ready");
   const [runtime, setRuntime] = useState<string>("-");
+  const [testResults, setTestResults] = useState<TestResult[]>([]);
+
+  const sampleCase = useMemo(() => samples[0], [samples]);
 
   useEffect(() => {
-    setCodeByLang(templates);
+    setCodeByLang(starterCode);
     setLanguage("Python");
     setRunMode("sample");
     setCustomInput("");
-    setOutput(sampleOutput);
+    setOutput(samples[0]?.output ?? "");
     setVerdict("Ready");
     setRuntime("-");
-  }, [templates, sampleOutput]);
+    setTestResults([]);
+  }, [starterCode, samples]);
 
-  const handleRun = () => {
+  const updateResultsFromResponse = (
+    response: ExecuteResponse,
+    labels: string[],
+    withExpected: boolean
+  ) => {
+    if (response.error) {
+      setVerdict("Error");
+      setOutput(response.error);
+      setRuntime("-");
+      setTestResults(
+        labels.map((label) => ({
+          label,
+          status: "Error",
+          output: response.error
+        }))
+      );
+      return;
+    }
+
+    const results = response.results.map((result, index) => {
+      const status = result.exitCode !== 0
+        ? "Error"
+        : withExpected
+          ? result.passed
+            ? "Passed"
+            : "Failed"
+          : "Ran";
+
+      return {
+        label: labels[index] ?? `Test ${index + 1}`,
+        status,
+        output: result.stdout.trim(),
+        expected: result.expected,
+        timeMs: result.timeMs,
+        stderr: result.stderr
+      } as TestResult;
+    });
+
+    setTestResults(results);
+
+    const combinedRuntime = results
+      .map((item) => item.timeMs ?? 0)
+      .reduce((acc, cur) => acc + cur, 0);
+
+    setRuntime(`${combinedRuntime}ms`);
+
+    if (withExpected) {
+      const anyError = results.some((item) => item.status === "Error");
+      const anyFailed = results.some((item) => item.status === "Failed");
+      if (anyError) {
+        setVerdict("Error");
+      } else if (anyFailed) {
+        setVerdict("Wrong Answer");
+      } else {
+        setVerdict("Accepted");
+      }
+    } else {
+      setVerdict("Pending");
+    }
+  };
+
+  const runExecution = async (mode: RunMode) => {
+    const code = codeByLang[language]?.trim();
+    if (!code) {
+      setVerdict("Error");
+      setOutput("Error: submission is empty.");
+      setRuntime("-");
+      return;
+    }
+
     setVerdict("Running");
     setOutput("Running...");
-    const start = Date.now();
 
-    window.setTimeout(() => {
-      const code = codeByLang[language].trim();
-      if (!code) {
+    let tests: Array<{ input: string; expected?: string; label?: string }> = [];
+    if (mode === "sample") {
+      if (!sampleCase) {
         setVerdict("Error");
-        setOutput("Error: submission is empty.");
-        setRuntime("-");
+        setOutput("Error: no sample input available.");
         return;
       }
+      tests = [{ input: sampleCase.input, expected: sampleCase.output, label: sampleCase.label }];
+      setTestResults([
+        { label: sampleCase.label, status: "Pending", expected: sampleCase.output }
+      ]);
+    }
 
-      if (runMode === "sample") {
-        setOutput(sampleOutput);
-        setVerdict("Accepted");
-        setRuntime(`${Date.now() - start}ms`);
-        return;
-      }
-
-      const custom = customInput.trim();
-      if (!custom) {
+    if (mode === "custom") {
+      if (!customInput.trim()) {
         setVerdict("Error");
         setOutput("Error: custom input is empty.");
         setRuntime("-");
         return;
       }
+      tests = [{ input: customInput.trim(), label: "Custom" }];
+      setTestResults([]);
+    }
 
-      setVerdict("Pending");
-      setRuntime(`${Date.now() - start}ms`);
-      setOutput(
-        "Mock runner: custom input execution will be enabled after backend integration."
+    if (mode === "tests") {
+      tests = samples.map((sample) => ({
+        input: sample.input,
+        expected: sample.output,
+        label: sample.label
+      }));
+      setTestResults(
+        samples.map((sample) => ({
+          label: sample.label,
+          status: "Pending",
+          expected: sample.output
+        }))
       );
-    }, 650);
+    }
+
+    try {
+      const response = await fetch("/api/execute", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          language,
+          code,
+          tests
+        })
+      });
+
+      const payload = (await response.json()) as ExecuteResponse;
+
+      if (!response.ok) {
+        updateResultsFromResponse({ results: [], error: payload.error ?? "Runner error" }, tests.map((t) => t.label ?? "Test"), mode !== "custom");
+        setOutput(payload.error ?? "Runner error");
+        return;
+      }
+
+      updateResultsFromResponse(payload, tests.map((t) => t.label ?? "Test"), mode !== "custom");
+      if (payload.results[0]) {
+        setOutput(payload.results[0].stdout.trim());
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Runner error";
+      setVerdict("Error");
+      setOutput(message);
+      setRuntime("-");
+    }
   };
 
   const handleReset = () => {
     setCodeByLang((prev) => ({
       ...prev,
-      [language]: templates[language]
+      [language]: starterCode[language]
     }));
   };
 
@@ -209,6 +226,7 @@ export function ProblemRunner({
             Problem Runner
           </div>
           <h2 className="mt-2 text-2xl font-semibold">Run your solution</h2>
+          <div className="mt-2 text-sm text-white/60">{title}</div>
         </div>
         <div className="flex flex-wrap gap-2">
           {LANGUAGES.map((lang) => (
@@ -252,14 +270,14 @@ export function ProblemRunner({
           />
           <div className="mt-3 flex flex-wrap gap-3 text-xs text-white/60">
             <span className="rounded-full bg-white/10 px-3 py-1">Auto-save</span>
-            <span className="rounded-full bg-white/10 px-3 py-1">Lint hints</span>
+            <span className="rounded-full bg-white/10 px-3 py-1">Language templates</span>
             <span className="rounded-full bg-white/10 px-3 py-1">Complexity guide</span>
           </div>
         </div>
 
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            {["sample", "custom"].map((mode) => (
+            {["sample", "custom", "tests"].map((mode) => (
               <button
                 key={mode}
                 type="button"
@@ -270,7 +288,7 @@ export function ProblemRunner({
                     : "border border-white/20 text-white/50 hover:text-white"
                 }`}
               >
-                {mode} input
+                {mode} run
               </button>
             ))}
           </div>
@@ -278,18 +296,34 @@ export function ProblemRunner({
             <div className="text-xs uppercase tracking-[0.2em] text-white/50">
               Input
             </div>
-            {runMode === "sample" ? (
+            {runMode === "sample" && sampleCase ? (
               <pre className="mt-3 whitespace-pre-wrap text-xs text-white/80">
-                {sampleInput}
+                {sampleCase.input}
               </pre>
-            ) : (
+            ) : null}
+            {runMode === "custom" ? (
               <textarea
                 value={customInput}
                 onChange={(event) => setCustomInput(event.target.value)}
                 placeholder="Paste custom input here"
                 className="mt-3 h-32 w-full rounded-xl border border-white/10 bg-black/40 p-3 text-xs text-white/80 outline-none focus:border-electric/60"
               />
-            )}
+            ) : null}
+            {runMode === "tests" ? (
+              <div className="mt-3 grid gap-2">
+                {samples.map((sample) => (
+                  <div
+                    key={sample.label}
+                    className="rounded-xl border border-white/10 bg-black/30 p-3 text-xs text-white/80"
+                  >
+                    <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">
+                      {sample.label}
+                    </div>
+                    <pre className="mt-2 whitespace-pre-wrap">{sample.input}</pre>
+                  </div>
+                ))}
+              </div>
+            ) : null}
           </div>
           <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
             <div className="flex items-center justify-between text-xs text-white/50">
@@ -307,11 +341,53 @@ export function ProblemRunner({
           </div>
           <button
             type="button"
-            onClick={handleRun}
+            onClick={() => runExecution(runMode)}
             className="w-full rounded-full bg-electric px-4 py-3 text-sm font-semibold text-ink shadow-glow transition hover:shadow-lg hover:shadow-electric/40"
           >
             Run {runMode}
           </button>
+        </div>
+      </div>
+
+      <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5">
+        <div className="text-xs uppercase tracking-[0.2em] text-white/50">Run tests</div>
+        <div className="mt-4 grid gap-3">
+          {samples.map((sample, index) => {
+            const result = testResults[index];
+            return (
+              <div
+                key={sample.label}
+                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs"
+              >
+                <div>
+                  <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">
+                    {sample.label}
+                  </div>
+                  <div className="mt-1 text-white/80">
+                    Expected: {sample.output}
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span
+                    className={`rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.2em] ${
+                      result?.status === "Passed"
+                        ? "bg-electric text-ink"
+                        : result?.status === "Failed"
+                          ? "bg-ember text-ink"
+                          : result?.status === "Error"
+                            ? "bg-white/10 text-white"
+                            : "border border-white/20 text-white/50"
+                    }`}
+                  >
+                    {result?.status ?? "Pending"}
+                  </span>
+                  <span className="text-white/50">
+                    {result?.timeMs ? `${result.timeMs}ms` : "-"}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

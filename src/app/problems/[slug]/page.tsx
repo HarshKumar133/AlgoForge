@@ -67,22 +67,27 @@ export default function ProblemDetailPage({
           <div className="glass rounded-3xl p-6 shadow-card">
             <h3 className="text-lg font-semibold">Sample I/O</h3>
             <div className="mt-4 grid gap-4 text-xs text-white/80">
-              <div>
-                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">
-                  Sample input
+              {problem.samples.map((sample) => (
+                <div key={sample.label} className="rounded-2xl border border-white/10 bg-black/40 p-4">
+                  <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">
+                    {sample.label}
+                  </div>
+                  <div className="mt-3 grid gap-3">
+                    <div>
+                      <div className="text-[10px] uppercase tracking-[0.2em] text-white/50">
+                        Input
+                      </div>
+                      <pre className="mt-2 whitespace-pre-wrap">{sample.input}</pre>
+                    </div>
+                    <div>
+                      <div className="text-[10px] uppercase tracking-[0.2em] text-white/50">
+                        Output
+                      </div>
+                      <pre className="mt-2 whitespace-pre-wrap">{sample.output}</pre>
+                    </div>
+                  </div>
                 </div>
-                <pre className="mt-2 rounded-2xl border border-white/10 bg-black/40 p-4">
-                  {problem.sampleInput}
-                </pre>
-              </div>
-              <div>
-                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">
-                  Sample output
-                </div>
-                <pre className="mt-2 rounded-2xl border border-white/10 bg-black/40 p-4">
-                  {problem.sampleOutput}
-                </pre>
-              </div>
+              ))}
             </div>
           </div>
           <Link
@@ -99,8 +104,8 @@ export default function ProblemDetailPage({
 
       <ProblemRunner
         title={problem.title}
-        sampleInput={problem.sampleInput}
-        sampleOutput={problem.sampleOutput}
+        samples={problem.samples}
+        starterCode={problem.starterCode}
       />
     </div>
   );
