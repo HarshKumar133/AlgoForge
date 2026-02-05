@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { events, problems } from "@/lib/data";
@@ -75,6 +76,9 @@ export default function DashboardPage() {
               <p className="mt-2 text-white/70">
                 Focus: {problem.tag} · Estimated {problem.time}
               </p>
+              <Link href={`/problems/${problem.slug}`} className="mt-3 inline-flex text-electric">
+                Open runner →
+              </Link>
             </div>
           ))}
         </div>

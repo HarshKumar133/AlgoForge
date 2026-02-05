@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { problems } from "@/lib/data";
@@ -26,6 +27,7 @@ export default function ProblemsPage() {
                 Problem {index + 1}
               </div>
               <h2 className="mt-2 text-2xl font-semibold">{problem.title}</h2>
+              <p className="mt-2 text-sm text-white/70">{problem.summary}</p>
               <div className="mt-2 flex flex-wrap gap-3 text-xs text-white/60">
                 <span className="rounded-full bg-white/10 px-3 py-1">{problem.tag}</span>
                 <span className="rounded-full bg-white/10 px-3 py-1">{problem.time}</span>
@@ -35,7 +37,9 @@ export default function ProblemsPage() {
               <span className="rounded-full border border-white/20 px-4 py-2 text-xs uppercase tracking-[0.2em] text-white/70">
                 {problem.difficulty}
               </span>
-              <Button href="/learn/two-pointers-warmup" label="Start" variant="outline" />
+              <Link href={`/problems/${problem.slug}`} className="text-sm text-electric">
+                Open runner →
+              </Link>
             </div>
           </div>
         ))}
