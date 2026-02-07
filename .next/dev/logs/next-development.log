@@ -1,9 +1,2 @@
-[00:00:00.411] Server  LOG     ✓ Ready in 266ms
-[00:00:05.968] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:24.398] Server  WARN    Error: Route "/problems/[slug]" used `params.slug`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
-[00:04:04.817] Server  WARN    Error: Route "/learn/[slug]" used `params.slug`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
-[00:04:19.987] Server  WARN    Error: Route "/problems/[slug]" used `params.slug`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
-[00:04:38.130] Server  WARN    Error: Route "/problems/[slug]" used `params.slug`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
-[00:08:44.778] Server  LOG     ✓ Compiled in 24ms
-[00:08:49.143] Server  LOG     ✓ Compiled in 16ms
-[00:08:59.649] Server  LOG     ✓ Compiled in 15ms
+[00:00:00.806] Server  LOG     ✓ Ready in 523ms
+[00:00:39.257] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold

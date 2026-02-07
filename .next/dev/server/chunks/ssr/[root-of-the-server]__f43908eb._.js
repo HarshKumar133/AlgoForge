@@ -253,28 +253,133 @@ const lessonPlaylists = [
 ];
 const problems = [
     {
+        slug: "skyline-hikes",
         title: "Skyline Hikes",
         difficulty: "Medium",
         tag: "Two Pointers",
-        time: "20 min"
+        time: "20 min",
+        summary: "Pick two ridge camps so the valley area between them is maximized.",
+        statement: "You are given the heights of ridges along a trail. Choose two different indices i < j. The score is min(height[i], height[j]) * (j - i). Return the maximum possible score.",
+        inputFormat: "The first line contains n. The second line contains n space-separated integers for the ridge heights.",
+        outputFormat: "Output a single integer: the maximum score.",
+        constraints: [
+            "1 <= n <= 200000",
+            "0 <= height[i] <= 1e9"
+        ],
+        samples: [
+            {
+                label: "Sample 1",
+                input: "9\n1 8 6 2 5 4 8 3 7",
+                output: "49"
+            },
+            {
+                label: "Sample 2",
+                input: "2\n1 1",
+                output: "1"
+            }
+        ],
+        starterCode: {
+            Python: `# Skyline Hikes\nimport sys\n\n\ndef max_score(heights):\n    # TODO: implement\n    return 0\n\n\ndef solve(data):\n    it = iter(data)\n    n = int(next(it))\n    heights = [int(next(it)) for _ in range(n)]\n    return max_score(heights)\n\n\ndef main():\n    data = sys.stdin.read().strip().split()\n    if not data:\n        return\n    result = solve(data)\n    sys.stdout.write(str(result))\n\n\nif __name__ == \"__main__\":\n    main()\n`,
+            Java: `// Skyline Hikes\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        FastScanner fs = new FastScanner(System.in);\n        List<Long> data = new ArrayList<>();\n        while (fs.hasNext()) {\n            data.add(fs.nextLong());\n        }\n        if (data.isEmpty()) return;\n        String result = solve(data);\n        System.out.print(result);\n    }\n\n    static String solve(List<Long> data) {\n        int n = data.get(0).intValue();\n        long[] heights = new long[n];\n        for (int i = 0; i < n; i++) {\n            heights[i] = data.get(i + 1);\n        }\n        long ans = maxScore(heights);\n        return String.valueOf(ans);\n    }\n\n    static long maxScore(long[] heights) {\n        // TODO: implement\n        return 0L;\n    }\n\n    static class FastScanner {\n        private final InputStream in;\n        private final byte[] buffer = new byte[1 << 16];\n        private int ptr = 0, len = 0;\n\n        FastScanner(InputStream in) {\n            this.in = in;\n        }\n\n        boolean hasNext() throws IOException {\n            skipWhitespace();\n            return ptr < len || in.available() > 0;\n        }\n\n        String next() throws IOException {\n            StringBuilder sb = new StringBuilder();\n            int c;\n            while ((c = read()) != -1 && !Character.isWhitespace(c)) {\n                sb.append((char) c);\n            }\n            return sb.toString();\n        }\n\n        long nextLong() throws IOException {\n            return Long.parseLong(next());\n        }\n\n        private void skipWhitespace() throws IOException {\n            int c;\n            while ((c = read()) != -1 && Character.isWhitespace(c)) {\n                // skip\n            }\n            if (c != -1) {\n                ptr--;\n            }\n        }\n\n        private int read() throws IOException {\n            if (ptr >= len) {\n                len = in.read(buffer);\n                ptr = 0;\n                if (len <= 0) return -1;\n            }\n            return buffer[ptr++];\n        }\n    }\n}\n`,
+            "C++": `// Skyline Hikes\n#include <bits/stdc++.h>\nusing namespace std;\n\nlong long maxScore(const vector<long long>& heights) {\n    // TODO: implement\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    vector<long long> data;\n    long long x;\n    while (cin >> x) {\n        data.push_back(x);\n    }\n    if (data.empty()) return 0;\n    int n = static_cast<int>(data[0]);\n    vector<long long> heights;\n    heights.reserve(n);\n    for (int i = 0; i < n; i++) {\n        heights.push_back(data[i + 1]);\n    }\n    cout << maxScore(heights);\n    return 0;\n}\n`
+        }
     },
     {
+        slug: "budget-relay",
         title: "Budget Relay",
         difficulty: "Easy",
         tag: "Prefix Sum",
-        time: "15 min"
+        time: "15 min",
+        summary: "Find the shortest streak of days that hits a target spend.",
+        statement: "You are given daily costs and a target T. Find the minimum length of a contiguous segment whose sum is at least T. Return 0 if no such segment exists.",
+        inputFormat: "The first line contains n and T. The second line contains n space-separated integers.",
+        outputFormat: "Output a single integer: the length of the shortest segment, or 0 if impossible.",
+        constraints: [
+            "1 <= n <= 200000",
+            "1 <= T <= 1e9",
+            "0 <= costs[i] <= 1e9"
+        ],
+        samples: [
+            {
+                label: "Sample 1",
+                input: "6 11\n1 2 3 4 5 1",
+                output: "3"
+            },
+            {
+                label: "Sample 2",
+                input: "3 100\n1 2 3",
+                output: "0"
+            }
+        ],
+        starterCode: {
+            Python: `# Budget Relay\nimport sys\n\n\ndef min_length(costs, target):\n    # TODO: implement\n    return 0\n\n\ndef solve(data):\n    it = iter(data)\n    n = int(next(it))\n    target = int(next(it))\n    costs = [int(next(it)) for _ in range(n)]\n    return min_length(costs, target)\n\n\ndef main():\n    data = sys.stdin.read().strip().split()\n    if not data:\n        return\n    result = solve(data)\n    sys.stdout.write(str(result))\n\n\nif __name__ == \"__main__\":\n    main()\n`,
+            Java: `// Budget Relay\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        FastScanner fs = new FastScanner(System.in);\n        List<Long> data = new ArrayList<>();\n        while (fs.hasNext()) {\n            data.add(fs.nextLong());\n        }\n        if (data.isEmpty()) return;\n        String result = solve(data);\n        System.out.print(result);\n    }\n\n    static String solve(List<Long> data) {\n        int n = data.get(0).intValue();\n        long target = data.get(1);\n        long[] costs = new long[n];\n        for (int i = 0; i < n; i++) {\n            costs[i] = data.get(i + 2);\n        }\n        int ans = minLength(costs, target);\n        return String.valueOf(ans);\n    }\n\n    static int minLength(long[] costs, long target) {\n        // TODO: implement\n        return 0;\n    }\n\n    static class FastScanner {\n        private final InputStream in;\n        private final byte[] buffer = new byte[1 << 16];\n        private int ptr = 0, len = 0;\n\n        FastScanner(InputStream in) {\n            this.in = in;\n        }\n\n        boolean hasNext() throws IOException {\n            skipWhitespace();\n            return ptr < len || in.available() > 0;\n        }\n\n        String next() throws IOException {\n            StringBuilder sb = new StringBuilder();\n            int c;\n            while ((c = read()) != -1 && !Character.isWhitespace(c)) {\n                sb.append((char) c);\n            }\n            return sb.toString();\n        }\n\n        long nextLong() throws IOException {\n            return Long.parseLong(next());\n        }\n\n        private void skipWhitespace() throws IOException {\n            int c;\n            while ((c = read()) != -1 && Character.isWhitespace(c)) {\n                // skip\n            }\n            if (c != -1) {\n                ptr--;\n            }\n        }\n\n        private int read() throws IOException {\n            if (ptr >= len) {\n                len = in.read(buffer);\n                ptr = 0;\n                if (len <= 0) return -1;\n            }\n            return buffer[ptr++];\n        }\n    }\n}\n`,
+            "C++": `// Budget Relay\n#include <bits/stdc++.h>\nusing namespace std;\n\nint minLength(const vector<long long>& costs, long long target) {\n    // TODO: implement\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    vector<long long> data;\n    long long x;\n    while (cin >> x) {\n        data.push_back(x);\n    }\n    if (data.empty()) return 0;\n    int n = static_cast<int>(data[0]);\n    long long target = data[1];\n    vector<long long> costs;\n    costs.reserve(n);\n    for (int i = 0; i < n; i++) {\n        costs.push_back(data[i + 2]);\n    }\n    cout << minLength(costs, target);\n    return 0;\n}\n`
+        }
     },
     {
+        slug: "signal-relay",
         title: "Signal Relay",
         difficulty: "Hard",
         tag: "Graph",
-        time: "45 min"
+        time: "45 min",
+        summary: "Broadcast from a source node and compute hop counts to every station.",
+        statement: "Given a directed graph and a starting node s, compute the minimum number of edges needed to reach every node. Output -1 for nodes that cannot be reached.",
+        inputFormat: "The first line contains n, m, and s. The next m lines each contain two integers u v representing a directed edge u -> v.",
+        outputFormat: "Output n space-separated integers. The i-th integer is the minimum number of edges from s to i, or -1 if unreachable.",
+        constraints: [
+            "1 <= n <= 200000",
+            "0 <= m <= 300000"
+        ],
+        samples: [
+            {
+                label: "Sample 1",
+                input: "5 5 1\n1 2\n1 3\n3 4\n2 4\n4 5",
+                output: "0 1 1 2 3"
+            },
+            {
+                label: "Sample 2",
+                input: "4 2 1\n1 2\n3 4",
+                output: "0 1 -1 -1"
+            }
+        ],
+        starterCode: {
+            Python: `# Signal Relay\nimport sys\nfrom collections import deque\n\n\ndef shortest_hops(n, edges, start):\n    # TODO: implement\n    return [-1] * (n + 1)\n\n\ndef solve(data):\n    it = iter(data)\n    n = int(next(it))\n    m = int(next(it))\n    start = int(next(it))\n    edges = []\n    for _ in range(m):\n        u = int(next(it))\n        v = int(next(it))\n        edges.append((u, v))\n    dist = shortest_hops(n, edges, start)\n    return \" \".join(str(dist[i]) for i in range(1, n + 1))\n\n\ndef main():\n    data = sys.stdin.read().strip().split()\n    if not data:\n        return\n    result = solve(data)\n    sys.stdout.write(str(result))\n\n\nif __name__ == \"__main__\":\n    main()\n`,
+            Java: `// Signal Relay\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        FastScanner fs = new FastScanner(System.in);\n        List<Long> data = new ArrayList<>();\n        while (fs.hasNext()) {\n            data.add(fs.nextLong());\n        }\n        if (data.isEmpty()) return;\n        String result = solve(data);\n        System.out.print(result);\n    }\n\n    static String solve(List<Long> data) {\n        int idx = 0;\n        int n = data.get(idx++).intValue();\n        int m = data.get(idx++).intValue();\n        int start = data.get(idx++).intValue();\n        int[] from = new int[m];\n        int[] to = new int[m];\n        for (int i = 0; i < m; i++) {\n            from[i] = data.get(idx++).intValue();\n            to[i] = data.get(idx++).intValue();\n        }\n        int[] dist = shortestHops(n, from, to, start);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 1; i <= n; i++) {\n            if (i > 1) sb.append(\" \");\n            sb.append(dist[i]);\n        }\n        return sb.toString();\n    }\n\n    static int[] shortestHops(int n, int[] from, int[] to, int start) {\n        // TODO: implement\n        int[] dist = new int[n + 1];\n        Arrays.fill(dist, -1);\n        return dist;\n    }\n\n    static class FastScanner {\n        private final InputStream in;\n        private final byte[] buffer = new byte[1 << 16];\n        private int ptr = 0, len = 0;\n\n        FastScanner(InputStream in) {\n            this.in = in;\n        }\n\n        boolean hasNext() throws IOException {\n            skipWhitespace();\n            return ptr < len || in.available() > 0;\n        }\n\n        String next() throws IOException {\n            StringBuilder sb = new StringBuilder();\n            int c;\n            while ((c = read()) != -1 && !Character.isWhitespace(c)) {\n                sb.append((char) c);\n            }\n            return sb.toString();\n        }\n\n        long nextLong() throws IOException {\n            return Long.parseLong(next());\n        }\n\n        private void skipWhitespace() throws IOException {\n            int c;\n            while ((c = read()) != -1 && Character.isWhitespace(c)) {\n                // skip\n            }\n            if (c != -1) {\n                ptr--;\n            }\n        }\n\n        private int read() throws IOException {\n            if (ptr >= len) {\n                len = in.read(buffer);\n                ptr = 0;\n                if (len <= 0) return -1;\n            }\n            return buffer[ptr++];\n        }\n    }\n}\n`,
+            "C++": `// Signal Relay\n#include <bits/stdc++.h>\nusing namespace std;\n\nvector<int> shortestHops(int n, const vector<pair<int,int>>& edges, int start) {\n    // TODO: implement\n    return vector<int>(n + 1, -1);\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    vector<long long> data;\n    long long x;\n    while (cin >> x) {\n        data.push_back(x);\n    }\n    if (data.empty()) return 0;\n    int idx = 0;\n    int n = static_cast<int>(data[idx++]);\n    int m = static_cast<int>(data[idx++]);\n    int start = static_cast<int>(data[idx++]);\n    vector<pair<int,int>> edges;\n    edges.reserve(m);\n    for (int i = 0; i < m; i++) {\n        int u = static_cast<int>(data[idx++]);\n        int v = static_cast<int>(data[idx++]);\n        edges.push_back({u, v});\n    }\n    vector<int> dist = shortestHops(n, edges, start);\n    for (int i = 1; i <= n; i++) {\n        if (i > 1) cout << \" \";\n        cout << dist[i];\n    }\n    return 0;\n}\n`
+        }
     },
     {
+        slug: "time-capsule",
         title: "Time Capsule",
         difficulty: "Medium",
         tag: "Dynamic Programming",
-        time: "35 min"
+        time: "35 min",
+        summary: "Pick non-adjacent artifacts to maximize total value.",
+        statement: "You are given values of artifacts laid out in a line. You may collect any artifacts as long as you never take two adjacent ones. Return the maximum total value you can collect.",
+        inputFormat: "The first line contains n. The second line contains n space-separated integers.",
+        outputFormat: "Output a single integer: the maximum total value.",
+        constraints: [
+            "1 <= n <= 200000",
+            "0 <= value[i] <= 1e9"
+        ],
+        samples: [
+            {
+                label: "Sample 1",
+                input: "6\n2 7 9 3 1 4",
+                output: "15"
+            },
+            {
+                label: "Sample 2",
+                input: "4\n3 2 5 10",
+                output: "13"
+            }
+        ],
+        starterCode: {
+            Python: `# Time Capsule\nimport sys\n\n\ndef max_value(values):\n    # TODO: implement\n    return 0\n\n\ndef solve(data):\n    it = iter(data)\n    n = int(next(it))\n    values = [int(next(it)) for _ in range(n)]\n    return max_value(values)\n\n\ndef main():\n    data = sys.stdin.read().strip().split()\n    if not data:\n        return\n    result = solve(data)\n    sys.stdout.write(str(result))\n\n\nif __name__ == \"__main__\":\n    main()\n`,
+            Java: `// Time Capsule\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        FastScanner fs = new FastScanner(System.in);\n        List<Long> data = new ArrayList<>();\n        while (fs.hasNext()) {\n            data.add(fs.nextLong());\n        }\n        if (data.isEmpty()) return;\n        String result = solve(data);\n        System.out.print(result);\n    }\n\n    static String solve(List<Long> data) {\n        int n = data.get(0).intValue();\n        long[] values = new long[n];\n        for (int i = 0; i < n; i++) {\n            values[i] = data.get(i + 1);\n        }\n        long ans = maxValue(values);\n        return String.valueOf(ans);\n    }\n\n    static long maxValue(long[] values) {\n        // TODO: implement\n        return 0L;\n    }\n\n    static class FastScanner {\n        private final InputStream in;\n        private final byte[] buffer = new byte[1 << 16];\n        private int ptr = 0, len = 0;\n\n        FastScanner(InputStream in) {\n            this.in = in;\n        }\n\n        boolean hasNext() throws IOException {\n            skipWhitespace();\n            return ptr < len || in.available() > 0;\n        }\n\n        String next() throws IOException {\n            StringBuilder sb = new StringBuilder();\n            int c;\n            while ((c = read()) != -1 && !Character.isWhitespace(c)) {\n                sb.append((char) c);\n            }\n            return sb.toString();\n        }\n\n        long nextLong() throws IOException {\n            return Long.parseLong(next());\n        }\n\n        private void skipWhitespace() throws IOException {\n            int c;\n            while ((c = read()) != -1 && Character.isWhitespace(c)) {\n                // skip\n            }\n            if (c != -1) {\n                ptr--;\n            }\n        }\n\n        private int read() throws IOException {\n            if (ptr >= len) {\n                len = in.read(buffer);\n                ptr = 0;\n                if (len <= 0) return -1;\n            }\n            return buffer[ptr++];\n        }\n    }\n}\n`,
+            "C++": `// Time Capsule\n#include <bits/stdc++.h>\nusing namespace std;\n\nlong long maxValue(const vector<long long>& values) {\n    // TODO: implement\n    return 0;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    vector<long long> data;\n    long long x;\n    while (cin >> x) {\n        data.push_back(x);\n    }\n    if (data.empty()) return 0;\n    int n = static_cast<int>(data[0]);\n    vector<long long> values;\n    values.reserve(n);\n    for (int i = 0; i < n; i++) {\n        values.push_back(data[i + 1]);\n    }\n    cout << maxValue(values);\n    return 0;\n}\n`
+        }
     }
 ];
 const events = [
