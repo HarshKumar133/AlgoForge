@@ -5,12 +5,13 @@ import { Button } from "@/components/Button";
 import { Tag } from "@/components/Tag";
 import { courses, courseDetails } from "@/lib/data";
 
-export default function CourseDetailPage({
+export default async function CourseDetailPage({
   params
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const course = courses.find((item) => item.slug === params.slug);
+  const { slug } = await params;
+  const course = courses.find((item) => item.slug === slug);
   const detail = course ? courseDetails[course.slug as keyof typeof courseDetails] : null;
 
   if (!course || !detail) {

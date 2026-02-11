@@ -6,12 +6,13 @@ import { Tag } from "@/components/Tag";
 import { ProblemRunner } from "@/components/ProblemRunner";
 import { problems } from "@/lib/data";
 
-export default function ProblemDetailPage({
+export default async function ProblemDetailPage({
   params
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const problem = problems.find((item) => item.slug === params.slug);
+  const { slug } = await params;
+  const problem = problems.find((item) => item.slug === slug);
 
   if (!problem) {
     notFound();

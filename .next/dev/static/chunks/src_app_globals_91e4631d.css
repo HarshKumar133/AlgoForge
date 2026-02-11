@@ -538,6 +538,10 @@ img, video {
   border-color: #ffffff4d;
 }
 
+.bg-black\/30 {
+  background-color: #0000004d;
+}
+
 .bg-black\/40 {
   background-color: #0006;
 }
@@ -571,10 +575,6 @@ img, video {
 
 .bg-white\/5 {
   background-color: #ffffff0d;
-}
-
-.bg-black\/30 {
-  background-color: #0000004d;
 }
 
 .bg-footer-glow {
@@ -918,6 +918,7 @@ a {
 .card-sheen:after {
   content: "";
   opacity: 0;
+  pointer-events: none;
   background: linear-gradient(120deg, #0000 40%, #7cdbff1f, #0000 60%);
   transition: opacity .3s;
   position: absolute;

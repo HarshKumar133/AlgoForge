@@ -1,3 +1,6 @@
 {
-  "/page": "app/page.js"
+  "/api/execute/route": "app/api/execute/route.js",
+  "/page": "app/page.js",
+  "/problems/[slug]/page": "app/problems/[slug]/page.js",
+  "/problems/page": "app/problems/page.js"
 }

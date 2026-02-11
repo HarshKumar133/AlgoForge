@@ -3,12 +3,13 @@ import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { lessonPlaylists } from "@/lib/data";
 
-export default function LessonPlayerPage({
+export default async function LessonPlayerPage({
   params
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const playlist = lessonPlaylists.find((item) => item.slug === params.slug);
+  const { slug } = await params;
+  const playlist = lessonPlaylists.find((item) => item.slug === slug);
 
   if (!playlist) {
     notFound();
