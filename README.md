@@ -8,6 +8,8 @@ UI-first MVP inspired by interactive DSA learning platforms. This repo is scaffo
    - `npm install`
 2. Start the dev server:
    - `npm run dev`
+3. Optional Turbopack run:
+   - `npm run dev:turbo`
 
 ## Notes
 
@@ -26,3 +28,8 @@ The problem runner uses Docker to execute Python, Java, and C++ in isolated cont
    - `gcc:13`
 
 You can override images and limits in `.env`.
+
+## Stability note
+
+- `npm run dev` disables Turbopack by default (`NEXT_DISABLE_TURBOPACK=1`) because Turbopack panics were observed on the runner pages.
+- Use `npm run dev:turbo` only when you explicitly want to test Turbopack behavior.

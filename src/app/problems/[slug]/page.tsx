@@ -104,7 +104,9 @@ export default async function ProblemDetailPage({
       </div>
 
       <ProblemRunner
+        key={problem.slug}
         title={problem.title}
+        problemSlug={problem.slug}
         samples={problem.samples}
         starterCode={problem.starterCode}
       />

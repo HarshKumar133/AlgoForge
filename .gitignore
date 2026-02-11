@@ -27,3 +27,4 @@ prisma/dev.db-journal
 *.log
 *.tmp
 *.swp
+tsconfig.tsbuildinfo

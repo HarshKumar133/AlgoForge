@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 const LANGUAGES = ["Python", "Java", "C++"] as const;
+const MAX_ATTEMPTS = 8;
 
 type Language = (typeof LANGUAGES)[number];
 
@@ -16,6 +17,7 @@ type StarterCode = Record<Language, string>;
 
 type ProblemRunnerProps = {
   title: string;
+  problemSlug: string;
   samples: SampleCase[];
   starterCode: StarterCode;
 };
@@ -33,6 +35,15 @@ type TestResult = {
   stderr?: string;
 };
 
+type AttemptRecord = {
+  id: string;
+  runAt: string;
+  language: Language;
+  mode: RunMode;
+  verdict: Verdict;
+  runtimeMs: number;
+};
+
 type ExecuteResponse = {
   results: Array<{
     stdout: string;
@@ -45,34 +56,86 @@ type ExecuteResponse = {
   error?: string;
 };
 
-export function ProblemRunner({ title, samples, starterCode }: ProblemRunnerProps) {
+type RunSummary = {
+  verdict: Verdict;
+  runtimeMs: number;
+  output: string;
+};
+
+function storageKey(problemSlug: string) {
+  return `algoforge:attempts:${problemSlug}`;
+}
+
+function formatRunTime(isoValue: string) {
+  const parsed = new Date(isoValue);
+  if (Number.isNaN(parsed.getTime())) {
+    return isoValue;
+  }
+  return parsed.toLocaleString();
+}
+
+export function ProblemRunner({
+  title,
+  problemSlug,
+  samples,
+  starterCode
+}: ProblemRunnerProps) {
   const [language, setLanguage] = useState<Language>("Python");
-  const [codeByLang, setCodeByLang] = useState<Record<Language, string>>(starterCode);
+  const [codeByLang, setCodeByLang] = useState<Record<Language, string>>(() => starterCode);
   const [runMode, setRunMode] = useState<RunMode>("sample");
   const [customInput, setCustomInput] = useState<string>("");
-  const [output, setOutput] = useState<string>(samples[0]?.output ?? "");
+  const [output, setOutput] = useState<string>(() => samples[0]?.output ?? "");
   const [verdict, setVerdict] = useState<Verdict>("Ready");
   const [runtime, setRuntime] = useState<string>("-");
   const [testResults, setTestResults] = useState<TestResult[]>([]);
+  const [attempts, setAttempts] = useState<AttemptRecord[]>(() => {
+    if (typeof window === "undefined") {
+      return [];
+    }
+
+    try {
+      const raw = window.localStorage.getItem(storageKey(problemSlug));
+      if (!raw) {
+        return [];
+      }
+      const parsed = JSON.parse(raw) as AttemptRecord[];
+      return Array.isArray(parsed) ? parsed.slice(0, MAX_ATTEMPTS) : [];
+    } catch {
+      return [];
+    }
+  });
 
   const sampleCase = useMemo(() => samples[0], [samples]);
 
-  useEffect(() => {
-    setCodeByLang(starterCode);
-    setLanguage("Python");
-    setRunMode("sample");
-    setCustomInput("");
-    setOutput(samples[0]?.output ?? "");
-    setVerdict("Ready");
-    setRuntime("-");
-    setTestResults([]);
-  }, [starterCode, samples]);
+  const persistAttempts = useCallback((nextAttempts: AttemptRecord[]) => {
+    setAttempts(nextAttempts);
+
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    try {
+      window.localStorage.setItem(storageKey(problemSlug), JSON.stringify(nextAttempts));
+    } catch {
+      // Ignore localStorage failures; runner remains usable.
+    }
+  }, [problemSlug]);
+
+  const recordAttempt = useCallback((entry: Omit<AttemptRecord, "id">) => {
+    const nextEntry: AttemptRecord = {
+      ...entry,
+      id: `${Date.now()}-${Math.random().toString(16).slice(2, 8)}`
+    };
+
+    const nextAttempts = [nextEntry, ...attempts].slice(0, MAX_ATTEMPTS);
+    persistAttempts(nextAttempts);
+  }, [attempts, persistAttempts]);
 
   const updateResultsFromResponse = (
     response: ExecuteResponse,
     labels: string[],
     withExpected: boolean
-  ) => {
+  ): RunSummary => {
     if (response.error) {
       setVerdict("Error");
       setOutput(response.error);
@@ -84,7 +147,11 @@ export function ProblemRunner({ title, samples, starterCode }: ProblemRunnerProp
           output: response.error
         }))
       );
-      return;
+      return {
+        verdict: "Error",
+        runtimeMs: 0,
+        output: response.error
+      };
     }
 
     const results = response.results.map((result, index) => {
@@ -114,19 +181,30 @@ export function ProblemRunner({ title, samples, starterCode }: ProblemRunnerProp
 
     setRuntime(`${combinedRuntime}ms`);
 
+    let nextVerdict: Verdict = "Pending";
     if (withExpected) {
       const anyError = results.some((item) => item.status === "Error");
       const anyFailed = results.some((item) => item.status === "Failed");
       if (anyError) {
-        setVerdict("Error");
+        nextVerdict = "Error";
       } else if (anyFailed) {
-        setVerdict("Wrong Answer");
+        nextVerdict = "Wrong Answer";
       } else {
-        setVerdict("Accepted");
+        nextVerdict = "Accepted";
       }
-    } else {
-      setVerdict("Pending");
     }
+
+    setVerdict(nextVerdict);
+
+    const firstResult = results[0];
+    const nextOutput = firstResult?.output?.trim() || firstResult?.stderr?.trim() || "No output";
+    setOutput(nextOutput);
+
+    return {
+      verdict: nextVerdict,
+      runtimeMs: combinedRuntime,
+      output: nextOutput
+    };
   };
 
   const runExecution = async (mode: RunMode) => {
@@ -193,21 +271,31 @@ export function ProblemRunner({ title, samples, starterCode }: ProblemRunnerProp
 
       const payload = (await response.json()) as ExecuteResponse;
 
-      if (!response.ok) {
-        updateResultsFromResponse({ results: [], error: payload.error ?? "Runner error" }, tests.map((t) => t.label ?? "Test"), mode !== "custom");
-        setOutput(payload.error ?? "Runner error");
-        return;
-      }
+      const summary = updateResultsFromResponse(
+        response.ok ? payload : { results: [], error: payload.error ?? "Runner error" },
+        tests.map((test) => test.label ?? "Test"),
+        mode !== "custom"
+      );
 
-      updateResultsFromResponse(payload, tests.map((t) => t.label ?? "Test"), mode !== "custom");
-      if (payload.results[0]) {
-        setOutput(payload.results[0].stdout.trim());
-      }
+      recordAttempt({
+        runAt: new Date().toISOString(),
+        language,
+        mode,
+        verdict: summary.verdict,
+        runtimeMs: summary.runtimeMs
+      });
     } catch (error) {
       const message = error instanceof Error ? error.message : "Runner error";
       setVerdict("Error");
       setOutput(message);
       setRuntime("-");
+      recordAttempt({
+        runAt: new Date().toISOString(),
+        language,
+        mode,
+        verdict: "Error",
+        runtimeMs: 0
+      });
     }
   };
 
@@ -388,6 +476,54 @@ export function ProblemRunner({ title, samples, starterCode }: ProblemRunnerProp
               </div>
             );
           })}
+        </div>
+      </div>
+
+      <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="text-xs uppercase tracking-[0.2em] text-white/50">Recent runs</div>
+          <div className="text-[11px] uppercase tracking-[0.2em] text-white/40">
+            Stored per problem
+          </div>
+        </div>
+        <div className="mt-4 grid gap-3">
+          {attempts.length === 0 ? (
+            <div className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text-white/60">
+              No runs yet for this problem.
+            </div>
+          ) : (
+            attempts.map((attempt) => (
+              <div
+                key={attempt.id}
+                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs"
+              >
+                <div className="text-white/80">
+                  <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">
+                    {formatRunTime(attempt.runAt)}
+                  </div>
+                  <div className="mt-1">
+                    {attempt.language} · {attempt.mode} run
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-white/50">{attempt.runtimeMs}ms</span>
+                  <span
+                    className={`rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.2em] ${
+                      attempt.verdict === "Accepted"
+                        ? "bg-electric text-ink"
+                        : attempt.verdict === "Wrong Answer"
+                          ? "bg-ember text-ink"
+                          : attempt.verdict === "Error"
+                            ? "bg-white/10 text-white"
+                            : "border border-white/20 text-white/60"
+                    }`}
+                  >
+                    {attempt.verdict}
+                  </span>
+                </div>
+              </div>
+            ))
+          )}
         </div>
       </div>
     </div>
