@@ -1,9 +1,12 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 
 const LANGUAGES = ["Python", "Java", "C++"] as const;
 const MAX_ATTEMPTS = 8;
+const ATTEMPT_UPDATE_EVENT = "algoforge:attempts:update";
+let hydrationReady = false;
+const hydrationListeners = new Set<() => void>();
 
 type Language = (typeof LANGUAGES)[number];
 
@@ -42,6 +45,18 @@ type AttemptRecord = {
   mode: RunMode;
   verdict: Verdict;
   runtimeMs: number;
+  executionMs?: number;
+  cacheStatus?: CacheStatus;
+};
+
+type CacheStatus = "HIT" | "MISS" | "BYPASS";
+
+type RunnerMetaState = {
+  cacheStatus: CacheStatus;
+  rateLimit: number | null;
+  rateRemaining: number | null;
+  rateResetSec: number | null;
+  queueMs: number | null;
 };
 
 type ExecuteResponse = {
@@ -53,6 +68,15 @@ type ExecuteResponse = {
     expected?: string;
     passed?: boolean;
   }>;
+  meta?: {
+    cacheStatus?: CacheStatus;
+    rateLimit?: {
+      limit?: number;
+      remaining?: number;
+      resetSec?: number;
+    };
+    queueMs?: number;
+  };
   error?: string;
 };
 
@@ -64,6 +88,70 @@ type RunSummary = {
 
 function storageKey(problemSlug: string) {
   return `algoforge:attempts:${problemSlug}`;
+}
+
+function readAttempts(problemSlug: string) {
+  if (typeof window === "undefined") {
+    return [] as AttemptRecord[];
+  }
+
+  try {
+    const raw = window.localStorage.getItem(storageKey(problemSlug));
+    if (!raw) {
+      return [] as AttemptRecord[];
+    }
+    const parsed = JSON.parse(raw) as AttemptRecord[];
+    return Array.isArray(parsed) ? parsed.slice(0, MAX_ATTEMPTS) : [];
+  } catch {
+    return [] as AttemptRecord[];
+  }
+}
+
+function subscribeAttempts(onStoreChange: () => void) {
+  if (typeof window === "undefined") {
+    return () => undefined;
+  }
+
+  const handler = () => onStoreChange();
+  window.addEventListener(ATTEMPT_UPDATE_EVENT, handler);
+  window.addEventListener("storage", handler);
+  return () => {
+    window.removeEventListener(ATTEMPT_UPDATE_EVENT, handler);
+    window.removeEventListener("storage", handler);
+  };
+}
+
+function notifyAttemptUpdate() {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  window.dispatchEvent(new Event(ATTEMPT_UPDATE_EVENT));
+}
+
+function subscribeHydration(onStoreChange: () => void) {
+  if (typeof window === "undefined") {
+    return () => undefined;
+  }
+
+  hydrationListeners.add(onStoreChange);
+
+  if (!hydrationReady) {
+    hydrationReady = true;
+    queueMicrotask(() => {
+      for (const listener of hydrationListeners) {
+        listener();
+      }
+    });
+  }
+
+  return () => {
+    hydrationListeners.delete(onStoreChange);
+  };
+}
+
+function getHydrationSnapshot() {
+  return hydrationReady;
 }
 
 function formatRunTime(isoValue: string) {
@@ -88,34 +176,43 @@ export function ProblemRunner({
   const [verdict, setVerdict] = useState<Verdict>("Ready");
   const [runtime, setRuntime] = useState<string>("-");
   const [testResults, setTestResults] = useState<TestResult[]>([]);
-  const [attempts, setAttempts] = useState<AttemptRecord[]>(() => {
-    if (typeof window === "undefined") {
-      return [];
-    }
-
-    try {
-      const raw = window.localStorage.getItem(storageKey(problemSlug));
-      if (!raw) {
-        return [];
-      }
-      const parsed = JSON.parse(raw) as AttemptRecord[];
-      return Array.isArray(parsed) ? parsed.slice(0, MAX_ATTEMPTS) : [];
-    } catch {
-      return [];
-    }
+  const [runnerMeta, setRunnerMeta] = useState<RunnerMetaState>({
+    cacheStatus: "BYPASS",
+    rateLimit: null,
+    rateRemaining: null,
+    rateResetSec: null,
+    queueMs: null
   });
+  const attempts = useSyncExternalStore(
+    subscribeAttempts,
+    () => readAttempts(problemSlug),
+    () => [] as AttemptRecord[]
+  );
 
   const sampleCase = useMemo(() => samples[0], [samples]);
+  const isHydrated = useSyncExternalStore(
+    subscribeHydration,
+    getHydrationSnapshot,
+    () => false
+  );
+
+  const toNumber = (value: string | null | undefined) => {
+    if (value === null || value === undefined) {
+      return null;
+    }
+
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : null;
+  };
 
   const persistAttempts = useCallback((nextAttempts: AttemptRecord[]) => {
-    setAttempts(nextAttempts);
-
     if (typeof window === "undefined") {
       return;
     }
 
     try {
       window.localStorage.setItem(storageKey(problemSlug), JSON.stringify(nextAttempts));
+      notifyAttemptUpdate();
     } catch {
       // Ignore localStorage failures; runner remains usable.
     }
@@ -258,6 +355,8 @@ export function ProblemRunner({
       );
     }
 
+    const requestStartedAt = performance.now();
+
     try {
       const response = await fetch("/api/execute", {
         method: "POST",
@@ -270,6 +369,33 @@ export function ProblemRunner({
       });
 
       const payload = (await response.json()) as ExecuteResponse;
+      const headerCacheStatus = response.headers.get("x-runner-cache");
+      const cacheStatus: CacheStatus =
+        headerCacheStatus === "HIT" || headerCacheStatus === "MISS" || headerCacheStatus === "BYPASS"
+          ? headerCacheStatus
+          : payload.meta?.cacheStatus || "BYPASS";
+
+      setRunnerMeta({
+        cacheStatus,
+        rateLimit:
+          toNumber(response.headers.get("x-ratelimit-limit")) ??
+          payload.meta?.rateLimit?.limit ??
+          null,
+        rateRemaining:
+          toNumber(response.headers.get("x-ratelimit-remaining")) ??
+          payload.meta?.rateLimit?.remaining ??
+          null,
+        rateResetSec:
+          toNumber(response.headers.get("x-ratelimit-reset")) ??
+          payload.meta?.rateLimit?.resetSec ??
+          null,
+        queueMs:
+          toNumber(response.headers.get("x-runner-queue-ms")) ??
+          payload.meta?.queueMs ??
+          null
+      });
+
+      const requestLatencyMs = Math.max(1, Math.round(performance.now() - requestStartedAt));
 
       const summary = updateResultsFromResponse(
         response.ok ? payload : { results: [], error: payload.error ?? "Runner error" },
@@ -282,19 +408,25 @@ export function ProblemRunner({
         language,
         mode,
         verdict: summary.verdict,
-        runtimeMs: summary.runtimeMs
+        runtimeMs: requestLatencyMs,
+        executionMs: summary.runtimeMs,
+        cacheStatus
       });
     } catch (error) {
       const message = error instanceof Error ? error.message : "Runner error";
+      const requestLatencyMs = Math.max(1, Math.round(performance.now() - requestStartedAt));
       setVerdict("Error");
       setOutput(message);
       setRuntime("-");
+      setRunnerMeta((prev) => ({ ...prev, cacheStatus: "BYPASS" }));
       recordAttempt({
         runAt: new Date().toISOString(),
         language,
         mode,
         verdict: "Error",
-        runtimeMs: 0
+        runtimeMs: requestLatencyMs,
+        executionMs: 0,
+        cacheStatus: "BYPASS"
       });
     }
   };
@@ -434,6 +566,38 @@ export function ProblemRunner({
           >
             Run {runMode}
           </button>
+          <div className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text-white/70">
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">Cache</div>
+                <div className="mt-1">{runnerMeta.cacheStatus}</div>
+              </div>
+              <div>
+                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">Queue wait</div>
+                <div className="mt-1">
+                  {runnerMeta.queueMs !== null ? `${runnerMeta.queueMs}ms` : "-"}
+                </div>
+              </div>
+              <div>
+                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">
+                  Rate budget
+                </div>
+                <div className="mt-1">
+                  {runnerMeta.rateRemaining !== null && runnerMeta.rateLimit !== null
+                    ? `${runnerMeta.rateRemaining}/${runnerMeta.rateLimit}`
+                    : "-"}
+                </div>
+              </div>
+              <div>
+                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">
+                  Reset in
+                </div>
+                <div className="mt-1">
+                  {runnerMeta.rateResetSec !== null ? `${runnerMeta.rateResetSec}s` : "-"}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -487,7 +651,11 @@ export function ProblemRunner({
           </div>
         </div>
         <div className="mt-4 grid gap-3">
-          {attempts.length === 0 ? (
+          {!isHydrated ? (
+            <div className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text-white/60">
+              Loading run history...
+            </div>
+          ) : attempts.length === 0 ? (
             <div className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text-white/60">
               No runs yet for this problem.
             </div>
@@ -503,6 +671,10 @@ export function ProblemRunner({
                   </div>
                   <div className="mt-1">
                     {attempt.language} · {attempt.mode} run
+                  </div>
+                  <div className="mt-1 text-[11px] uppercase tracking-[0.2em] text-white/50">
+                    {attempt.cacheStatus || "BYPASS"} cache
+                    {typeof attempt.executionMs === "number" ? ` · exec ${attempt.executionMs}ms` : ""}
                   </div>
                 </div>
                 <div className="flex items-center gap-3">

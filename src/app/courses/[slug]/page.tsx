@@ -5,6 +5,13 @@ import { Button } from "@/components/Button";
 import { Tag } from "@/components/Tag";
 import { courses, courseDetails } from "@/lib/data";
 
+export const revalidate = 3600;
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return courses.map((course) => ({ slug: course.slug }));
+}
+
 export default async function CourseDetailPage({
   params
 }: {

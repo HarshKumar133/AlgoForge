@@ -29,6 +29,44 @@ The problem runner uses Docker to execute Python, Java, and C++ in isolated cont
 
 You can override images and limits in `.env`.
 
+## Runner Security + Scale
+
+The execute API now includes:
+
+1. Token-bucket rate limiting per client fingerprint.
+2. Request/body size validation for code and test payloads.
+3. Bounded execution concurrency queue.
+4. Deterministic response cache for repeated runs.
+5. Operational headers surfaced back to the client:
+   - `x-runner-cache`
+   - `x-ratelimit-limit`
+   - `x-ratelimit-remaining`
+   - `x-ratelimit-reset`
+   - `x-runner-queue-ms`
+
+### New environment variables
+
+- `RUNNER_MAX_JSON_BYTES`
+- `RUNNER_MAX_CODE_BYTES`
+- `RUNNER_MAX_TESTS`
+- `RUNNER_MAX_INPUT_BYTES`
+- `RUNNER_MAX_EXPECTED_BYTES`
+- `RUNNER_RATE_LIMIT_CAPACITY`
+- `RUNNER_RATE_LIMIT_WINDOW_MS`
+- `RUNNER_RATE_LIMIT_ENTRIES`
+- `RUNNER_MAX_CONCURRENT`
+- `RUNNER_CACHE_TTL_MS`
+- `RUNNER_CACHE_MAX_ENTRIES`
+
+## Caching Strategy
+
+- Static app assets use long-lived browser/CDN caching.
+- Public media/font files use short browser cache with stale revalidation.
+- API routes are `no-store` cached.
+- Dynamic learning routes are generated from static params with revalidation.
+
+See `/Users/harshfougat/Documents/New project/docs/architecture.md` for the end-to-end flow.
+
 ## Stability note
 
 - `npm run dev` disables Turbopack by default (`NEXT_DISABLE_TURBOPACK=1`) because Turbopack panics were observed on the runner pages.

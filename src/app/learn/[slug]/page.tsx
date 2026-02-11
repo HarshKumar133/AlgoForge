@@ -3,6 +3,13 @@ import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { lessonPlaylists } from "@/lib/data";
 
+export const revalidate = 3600;
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return lessonPlaylists.map((playlist) => ({ slug: playlist.slug }));
+}
+
 export default async function LessonPlayerPage({
   params
 }: {

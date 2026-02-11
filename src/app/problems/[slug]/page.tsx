@@ -6,6 +6,13 @@ import { Tag } from "@/components/Tag";
 import { ProblemRunner } from "@/components/ProblemRunner";
 import { problems } from "@/lib/data";
 
+export const revalidate = 300;
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return problems.map((problem) => ({ slug: problem.slug }));
+}
+
 export default async function ProblemDetailPage({
   params
 }: {
