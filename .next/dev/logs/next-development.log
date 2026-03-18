@@ -4987,3 +4987,2617 @@ It can also happen if the client has a browser extension installed which messes 
 
 [00:51:15.106] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
 [00:57:45.301] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:59:15.514] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:59:17.413] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:59:19.600] Browser ERROR   The result of getServerSnapshot should be cached to avoid an infinite loop
+[00:59:19.600] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollAndFocusHandler segmentPath={[...]}>
+        <InnerScrollAndFocusHandler segmentPath={[...]} focusAndScrollRef={{apply:false, ...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="budget-relay/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+                <RedirectBoundary>
+                  <RedirectErrorBoundary router={{...}}>
+                    <InnerLayoutRouter url="/problems/..." tree={[...]} params={{slug:"budg..."}} ...>
+                      <SegmentViewNode type="page" pagePath="problems/[...">
+                        <SegmentTrieNode>
+                        <ProblemDetailPage>
+                          <div className="page-shell...">
+                            <div>
+                            <div>
+                            <ProblemRunner title="Budget Relay" problemSlug="budget-relay" problemId="internal:b..." ...>
+                              <div
++                               className="glass rounded-3xl p-6 shadow-card"
+-                               className="glass card-sheen rounded-3xl border border-white/15 p-6 shadow-card md:p-7"
+                              >
+                                <div className="flex flex-...">
+                                  <div>
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Problem Runner
+                                    <h2
++                                     className="mt-2 text-2xl font-semibold"
+-                                     className="mt-2 text-2xl font-semibold text-mist"
+                                    >
++                                     Run your solution
+                                    <div
++                                     className="mt-2 text-sm text-white/60"
+-                                     className="mt-2 text-sm text-haze"
+                                    >
++                                     Budget Relay
+                                  <div className="flex flex-...">
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Python
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Java
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     C++
+                                <div className="mt-6 grid ...">
+                                  <div>
+                                    <div
++                                     className="flex items-center justify-between text-xs text-white/60"
+-                                     className="flex items-center justify-between text-xs text-haze"
+                                    >
+                                      <span>
+                                      <button
+                                        type="button"
+                                        onClick={function handleReset}
++                                       className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/60..."
+-                                       className="rounded-full border border-white/20 px-3 py-1 text-xs text-haze tra..."
+                                      >
++                                       Reset template
+                                    <textarea
+                                      value={"# Budget Relay\nimport sys\n\n\ndef min_length(costs, target):\n    # T..."}
+                                      onChange={function onChange}
++                                     className="mt-3 h-[360px] w-full rounded-2xl border border-white/10 bg-black/50 ..."
+-                                     className="mt-3 h-[360px] w-full rounded-2xl border border-white/12 bg-black/55 ..."
+                                    >
+                                    <div
++                                     className="mt-3 flex flex-wrap gap-3 text-xs text-white/60"
+-                                     className="mt-3 flex flex-wrap gap-3 text-xs text-haze"
+                                    >
+                                      <span
++                                       className="rounded-full bg-white/10 px-3 py-1"
+-                                       className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1"
+                                      >
++                                       Auto-save
+                                      <span
++                                       className="rounded-full bg-white/10 px-3 py-1"
+-                                       className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1"
+                                      >
++                                       Language templates
+                                      <span
++                                       className="rounded-full bg-white/10 px-3 py-1"
+-                                       className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1"
+                                      >
++                                       Complexity guide
+                                  <div className="space-y-4">
+                                    <div className="flex flex-...">
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transitio..."
+-                                       className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tr..."
+                                      >
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transitio..."
+-                                       className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tr..."
+                                      >
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transitio..."
+-                                       className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tr..."
+                                      >
+                                    <div
++                                     className="rounded-2xl border border-white/10 bg-white/5 p-4"
+-                                     className="rounded-2xl border border-white/12 bg-white/[0.04] p-4"
+                                    >
+                                      <div
++                                       className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                       className="text-xs uppercase tracking-[0.2em] text-haze"
+                                      >
++                                       Input
+                                      <pre
++                                       className="mt-3 whitespace-pre-wrap text-xs text-white/80"
+-                                       className="mt-3 whitespace-pre-wrap text-xs text-mist"
+                                      >
++                                       {"6 11\n1 2 3 4 5 1"}
+                                    <div
++                                     className="rounded-2xl border border-white/10 bg-white/5 p-4"
+-                                     className="rounded-2xl border border-white/12 bg-white/[0.04] p-4"
+                                    >
+                                      <div
++                                       className="flex items-center justify-between text-xs text-white/50"
+-                                       className="flex items-center justify-between text-xs text-haze"
+                                      >
+                                        <span>
+                                        <span
++                                         className="rounded-full bg-white/10 px-2 py-1 text-[10px] uppercase tracking..."
+-                                         className="rounded-full border border-white/12 bg-white/[0.04] px-2 py-1 tex..."
+                                        >
++                                         Ready
+                                      <pre
++                                       className="mt-3 whitespace-pre-wrap text-xs text-white/80"
+-                                       className="mt-3 whitespace-pre-wrap text-xs text-mist"
+                                      >
++                                       3
+                                      <div
++                                       className="mt-3 text-[11px] uppercase tracking-[0.2em] text-white/40"
+-                                       className="mt-3 text-[11px] uppercase tracking-[0.2em] text-haze"
+                                      >
+                                    <div className="grid grid-...">
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="w-full rounded-full bg-electric px-4 py-3 text-sm font-semibold tex..."
+-                                       className="w-full rounded-xl border border-aurora/45 bg-gradient-to-b from-aur..."
+                                      >
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
+                                        disabled={false}
++                                       className="w-full rounded-full border border-electric/60 px-4 py-3 text-sm fon..."
+-                                       className="w-full rounded-xl border border-electric/60 px-4 py-3 text-sm font-..."
+                                      >
++                                       Submit
+                                    <div
++                                     className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text..."
+-                                     className="rounded-2xl border border-white/12 bg-black/30 px-4 py-3 text-xs text..."
+                                    >
+                                      <div className="grid grid-...">
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Cache
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           BYPASS
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Queue wait
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           -
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Rate budget
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           -
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Reset in
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           -
+                                <div
++                                 className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5"
+-                                 className="mt-6 rounded-2xl border border-white/12 bg-white/[0.04] p-5"
+                                >
+                                  <div
++                                   className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                   className="text-xs uppercase tracking-[0.2em] text-haze"
+                                  >
++                                   Run tests
+                                  <div className="mt-4 grid ...">
+                                    <div className="flex flex-...">
+                                      <div>
+                                        <div
++                                         className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                         className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                        >
++                                         Sample 1
+                                        <div
++                                         className="mt-1 text-white/80"
+-                                         className="mt-1 text-mist"
+                                        >
++                                         Expected: 3
+                                      <div className="flex items...">
+                                        <span>
+                                        <span
++                                         className="text-white/50"
+-                                         className="text-haze"
+                                        >
++                                         -
+                                    <div className="flex flex-...">
+                                      <div>
+                                        <div
++                                         className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                         className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                        >
++                                         Sample 2
+                                        <div
++                                         className="mt-1 text-white/80"
+-                                         className="mt-1 text-mist"
+                                        >
++                                         Expected: 0
+                                      <div className="flex items...">
+                                        <span>
+                                        <span
++                                         className="text-white/50"
+-                                         className="text-haze"
+                                        >
++                                         -
+                                <div
++                                 className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5"
+-                                 className="mt-6 rounded-2xl border border-white/12 bg-white/[0.04] p-5"
+                                >
+                                  <div className="flex items...">
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Recent runs
+                                    <div
++                                     className="text-[11px] uppercase tracking-[0.2em] text-white/40"
+-                                     className="text-[11px] uppercase tracking-[0.2em] text-haze/90"
+                                    >
++                                     Stored per problem
+-                                     Stored this session
+                                  ...
+                      ...
+                    ...
+          ...
+
+[00:59:19.600] Browser ERROR   uncaughtError: Error: Maximum update depth exceeded. This can happen when a component repeatedly calls setState inside componentWillUpdate or componentDidUpdate. React limits the number of nested updates to prevent infinite loops.
+[00:59:38.468] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:59:38.761] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:59:40.340] Browser ERROR   The result of getServerSnapshot should be cached to avoid an infinite loop
+[00:59:40.340] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollAndFocusHandler segmentPath={[...]}>
+        <InnerScrollAndFocusHandler segmentPath={[...]} focusAndScrollRef={{apply:false, ...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="budget-relay/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+                <RedirectBoundary>
+                  <RedirectErrorBoundary router={{...}}>
+                    <InnerLayoutRouter url="/problems/..." tree={[...]} params={{slug:"budg..."}} ...>
+                      <SegmentViewNode type="page" pagePath="problems/[...">
+                        <SegmentTrieNode>
+                        <ProblemDetailPage>
+                          <div className="page-shell...">
+                            <div>
+                            <div>
+                            <ProblemRunner title="Budget Relay" problemSlug="budget-relay" problemId="internal:b..." ...>
+                              <div
++                               className="glass rounded-3xl p-6 shadow-card"
+-                               className="glass card-sheen rounded-3xl border border-white/15 p-6 shadow-card md:p-7"
+                              >
+                                <div className="flex flex-...">
+                                  <div>
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Problem Runner
+                                    <h2
++                                     className="mt-2 text-2xl font-semibold"
+-                                     className="mt-2 text-2xl font-semibold text-mist"
+                                    >
++                                     Run your solution
+                                    <div
++                                     className="mt-2 text-sm text-white/60"
+-                                     className="mt-2 text-sm text-haze"
+                                    >
++                                     Budget Relay
+                                  <div className="flex flex-...">
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Python
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Java
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     C++
+                                <div className="mt-6 grid ...">
+                                  <div>
+                                    <div
++                                     className="flex items-center justify-between text-xs text-white/60"
+-                                     className="flex items-center justify-between text-xs text-haze"
+                                    >
+                                      <span>
+                                      <button
+                                        type="button"
+                                        onClick={function handleReset}
++                                       className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/60..."
+-                                       className="rounded-full border border-white/20 px-3 py-1 text-xs text-haze tra..."
+                                      >
++                                       Reset template
+                                    <textarea
+                                      value={"# Budget Relay\nimport sys\n\n\ndef min_length(costs, target):\n    # T..."}
+                                      onChange={function onChange}
++                                     className="mt-3 h-[360px] w-full rounded-2xl border border-white/10 bg-black/50 ..."
+-                                     className="mt-3 h-[360px] w-full rounded-2xl border border-white/12 bg-black/55 ..."
+                                    >
+                                    <div
++                                     className="mt-3 flex flex-wrap gap-3 text-xs text-white/60"
+-                                     className="mt-3 flex flex-wrap gap-3 text-xs text-haze"
+                                    >
+                                      <span
++                                       className="rounded-full bg-white/10 px-3 py-1"
+-                                       className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1"
+                                      >
++                                       Auto-save
+                                      <span
++                                       className="rounded-full bg-white/10 px-3 py-1"
+-                                       className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1"
+                                      >
++                                       Language templates
+                                      <span
++                                       className="rounded-full bg-white/10 px-3 py-1"
+-                                       className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1"
+                                      >
++                                       Complexity guide
+                                  <div className="space-y-4">
+                                    <div className="flex flex-...">
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transitio..."
+-                                       className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tr..."
+                                      >
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transitio..."
+-                                       className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tr..."
+                                      >
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transitio..."
+-                                       className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tr..."
+                                      >
+                                    <div
++                                     className="rounded-2xl border border-white/10 bg-white/5 p-4"
+-                                     className="rounded-2xl border border-white/12 bg-white/[0.04] p-4"
+                                    >
+                                      <div
++                                       className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                       className="text-xs uppercase tracking-[0.2em] text-haze"
+                                      >
++                                       Input
+                                      <pre
++                                       className="mt-3 whitespace-pre-wrap text-xs text-white/80"
+-                                       className="mt-3 whitespace-pre-wrap text-xs text-mist"
+                                      >
++                                       {"6 11\n1 2 3 4 5 1"}
+                                    <div
++                                     className="rounded-2xl border border-white/10 bg-white/5 p-4"
+-                                     className="rounded-2xl border border-white/12 bg-white/[0.04] p-4"
+                                    >
+                                      <div
++                                       className="flex items-center justify-between text-xs text-white/50"
+-                                       className="flex items-center justify-between text-xs text-haze"
+                                      >
+                                        <span>
+                                        <span
++                                         className="rounded-full bg-white/10 px-2 py-1 text-[10px] uppercase tracking..."
+-                                         className="rounded-full border border-white/12 bg-white/[0.04] px-2 py-1 tex..."
+                                        >
++                                         Ready
+                                      <pre
++                                       className="mt-3 whitespace-pre-wrap text-xs text-white/80"
+-                                       className="mt-3 whitespace-pre-wrap text-xs text-mist"
+                                      >
++                                       3
+                                      <div
++                                       className="mt-3 text-[11px] uppercase tracking-[0.2em] text-white/40"
+-                                       className="mt-3 text-[11px] uppercase tracking-[0.2em] text-haze"
+                                      >
+                                    <div className="grid grid-...">
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="w-full rounded-full bg-electric px-4 py-3 text-sm font-semibold tex..."
+-                                       className="w-full rounded-xl border border-aurora/45 bg-gradient-to-b from-aur..."
+                                      >
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
+                                        disabled={false}
++                                       className="w-full rounded-full border border-electric/60 px-4 py-3 text-sm fon..."
+-                                       className="w-full rounded-xl border border-electric/60 px-4 py-3 text-sm font-..."
+                                      >
++                                       Submit
+                                    <div
++                                     className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text..."
+-                                     className="rounded-2xl border border-white/12 bg-black/30 px-4 py-3 text-xs text..."
+                                    >
+                                      <div className="grid grid-...">
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Cache
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           BYPASS
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Queue wait
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           -
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Rate budget
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           -
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Reset in
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           -
+                                <div
++                                 className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5"
+-                                 className="mt-6 rounded-2xl border border-white/12 bg-white/[0.04] p-5"
+                                >
+                                  <div
++                                   className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                   className="text-xs uppercase tracking-[0.2em] text-haze"
+                                  >
++                                   Run tests
+                                  <div className="mt-4 grid ...">
+                                    <div className="flex flex-...">
+                                      <div>
+                                        <div
++                                         className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                         className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                        >
++                                         Sample 1
+                                        <div
++                                         className="mt-1 text-white/80"
+-                                         className="mt-1 text-mist"
+                                        >
++                                         Expected: 3
+                                      <div className="flex items...">
+                                        <span>
+                                        <span
++                                         className="text-white/50"
+-                                         className="text-haze"
+                                        >
++                                         -
+                                    <div className="flex flex-...">
+                                      <div>
+                                        <div
++                                         className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                         className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                        >
++                                         Sample 2
+                                        <div
++                                         className="mt-1 text-white/80"
+-                                         className="mt-1 text-mist"
+                                        >
++                                         Expected: 0
+                                      <div className="flex items...">
+                                        <span>
+                                        <span
++                                         className="text-white/50"
+-                                         className="text-haze"
+                                        >
++                                         -
+                                <div
++                                 className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5"
+-                                 className="mt-6 rounded-2xl border border-white/12 bg-white/[0.04] p-5"
+                                >
+                                  <div className="flex items...">
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Recent runs
+                                    <div
++                                     className="text-[11px] uppercase tracking-[0.2em] text-white/40"
+-                                     className="text-[11px] uppercase tracking-[0.2em] text-haze/90"
+                                    >
++                                     Stored per problem
+-                                     Stored this session
+                                  ...
+                      ...
+                    ...
+          ...
+
+[00:59:40.340] Browser ERROR   uncaughtError: Error: Maximum update depth exceeded. This can happen when a component repeatedly calls setState inside componentWillUpdate or componentDidUpdate. React limits the number of nested updates to prevent infinite loops.
+[01:00:34.310] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:00:34.518] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:00:35.095] Browser ERROR   The result of getServerSnapshot should be cached to avoid an infinite loop
+[01:00:35.095] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollAndFocusHandler segmentPath={[...]}>
+        <InnerScrollAndFocusHandler segmentPath={[...]} focusAndScrollRef={{apply:false, ...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="budget-relay/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+                <RedirectBoundary>
+                  <RedirectErrorBoundary router={{...}}>
+                    <InnerLayoutRouter url="/problems/..." tree={[...]} params={{slug:"budg..."}} ...>
+                      <SegmentViewNode type="page" pagePath="problems/[...">
+                        <SegmentTrieNode>
+                        <ProblemDetailPage>
+                          <div className="page-shell...">
+                            <div>
+                            <div>
+                            <ProblemRunner title="Budget Relay" problemSlug="budget-relay" problemId="internal:b..." ...>
+                              <div
++                               className="glass rounded-3xl p-6 shadow-card"
+-                               className="glass card-sheen rounded-3xl border border-white/15 p-6 shadow-card md:p-7"
+                              >
+                                <div className="flex flex-...">
+                                  <div>
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Problem Runner
+                                    <h2
++                                     className="mt-2 text-2xl font-semibold"
+-                                     className="mt-2 text-2xl font-semibold text-mist"
+                                    >
++                                     Run your solution
+                                    <div
++                                     className="mt-2 text-sm text-white/60"
+-                                     className="mt-2 text-sm text-haze"
+                                    >
++                                     Budget Relay
+                                  <div className="flex flex-...">
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Python
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Java
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     C++
+                                <div className="mt-6 grid ...">
+                                  <div>
+                                    <div
++                                     className="flex items-center justify-between text-xs text-white/60"
+-                                     className="flex items-center justify-between text-xs text-haze"
+                                    >
+                                      <span>
+                                      <button
+                                        type="button"
+                                        onClick={function handleReset}
++                                       className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/60..."
+-                                       className="rounded-full border border-white/20 px-3 py-1 text-xs text-haze tra..."
+                                      >
++                                       Reset template
+                                    <textarea
+                                      value={"# Budget Relay\nimport sys\n\n\ndef min_length(costs, target):\n    # T..."}
+                                      onChange={function onChange}
++                                     className="mt-3 h-[360px] w-full rounded-2xl border border-white/10 bg-black/50 ..."
+-                                     className="mt-3 h-[360px] w-full rounded-2xl border border-white/12 bg-black/55 ..."
+                                    >
+                                    <div
++                                     className="mt-3 flex flex-wrap gap-3 text-xs text-white/60"
+-                                     className="mt-3 flex flex-wrap gap-3 text-xs text-haze"
+                                    >
+                                      <span
++                                       className="rounded-full bg-white/10 px-3 py-1"
+-                                       className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1"
+                                      >
++                                       Auto-save
+                                      <span
++                                       className="rounded-full bg-white/10 px-3 py-1"
+-                                       className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1"
+                                      >
++                                       Language templates
+                                      <span
++                                       className="rounded-full bg-white/10 px-3 py-1"
+-                                       className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1"
+                                      >
++                                       Complexity guide
+                                  <div className="space-y-4">
+                                    <div className="flex flex-...">
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transitio..."
+-                                       className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tr..."
+                                      >
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transitio..."
+-                                       className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tr..."
+                                      >
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transitio..."
+-                                       className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tr..."
+                                      >
+                                    <div
++                                     className="rounded-2xl border border-white/10 bg-white/5 p-4"
+-                                     className="rounded-2xl border border-white/12 bg-white/[0.04] p-4"
+                                    >
+                                      <div
++                                       className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                       className="text-xs uppercase tracking-[0.2em] text-haze"
+                                      >
++                                       Input
+                                      <pre
++                                       className="mt-3 whitespace-pre-wrap text-xs text-white/80"
+-                                       className="mt-3 whitespace-pre-wrap text-xs text-mist"
+                                      >
++                                       {"6 11\n1 2 3 4 5 1"}
+                                    <div
++                                     className="rounded-2xl border border-white/10 bg-white/5 p-4"
+-                                     className="rounded-2xl border border-white/12 bg-white/[0.04] p-4"
+                                    >
+                                      <div
++                                       className="flex items-center justify-between text-xs text-white/50"
+-                                       className="flex items-center justify-between text-xs text-haze"
+                                      >
+                                        <span>
+                                        <span
++                                         className="rounded-full bg-white/10 px-2 py-1 text-[10px] uppercase tracking..."
+-                                         className="rounded-full border border-white/12 bg-white/[0.04] px-2 py-1 tex..."
+                                        >
++                                         Ready
+                                      <pre
++                                       className="mt-3 whitespace-pre-wrap text-xs text-white/80"
+-                                       className="mt-3 whitespace-pre-wrap text-xs text-mist"
+                                      >
++                                       3
+                                      <div
++                                       className="mt-3 text-[11px] uppercase tracking-[0.2em] text-white/40"
+-                                       className="mt-3 text-[11px] uppercase tracking-[0.2em] text-haze"
+                                      >
+                                    <div className="grid grid-...">
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="w-full rounded-full bg-electric px-4 py-3 text-sm font-semibold tex..."
+-                                       className="w-full rounded-xl border border-aurora/45 bg-gradient-to-b from-aur..."
+                                      >
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
+                                        disabled={false}
++                                       className="w-full rounded-full border border-electric/60 px-4 py-3 text-sm fon..."
+-                                       className="w-full rounded-xl border border-electric/60 px-4 py-3 text-sm font-..."
+                                      >
++                                       Submit
+                                    <div
++                                     className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text..."
+-                                     className="rounded-2xl border border-white/12 bg-black/30 px-4 py-3 text-xs text..."
+                                    >
+                                      <div className="grid grid-...">
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Cache
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           BYPASS
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Queue wait
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           -
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Rate budget
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           -
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Reset in
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           -
+                                <div
++                                 className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5"
+-                                 className="mt-6 rounded-2xl border border-white/12 bg-white/[0.04] p-5"
+                                >
+                                  <div
++                                   className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                   className="text-xs uppercase tracking-[0.2em] text-haze"
+                                  >
++                                   Run tests
+                                  <div className="mt-4 grid ...">
+                                    <div className="flex flex-...">
+                                      <div>
+                                        <div
++                                         className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                         className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                        >
++                                         Sample 1
+                                        <div
++                                         className="mt-1 text-white/80"
+-                                         className="mt-1 text-mist"
+                                        >
++                                         Expected: 3
+                                      <div className="flex items...">
+                                        <span>
+                                        <span
++                                         className="text-white/50"
+-                                         className="text-haze"
+                                        >
++                                         -
+                                    <div className="flex flex-...">
+                                      <div>
+                                        <div
++                                         className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                         className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                        >
++                                         Sample 2
+                                        <div
++                                         className="mt-1 text-white/80"
+-                                         className="mt-1 text-mist"
+                                        >
++                                         Expected: 0
+                                      <div className="flex items...">
+                                        <span>
+                                        <span
++                                         className="text-white/50"
+-                                         className="text-haze"
+                                        >
++                                         -
+                                <div
++                                 className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5"
+-                                 className="mt-6 rounded-2xl border border-white/12 bg-white/[0.04] p-5"
+                                >
+                                  <div className="flex items...">
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Recent runs
+                                    <div
++                                     className="text-[11px] uppercase tracking-[0.2em] text-white/40"
+-                                     className="text-[11px] uppercase tracking-[0.2em] text-haze/90"
+                                    >
++                                     Stored per problem
+-                                     Stored this session
+                                  ...
+                      ...
+                    ...
+          ...
+
+[01:00:35.095] Browser ERROR   uncaughtError: Error: Maximum update depth exceeded. This can happen when a component repeatedly calls setState inside componentWillUpdate or componentDidUpdate. React limits the number of nested updates to prevent infinite loops.
+[01:00:54.804] Server  WARN    ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[01:00:56.610] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:00:56.932] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:00:57.791] Browser ERROR   The result of getServerSnapshot should be cached to avoid an infinite loop
+[01:00:57.791] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollAndFocusHandler segmentPath={[...]}>
+        <InnerScrollAndFocusHandler segmentPath={[...]} focusAndScrollRef={{apply:false, ...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="budget-relay/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+                <RedirectBoundary>
+                  <RedirectErrorBoundary router={{...}}>
+                    <InnerLayoutRouter url="/problems/..." tree={[...]} params={{slug:"budg..."}} ...>
+                      <SegmentViewNode type="page" pagePath="problems/[...">
+                        <SegmentTrieNode>
+                        <ProblemDetailPage>
+                          <div className="page-shell...">
+                            <div>
+                            <div>
+                            <ProblemRunner title="Budget Relay" problemSlug="budget-relay" problemId="internal:b..." ...>
+                              <div
++                               className="glass rounded-3xl p-6 shadow-card"
+-                               className="glass card-sheen rounded-3xl border border-white/15 p-6 shadow-card md:p-7"
+                              >
+                                <div className="flex flex-...">
+                                  <div>
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Problem Runner
+                                    <h2
++                                     className="mt-2 text-2xl font-semibold"
+-                                     className="mt-2 text-2xl font-semibold text-mist"
+                                    >
++                                     Run your solution
+                                    <div
++                                     className="mt-2 text-sm text-white/60"
+-                                     className="mt-2 text-sm text-haze"
+                                    >
++                                     Budget Relay
+                                  <div className="flex flex-...">
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Python
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Java
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     C++
+                                <div className="mt-6 grid ...">
+                                  <div>
+                                    <div
++                                     className="flex items-center justify-between text-xs text-white/60"
+-                                     className="flex items-center justify-between text-xs text-haze"
+                                    >
+                                      <span>
+                                      <button
+                                        type="button"
+                                        onClick={function handleReset}
++                                       className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/60..."
+-                                       className="rounded-full border border-white/20 px-3 py-1 text-xs text-haze tra..."
+                                      >
++                                       Reset template
+                                    <textarea
+                                      value={"# Budget Relay\nimport sys\n\n\ndef min_length(costs, target):\n    # T..."}
+                                      onChange={function onChange}
++                                     className="mt-3 h-[360px] w-full rounded-2xl border border-white/10 bg-black/50 ..."
+-                                     className="mt-3 h-[360px] w-full rounded-2xl border border-white/12 bg-black/55 ..."
+                                    >
+                                    <div
++                                     className="mt-3 flex flex-wrap gap-3 text-xs text-white/60"
+-                                     className="mt-3 flex flex-wrap gap-3 text-xs text-haze"
+                                    >
+                                      <span
++                                       className="rounded-full bg-white/10 px-3 py-1"
+-                                       className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1"
+                                      >
++                                       Auto-save
+                                      <span
++                                       className="rounded-full bg-white/10 px-3 py-1"
+-                                       className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1"
+                                      >
++                                       Language templates
+                                      <span
++                                       className="rounded-full bg-white/10 px-3 py-1"
+-                                       className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1"
+                                      >
++                                       Complexity guide
+                                  <div className="space-y-4">
+                                    <div className="flex flex-...">
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transitio..."
+-                                       className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tr..."
+                                      >
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transitio..."
+-                                       className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tr..."
+                                      >
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transitio..."
+-                                       className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tr..."
+                                      >
+                                    <div
++                                     className="rounded-2xl border border-white/10 bg-white/5 p-4"
+-                                     className="rounded-2xl border border-white/12 bg-white/[0.04] p-4"
+                                    >
+                                      <div
++                                       className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                       className="text-xs uppercase tracking-[0.2em] text-haze"
+                                      >
++                                       Input
+                                      <pre
++                                       className="mt-3 whitespace-pre-wrap text-xs text-white/80"
+-                                       className="mt-3 whitespace-pre-wrap text-xs text-mist"
+                                      >
++                                       {"6 11\n1 2 3 4 5 1"}
+                                    <div
++                                     className="rounded-2xl border border-white/10 bg-white/5 p-4"
+-                                     className="rounded-2xl border border-white/12 bg-white/[0.04] p-4"
+                                    >
+                                      <div
++                                       className="flex items-center justify-between text-xs text-white/50"
+-                                       className="flex items-center justify-between text-xs text-haze"
+                                      >
+                                        <span>
+                                        <span
++                                         className="rounded-full bg-white/10 px-2 py-1 text-[10px] uppercase tracking..."
+-                                         className="rounded-full border border-white/12 bg-white/[0.04] px-2 py-1 tex..."
+                                        >
++                                         Ready
+                                      <pre
++                                       className="mt-3 whitespace-pre-wrap text-xs text-white/80"
+-                                       className="mt-3 whitespace-pre-wrap text-xs text-mist"
+                                      >
++                                       3
+                                      <div
++                                       className="mt-3 text-[11px] uppercase tracking-[0.2em] text-white/40"
+-                                       className="mt-3 text-[11px] uppercase tracking-[0.2em] text-haze"
+                                      >
+                                    <div className="grid grid-...">
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="w-full rounded-full bg-electric px-4 py-3 text-sm font-semibold tex..."
+-                                       className="w-full rounded-xl border border-aurora/45 bg-gradient-to-b from-aur..."
+                                      >
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
+                                        disabled={false}
++                                       className="w-full rounded-full border border-electric/60 px-4 py-3 text-sm fon..."
+-                                       className="w-full rounded-xl border border-electric/60 px-4 py-3 text-sm font-..."
+                                      >
++                                       Submit
+                                    <div
++                                     className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text..."
+-                                     className="rounded-2xl border border-white/12 bg-black/30 px-4 py-3 text-xs text..."
+                                    >
+                                      <div className="grid grid-...">
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Cache
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           BYPASS
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Queue wait
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           -
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Rate budget
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           -
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Reset in
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           -
+                                <div
++                                 className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5"
+-                                 className="mt-6 rounded-2xl border border-white/12 bg-white/[0.04] p-5"
+                                >
+                                  <div
++                                   className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                   className="text-xs uppercase tracking-[0.2em] text-haze"
+                                  >
++                                   Run tests
+                                  <div className="mt-4 grid ...">
+                                    <div className="flex flex-...">
+                                      <div>
+                                        <div
++                                         className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                         className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                        >
++                                         Sample 1
+                                        <div
++                                         className="mt-1 text-white/80"
+-                                         className="mt-1 text-mist"
+                                        >
++                                         Expected: 3
+                                      <div className="flex items...">
+                                        <span>
+                                        <span
++                                         className="text-white/50"
+-                                         className="text-haze"
+                                        >
++                                         -
+                                    <div className="flex flex-...">
+                                      <div>
+                                        <div
++                                         className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                         className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                        >
++                                         Sample 2
+                                        <div
++                                         className="mt-1 text-white/80"
+-                                         className="mt-1 text-mist"
+                                        >
++                                         Expected: 0
+                                      <div className="flex items...">
+                                        <span>
+                                        <span
++                                         className="text-white/50"
+-                                         className="text-haze"
+                                        >
++                                         -
+                                <div
++                                 className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5"
+-                                 className="mt-6 rounded-2xl border border-white/12 bg-white/[0.04] p-5"
+                                >
+                                  <div className="flex items...">
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Recent runs
+                                    <div
++                                     className="text-[11px] uppercase tracking-[0.2em] text-white/40"
+-                                     className="text-[11px] uppercase tracking-[0.2em] text-haze/90"
+                                    >
++                                     Stored per problem
+-                                     Stored this session
+                                  ...
+                      ...
+                    ...
+          ...
+
+[01:00:57.791] Browser ERROR   uncaughtError: Error: Maximum update depth exceeded. This can happen when a component repeatedly calls setState inside componentWillUpdate or componentDidUpdate. React limits the number of nested updates to prevent infinite loops.
+[01:01:09.185] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:01:09.464] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:01:11.528] Browser ERROR   The result of getServerSnapshot should be cached to avoid an infinite loop
+[01:01:11.528] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollAndFocusHandler segmentPath={[...]}>
+        <InnerScrollAndFocusHandler segmentPath={[...]} focusAndScrollRef={{apply:false, ...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="budget-relay/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+                <RedirectBoundary>
+                  <RedirectErrorBoundary router={{...}}>
+                    <InnerLayoutRouter url="/problems/..." tree={[...]} params={{slug:"budg..."}} ...>
+                      <SegmentViewNode type="page" pagePath="problems/[...">
+                        <SegmentTrieNode>
+                        <ProblemDetailPage>
+                          <div className="page-shell...">
+                            <div>
+                            <div>
+                            <ProblemRunner title="Budget Relay" problemSlug="budget-relay" problemId="internal:b..." ...>
+                              <div
++                               className="glass rounded-3xl p-6 shadow-card"
+-                               className="glass card-sheen rounded-3xl border border-white/15 p-6 shadow-card md:p-7"
+                              >
+                                <div className="flex flex-...">
+                                  <div>
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Problem Runner
+                                    <h2
++                                     className="mt-2 text-2xl font-semibold"
+-                                     className="mt-2 text-2xl font-semibold text-mist"
+                                    >
++                                     Run your solution
+                                    <div
++                                     className="mt-2 text-sm text-white/60"
+-                                     className="mt-2 text-sm text-haze"
+                                    >
++                                     Budget Relay
+                                  <div className="flex flex-...">
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Python
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Java
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     C++
+                                <div className="mt-6 grid ...">
+                                  <div>
+                                    <div
++                                     className="flex items-center justify-between text-xs text-white/60"
+-                                     className="flex items-center justify-between text-xs text-haze"
+                                    >
+                                      <span>
+                                      <button
+                                        type="button"
+                                        onClick={function handleReset}
++                                       className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/60..."
+-                                       className="rounded-full border border-white/20 px-3 py-1 text-xs text-haze tra..."
+                                      >
++                                       Reset template
+                                    <textarea
+                                      value={"# Budget Relay\nimport sys\n\n\ndef min_length(costs, target):\n    # T..."}
+                                      onChange={function onChange}
++                                     className="mt-3 h-[360px] w-full rounded-2xl border border-white/10 bg-black/50 ..."
+-                                     className="mt-3 h-[360px] w-full rounded-2xl border border-white/12 bg-black/55 ..."
+                                    >
+                                    <div
++                                     className="mt-3 flex flex-wrap gap-3 text-xs text-white/60"
+-                                     className="mt-3 flex flex-wrap gap-3 text-xs text-haze"
+                                    >
+                                      <span
++                                       className="rounded-full bg-white/10 px-3 py-1"
+-                                       className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1"
+                                      >
++                                       Auto-save
+                                      <span
++                                       className="rounded-full bg-white/10 px-3 py-1"
+-                                       className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1"
+                                      >
++                                       Language templates
+                                      <span
++                                       className="rounded-full bg-white/10 px-3 py-1"
+-                                       className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1"
+                                      >
++                                       Complexity guide
+                                  <div className="space-y-4">
+                                    <div className="flex flex-...">
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transitio..."
+-                                       className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tr..."
+                                      >
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transitio..."
+-                                       className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tr..."
+                                      >
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transitio..."
+-                                       className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tr..."
+                                      >
+                                    <div
++                                     className="rounded-2xl border border-white/10 bg-white/5 p-4"
+-                                     className="rounded-2xl border border-white/12 bg-white/[0.04] p-4"
+                                    >
+                                      <div
++                                       className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                       className="text-xs uppercase tracking-[0.2em] text-haze"
+                                      >
++                                       Input
+                                      <pre
++                                       className="mt-3 whitespace-pre-wrap text-xs text-white/80"
+-                                       className="mt-3 whitespace-pre-wrap text-xs text-mist"
+                                      >
++                                       {"6 11\n1 2 3 4 5 1"}
+                                    <div
++                                     className="rounded-2xl border border-white/10 bg-white/5 p-4"
+-                                     className="rounded-2xl border border-white/12 bg-white/[0.04] p-4"
+                                    >
+                                      <div
++                                       className="flex items-center justify-between text-xs text-white/50"
+-                                       className="flex items-center justify-between text-xs text-haze"
+                                      >
+                                        <span>
+                                        <span
++                                         className="rounded-full bg-white/10 px-2 py-1 text-[10px] uppercase tracking..."
+-                                         className="rounded-full border border-white/12 bg-white/[0.04] px-2 py-1 tex..."
+                                        >
++                                         Ready
+                                      <pre
++                                       className="mt-3 whitespace-pre-wrap text-xs text-white/80"
+-                                       className="mt-3 whitespace-pre-wrap text-xs text-mist"
+                                      >
++                                       3
+                                      <div
++                                       className="mt-3 text-[11px] uppercase tracking-[0.2em] text-white/40"
+-                                       className="mt-3 text-[11px] uppercase tracking-[0.2em] text-haze"
+                                      >
+                                    <div className="grid grid-...">
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="w-full rounded-full bg-electric px-4 py-3 text-sm font-semibold tex..."
+-                                       className="w-full rounded-xl border border-aurora/45 bg-gradient-to-b from-aur..."
+                                      >
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
+                                        disabled={false}
++                                       className="w-full rounded-full border border-electric/60 px-4 py-3 text-sm fon..."
+-                                       className="w-full rounded-xl border border-electric/60 px-4 py-3 text-sm font-..."
+                                      >
++                                       Submit
+                                    <div
++                                     className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text..."
+-                                     className="rounded-2xl border border-white/12 bg-black/30 px-4 py-3 text-xs text..."
+                                    >
+                                      <div className="grid grid-...">
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Cache
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           BYPASS
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Queue wait
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           -
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Rate budget
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           -
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Reset in
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           -
+                                <div
++                                 className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5"
+-                                 className="mt-6 rounded-2xl border border-white/12 bg-white/[0.04] p-5"
+                                >
+                                  <div
++                                   className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                   className="text-xs uppercase tracking-[0.2em] text-haze"
+                                  >
++                                   Run tests
+                                  <div className="mt-4 grid ...">
+                                    <div className="flex flex-...">
+                                      <div>
+                                        <div
++                                         className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                         className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                        >
++                                         Sample 1
+                                        <div
++                                         className="mt-1 text-white/80"
+-                                         className="mt-1 text-mist"
+                                        >
++                                         Expected: 3
+                                      <div className="flex items...">
+                                        <span>
+                                        <span
++                                         className="text-white/50"
+-                                         className="text-haze"
+                                        >
++                                         -
+                                    <div className="flex flex-...">
+                                      <div>
+                                        <div
++                                         className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                         className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                        >
++                                         Sample 2
+                                        <div
++                                         className="mt-1 text-white/80"
+-                                         className="mt-1 text-mist"
+                                        >
++                                         Expected: 0
+                                      <div className="flex items...">
+                                        <span>
+                                        <span
++                                         className="text-white/50"
+-                                         className="text-haze"
+                                        >
++                                         -
+                                <div
++                                 className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5"
+-                                 className="mt-6 rounded-2xl border border-white/12 bg-white/[0.04] p-5"
+                                >
+                                  <div className="flex items...">
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Recent runs
+                                    <div
++                                     className="text-[11px] uppercase tracking-[0.2em] text-white/40"
+-                                     className="text-[11px] uppercase tracking-[0.2em] text-haze/90"
+                                    >
++                                     Stored per problem
+-                                     Stored this session
+                                  ...
+                      ...
+                    ...
+          ...
+
+[01:01:11.528] Browser ERROR   uncaughtError: Error: Maximum update depth exceeded. This can happen when a component repeatedly calls setState inside componentWillUpdate or componentDidUpdate. React limits the number of nested updates to prevent infinite loops.
+[01:01:13.627] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:01:13.920] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:01:15.853] Browser ERROR   The result of getServerSnapshot should be cached to avoid an infinite loop
+[01:01:15.853] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollAndFocusHandler segmentPath={[...]}>
+        <InnerScrollAndFocusHandler segmentPath={[...]} focusAndScrollRef={{apply:false, ...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="budget-relay/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+                <RedirectBoundary>
+                  <RedirectErrorBoundary router={{...}}>
+                    <InnerLayoutRouter url="/problems/..." tree={[...]} params={{slug:"budg..."}} ...>
+                      <SegmentViewNode type="page" pagePath="problems/[...">
+                        <SegmentTrieNode>
+                        <ProblemDetailPage>
+                          <div className="page-shell...">
+                            <div>
+                            <div>
+                            <ProblemRunner title="Budget Relay" problemSlug="budget-relay" problemId="internal:b..." ...>
+                              <div
++                               className="glass rounded-3xl p-6 shadow-card"
+-                               className="glass card-sheen rounded-3xl border border-white/15 p-6 shadow-card md:p-7"
+                              >
+                                <div className="flex flex-...">
+                                  <div>
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Problem Runner
+                                    <h2
++                                     className="mt-2 text-2xl font-semibold"
+-                                     className="mt-2 text-2xl font-semibold text-mist"
+                                    >
++                                     Run your solution
+                                    <div
++                                     className="mt-2 text-sm text-white/60"
+-                                     className="mt-2 text-sm text-haze"
+                                    >
++                                     Budget Relay
+                                  <div className="flex flex-...">
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Python
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Java
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     C++
+                                <div className="mt-6 grid ...">
+                                  <div>
+                                    <div
++                                     className="flex items-center justify-between text-xs text-white/60"
+-                                     className="flex items-center justify-between text-xs text-haze"
+                                    >
+                                      <span>
+                                      <button
+                                        type="button"
+                                        onClick={function handleReset}
++                                       className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/60..."
+-                                       className="rounded-full border border-white/20 px-3 py-1 text-xs text-haze tra..."
+                                      >
++                                       Reset template
+                                    <textarea
+                                      value={"# Budget Relay\nimport sys\n\n\ndef min_length(costs, target):\n    # T..."}
+                                      onChange={function onChange}
++                                     className="mt-3 h-[360px] w-full rounded-2xl border border-white/10 bg-black/50 ..."
+-                                     className="mt-3 h-[360px] w-full rounded-2xl border border-white/12 bg-black/55 ..."
+                                    >
+                                    <div
++                                     className="mt-3 flex flex-wrap gap-3 text-xs text-white/60"
+-                                     className="mt-3 flex flex-wrap gap-3 text-xs text-haze"
+                                    >
+                                      <span
++                                       className="rounded-full bg-white/10 px-3 py-1"
+-                                       className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1"
+                                      >
++                                       Auto-save
+                                      <span
++                                       className="rounded-full bg-white/10 px-3 py-1"
+-                                       className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1"
+                                      >
++                                       Language templates
+                                      <span
++                                       className="rounded-full bg-white/10 px-3 py-1"
+-                                       className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1"
+                                      >
++                                       Complexity guide
+                                  <div className="space-y-4">
+                                    <div className="flex flex-...">
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transitio..."
+-                                       className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tr..."
+                                      >
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transitio..."
+-                                       className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tr..."
+                                      >
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transitio..."
+-                                       className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tr..."
+                                      >
+                                    <div
++                                     className="rounded-2xl border border-white/10 bg-white/5 p-4"
+-                                     className="rounded-2xl border border-white/12 bg-white/[0.04] p-4"
+                                    >
+                                      <div
++                                       className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                       className="text-xs uppercase tracking-[0.2em] text-haze"
+                                      >
++                                       Input
+                                      <pre
++                                       className="mt-3 whitespace-pre-wrap text-xs text-white/80"
+-                                       className="mt-3 whitespace-pre-wrap text-xs text-mist"
+                                      >
++                                       {"6 11\n1 2 3 4 5 1"}
+                                    <div
++                                     className="rounded-2xl border border-white/10 bg-white/5 p-4"
+-                                     className="rounded-2xl border border-white/12 bg-white/[0.04] p-4"
+                                    >
+                                      <div
++                                       className="flex items-center justify-between text-xs text-white/50"
+-                                       className="flex items-center justify-between text-xs text-haze"
+                                      >
+                                        <span>
+                                        <span
++                                         className="rounded-full bg-white/10 px-2 py-1 text-[10px] uppercase tracking..."
+-                                         className="rounded-full border border-white/12 bg-white/[0.04] px-2 py-1 tex..."
+                                        >
++                                         Ready
+                                      <pre
++                                       className="mt-3 whitespace-pre-wrap text-xs text-white/80"
+-                                       className="mt-3 whitespace-pre-wrap text-xs text-mist"
+                                      >
++                                       3
+                                      <div
++                                       className="mt-3 text-[11px] uppercase tracking-[0.2em] text-white/40"
+-                                       className="mt-3 text-[11px] uppercase tracking-[0.2em] text-haze"
+                                      >
+                                    <div className="grid grid-...">
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
++                                       className="w-full rounded-full bg-electric px-4 py-3 text-sm font-semibold tex..."
+-                                       className="w-full rounded-xl border border-aurora/45 bg-gradient-to-b from-aur..."
+                                      >
+                                      <button
+                                        type="button"
+                                        onClick={function onClick}
+                                        disabled={false}
++                                       className="w-full rounded-full border border-electric/60 px-4 py-3 text-sm fon..."
+-                                       className="w-full rounded-xl border border-electric/60 px-4 py-3 text-sm font-..."
+                                      >
++                                       Submit
+                                    <div
++                                     className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text..."
+-                                     className="rounded-2xl border border-white/12 bg-black/30 px-4 py-3 text-xs text..."
+                                    >
+                                      <div className="grid grid-...">
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Cache
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           BYPASS
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Queue wait
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           -
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Rate budget
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           -
+                                        <div>
+                                          <div
++                                           className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                           className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                          >
++                                           Reset in
+                                          <div
++                                           className="mt-1"
+-                                           className="mt-1 text-mist"
+                                          >
++                                           -
+                                <div
++                                 className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5"
+-                                 className="mt-6 rounded-2xl border border-white/12 bg-white/[0.04] p-5"
+                                >
+                                  <div
++                                   className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                   className="text-xs uppercase tracking-[0.2em] text-haze"
+                                  >
++                                   Run tests
+                                  <div className="mt-4 grid ...">
+                                    <div className="flex flex-...">
+                                      <div>
+                                        <div
++                                         className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                         className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                        >
++                                         Sample 1
+                                        <div
++                                         className="mt-1 text-white/80"
+-                                         className="mt-1 text-mist"
+                                        >
++                                         Expected: 3
+                                      <div className="flex items...">
+                                        <span>
+                                        <span
++                                         className="text-white/50"
+-                                         className="text-haze"
+                                        >
++                                         -
+                                    <div className="flex flex-...">
+                                      <div>
+                                        <div
++                                         className="text-[11px] uppercase tracking-[0.2em] text-white/50"
+-                                         className="text-[11px] uppercase tracking-[0.2em] text-haze"
+                                        >
++                                         Sample 2
+                                        <div
++                                         className="mt-1 text-white/80"
+-                                         className="mt-1 text-mist"
+                                        >
++                                         Expected: 0
+                                      <div className="flex items...">
+                                        <span>
+                                        <span
++                                         className="text-white/50"
+-                                         className="text-haze"
+                                        >
++                                         -
+                                <div
++                                 className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5"
+-                                 className="mt-6 rounded-2xl border border-white/12 bg-white/[0.04] p-5"
+                                >
+                                  <div className="flex items...">
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Recent runs
+                                    <div
++                                     className="text-[11px] uppercase tracking-[0.2em] text-white/40"
+-                                     className="text-[11px] uppercase tracking-[0.2em] text-haze/90"
+                                    >
++                                     Stored per problem
+-                                     Stored this session
+                                  ...
+                      ...
+                    ...
+          ...
+
+[01:01:15.853] Browser ERROR   uncaughtError: Error: Maximum update depth exceeded. This can happen when a component repeatedly calls setState inside componentWillUpdate or componentDidUpdate. React limits the number of nested updates to prevent infinite loops.
+[01:02:23.054] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:02:23.360] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:02:26.293] Browser ERROR   The result of getServerSnapshot should be cached to avoid an infinite loop
+[01:02:26.293] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollAndFocusHandler segmentPath={[...]}>
+        <InnerScrollAndFocusHandler segmentPath={[...]} focusAndScrollRef={{apply:false, ...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="budget-relay/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+                <RedirectBoundary>
+                  <RedirectErrorBoundary router={{...}}>
+                    <InnerLayoutRouter url="/problems/..." tree={[...]} params={{slug:"budg..."}} ...>
+                      <SegmentViewNode type="page" pagePath="problems/[...">
+                        <SegmentTrieNode>
+                        <ProblemDetailPage>
+                          <div className="page-shell...">
+                            <div>
+                            <div>
+                            <ProblemRunner title="Budget Relay" problemSlug="budget-relay" problemId="internal:b..." ...>
+                              <div
++                               className="glass rounded-3xl p-6 shadow-card"
+-                               className="glass card-sheen rounded-3xl border border-white/15 p-6 shadow-card md:p-7"
+                              >
+                                <div className="flex flex-...">
+                                  <div>
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Problem Runner
+                                    <h2
++                                     className="mt-2 text-2xl font-semibold"
+-                                     className="mt-2 text-2xl font-semibold text-mist"
+                                    >
++                                     Run your solution
+                                    <div
++                                     className="mt-2 text-sm text-white/60"
+-                                     className="mt-2 text-sm text-haze"
+                                    >
++                                     Budget Relay
+                                  <div className="flex flex-...">
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Python
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Java
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     C++
+                                <div
++                                 className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]"
+-                                 className="mt-6"
+                                >
+                                  <div
+-                                   className={"editor-split "}
+-                                   style={{--split-left:"60.00%"}}
+                                  >
+                                    <div
++                                     className="flex items-center justify-between text-xs text-white/60"
+-                                     className="editor-split-left"
+                                    >
++                                     <span className="uppercase tracking-[0.2em]">
+-                                     <div className="editor-chrome">
+                                      ...
+                                    ...
+                                  ...
+                                ...
+                      ...
+                    ...
+          ...
+
+[01:02:26.293] Browser ERROR   uncaughtError: Error: Maximum update depth exceeded. This can happen when a component repeatedly calls setState inside componentWillUpdate or componentDidUpdate. React limits the number of nested updates to prevent infinite loops.
+[01:02:29.890] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:02:30.177] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:02:32.158] Browser ERROR   The result of getServerSnapshot should be cached to avoid an infinite loop
+[01:02:32.158] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollAndFocusHandler segmentPath={[...]}>
+        <InnerScrollAndFocusHandler segmentPath={[...]} focusAndScrollRef={{apply:false, ...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="budget-relay/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+                <RedirectBoundary>
+                  <RedirectErrorBoundary router={{...}}>
+                    <InnerLayoutRouter url="/problems/..." tree={[...]} params={{slug:"budg..."}} ...>
+                      <SegmentViewNode type="page" pagePath="problems/[...">
+                        <SegmentTrieNode>
+                        <ProblemDetailPage>
+                          <div className="page-shell...">
+                            <div>
+                            <div>
+                            <ProblemRunner title="Budget Relay" problemSlug="budget-relay" problemId="internal:b..." ...>
+                              <div
++                               className="glass rounded-3xl p-6 shadow-card"
+-                               className="glass card-sheen rounded-3xl border border-white/15 p-6 shadow-card md:p-7"
+                              >
+                                <div className="flex flex-...">
+                                  <div>
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Problem Runner
+                                    <h2
++                                     className="mt-2 text-2xl font-semibold"
+-                                     className="mt-2 text-2xl font-semibold text-mist"
+                                    >
++                                     Run your solution
+                                    <div
++                                     className="mt-2 text-sm text-white/60"
+-                                     className="mt-2 text-sm text-haze"
+                                    >
++                                     Budget Relay
+                                  <div className="flex flex-...">
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Python
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Java
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     C++
+                                <div
++                                 className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]"
+-                                 className="mt-6"
+                                >
+                                  <div
+-                                   className={"editor-split "}
+-                                   style={{--split-left:"60.00%"}}
+                                  >
+                                    <div
++                                     className="flex items-center justify-between text-xs text-white/60"
+-                                     className="editor-split-left"
+                                    >
++                                     <span className="uppercase tracking-[0.2em]">
+-                                     <div className="editor-chrome">
+                                      ...
+                                    ...
+                                  ...
+                                ...
+                      ...
+                    ...
+          ...
+
+[01:02:32.158] Browser ERROR   uncaughtError: Error: Maximum update depth exceeded. This can happen when a component repeatedly calls setState inside componentWillUpdate or componentDidUpdate. React limits the number of nested updates to prevent infinite loops.
+[01:02:35.666] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:02:35.918] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:02:39.046] Browser ERROR   The result of getServerSnapshot should be cached to avoid an infinite loop
+[01:02:39.046] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollAndFocusHandler segmentPath={[...]}>
+        <InnerScrollAndFocusHandler segmentPath={[...]} focusAndScrollRef={{apply:false, ...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="budget-relay/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+                <RedirectBoundary>
+                  <RedirectErrorBoundary router={{...}}>
+                    <InnerLayoutRouter url="/problems/..." tree={[...]} params={{slug:"budg..."}} ...>
+                      <SegmentViewNode type="page" pagePath="problems/[...">
+                        <SegmentTrieNode>
+                        <ProblemDetailPage>
+                          <div className="page-shell...">
+                            <div>
+                            <div>
+                            <ProblemRunner title="Budget Relay" problemSlug="budget-relay" problemId="internal:b..." ...>
+                              <div
++                               className="glass rounded-3xl p-6 shadow-card"
+-                               className="glass card-sheen rounded-3xl border border-white/15 p-6 shadow-card md:p-7"
+                              >
+                                <div className="flex flex-...">
+                                  <div>
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Problem Runner
+                                    <h2
++                                     className="mt-2 text-2xl font-semibold"
+-                                     className="mt-2 text-2xl font-semibold text-mist"
+                                    >
++                                     Run your solution
+                                    <div
++                                     className="mt-2 text-sm text-white/60"
+-                                     className="mt-2 text-sm text-haze"
+                                    >
++                                     Budget Relay
+                                  <div className="flex flex-...">
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Python
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Java
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     C++
+                                <div
++                                 className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]"
+-                                 className="mt-6"
+                                >
+                                  <div
+-                                   className={"editor-split "}
+-                                   style={{--split-left:"60.00%"}}
+                                  >
+                                    <div
++                                     className="flex items-center justify-between text-xs text-white/60"
+-                                     className="editor-split-left"
+                                    >
++                                     <span className="uppercase tracking-[0.2em]">
+-                                     <div className="editor-chrome">
+                                      ...
+                                    ...
+                                  ...
+                                ...
+                      ...
+                    ...
+          ...
+
+[01:02:39.046] Browser ERROR   uncaughtError: Error: Maximum update depth exceeded. This can happen when a component repeatedly calls setState inside componentWillUpdate or componentDidUpdate. React limits the number of nested updates to prevent infinite loops.
+[01:02:40.621] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:02:40.906] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:02:44.503] Browser ERROR   The result of getServerSnapshot should be cached to avoid an infinite loop
+[01:02:44.503] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollAndFocusHandler segmentPath={[...]}>
+        <InnerScrollAndFocusHandler segmentPath={[...]} focusAndScrollRef={{apply:false, ...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="budget-relay/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+                <RedirectBoundary>
+                  <RedirectErrorBoundary router={{...}}>
+                    <InnerLayoutRouter url="/problems/..." tree={[...]} params={{slug:"budg..."}} ...>
+                      <SegmentViewNode type="page" pagePath="problems/[...">
+                        <SegmentTrieNode>
+                        <ProblemDetailPage>
+                          <div className="page-shell...">
+                            <div>
+                            <div>
+                            <ProblemRunner title="Budget Relay" problemSlug="budget-relay" problemId="internal:b..." ...>
+                              <div
++                               className="glass rounded-3xl p-6 shadow-card"
+-                               className="glass card-sheen rounded-3xl border border-white/15 p-6 shadow-card md:p-7"
+                              >
+                                <div className="flex flex-...">
+                                  <div>
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Problem Runner
+                                    <h2
++                                     className="mt-2 text-2xl font-semibold"
+-                                     className="mt-2 text-2xl font-semibold text-mist"
+                                    >
++                                     Run your solution
+                                    <div
++                                     className="mt-2 text-sm text-white/60"
+-                                     className="mt-2 text-sm text-haze"
+                                    >
++                                     Budget Relay
+                                  <div className="flex flex-...">
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Python
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Java
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     C++
+                                <div
++                                 className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]"
+-                                 className="mt-6"
+                                >
+                                  <div
+-                                   className={"editor-split "}
+-                                   style={{--split-left:"60.00%"}}
+                                  >
+                                    <div
++                                     className="flex items-center justify-between text-xs text-white/60"
+-                                     className="editor-split-left"
+                                    >
++                                     <span className="uppercase tracking-[0.2em]">
+-                                     <div className="editor-chrome">
+                                      ...
+                                    ...
+                                  ...
+                                ...
+                      ...
+                    ...
+          ...
+
+[01:02:44.503] Browser ERROR   uncaughtError: Error: Maximum update depth exceeded. This can happen when a component repeatedly calls setState inside componentWillUpdate or componentDidUpdate. React limits the number of nested updates to prevent infinite loops.
+[01:02:45.373] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:02:45.689] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:02:47.278] Browser ERROR   The result of getServerSnapshot should be cached to avoid an infinite loop
+[01:02:47.278] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollAndFocusHandler segmentPath={[...]}>
+        <InnerScrollAndFocusHandler segmentPath={[...]} focusAndScrollRef={{apply:false, ...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="budget-relay/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+                <RedirectBoundary>
+                  <RedirectErrorBoundary router={{...}}>
+                    <InnerLayoutRouter url="/problems/..." tree={[...]} params={{slug:"budg..."}} ...>
+                      <SegmentViewNode type="page" pagePath="problems/[...">
+                        <SegmentTrieNode>
+                        <ProblemDetailPage>
+                          <div className="page-shell...">
+                            <div>
+                            <div>
+                            <ProblemRunner title="Budget Relay" problemSlug="budget-relay" problemId="internal:b..." ...>
+                              <div
++                               className="glass rounded-3xl p-6 shadow-card"
+-                               className="glass card-sheen rounded-3xl border border-white/15 p-6 shadow-card md:p-7"
+                              >
+                                <div className="flex flex-...">
+                                  <div>
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Problem Runner
+                                    <h2
++                                     className="mt-2 text-2xl font-semibold"
+-                                     className="mt-2 text-2xl font-semibold text-mist"
+                                    >
++                                     Run your solution
+                                    <div
++                                     className="mt-2 text-sm text-white/60"
+-                                     className="mt-2 text-sm text-haze"
+                                    >
++                                     Budget Relay
+                                  <div className="flex flex-...">
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Python
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Java
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     C++
+                                <div
++                                 className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]"
+-                                 className="mt-6"
+                                >
+                                  <div
+-                                   className={"editor-split "}
+-                                   style={{--split-left:"60.00%"}}
+                                  >
+                                    <div
++                                     className="flex items-center justify-between text-xs text-white/60"
+-                                     className="editor-split-left"
+                                    >
++                                     <span className="uppercase tracking-[0.2em]">
+-                                     <div className="editor-chrome">
+                                      ...
+                                    ...
+                                  ...
+                                ...
+                      ...
+                    ...
+          ...
+
+[01:02:47.278] Browser ERROR   uncaughtError: Error: Maximum update depth exceeded. This can happen when a component repeatedly calls setState inside componentWillUpdate or componentDidUpdate. React limits the number of nested updates to prevent infinite loops.
+[01:03:59.380] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:03:59.706] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:04:01.692] Browser ERROR   The result of getServerSnapshot should be cached to avoid an infinite loop
+[01:04:01.692] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollAndFocusHandler segmentPath={[...]}>
+        <InnerScrollAndFocusHandler segmentPath={[...]} focusAndScrollRef={{apply:false, ...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="budget-relay/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+                <RedirectBoundary>
+                  <RedirectErrorBoundary router={{...}}>
+                    <InnerLayoutRouter url="/problems/..." tree={[...]} params={{slug:"budg..."}} ...>
+                      <SegmentViewNode type="page" pagePath="problems/[...">
+                        <SegmentTrieNode>
+                        <ProblemDetailPage>
+                          <div className="page-shell...">
+                            <div>
+                            <div>
+                            <ProblemRunner title="Budget Relay" problemSlug="budget-relay" problemId="internal:b..." ...>
+                              <div
++                               className="glass rounded-3xl p-6 shadow-card"
+-                               className="glass card-sheen rounded-3xl border border-white/15 p-6 shadow-card md:p-7"
+                              >
+                                <div className="flex flex-...">
+                                  <div>
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Problem Runner
+                                    <h2
++                                     className="mt-2 text-2xl font-semibold"
+-                                     className="mt-2 text-2xl font-semibold text-mist"
+                                    >
++                                     Run your solution
+                                    <div
++                                     className="mt-2 text-sm text-white/60"
+-                                     className="mt-2 text-sm text-haze"
+                                    >
++                                     Budget Relay
+                                  <div className="flex flex-...">
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Python
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Java
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     C++
+                                <div
++                                 className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]"
+-                                 className="mt-6"
+                                >
+                                  <div
+-                                   className={"editor-split "}
+-                                   style={{--split-left:"60.00%"}}
+                                  >
+                                    <div
++                                     className="flex items-center justify-between text-xs text-white/60"
+-                                     className="editor-split-left"
+                                    >
++                                     <span className="uppercase tracking-[0.2em]">
+-                                     <div className="editor-chrome">
+                                      ...
+                                    ...
+                                  ...
+                                ...
+                      ...
+                    ...
+          ...
+
+[01:04:01.692] Browser ERROR   uncaughtError: Error: Maximum update depth exceeded. This can happen when a component repeatedly calls setState inside componentWillUpdate or componentDidUpdate. React limits the number of nested updates to prevent infinite loops.
+[01:20:22.799] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:20:25.017] Browser ERROR   The result of getServerSnapshot should be cached to avoid an infinite loop
+[01:20:25.017] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollAndFocusHandler segmentPath={[...]}>
+        <InnerScrollAndFocusHandler segmentPath={[...]} focusAndScrollRef={{apply:false, ...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="budget-relay/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+                <RedirectBoundary>
+                  <RedirectErrorBoundary router={{...}}>
+                    <InnerLayoutRouter url="/problems/..." tree={[...]} params={{slug:"budg..."}} ...>
+                      <SegmentViewNode type="page" pagePath="problems/[...">
+                        <SegmentTrieNode>
+                        <ProblemDetailPage>
+                          <div className="page-shell...">
+                            <div>
+                            <div>
+                            <ProblemRunner title="Budget Relay" problemSlug="budget-relay" problemId="internal:b..." ...>
+                              <div
++                               className="glass rounded-3xl p-6 shadow-card"
+-                               className="glass card-sheen rounded-3xl border border-white/15 p-6 shadow-card md:p-7"
+                              >
+                                <div className="flex flex-...">
+                                  <div>
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Problem Runner
+                                    <h2
++                                     className="mt-2 text-2xl font-semibold"
+-                                     className="mt-2 text-2xl font-semibold text-mist"
+                                    >
++                                     Run your solution
+                                    <div
++                                     className="mt-2 text-sm text-white/60"
+-                                     className="mt-2 text-sm text-haze"
+                                    >
++                                     Budget Relay
+                                  <div className="flex flex-...">
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Python
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Java
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     C++
+                                <div
++                                 className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]"
+-                                 className="mt-6"
+                                >
+                                  <div
+-                                   className={"editor-split "}
+-                                   style={{--split-left:"60.00%"}}
+                                  >
+                                    <div
++                                     className="flex items-center justify-between text-xs text-white/60"
+-                                     className="editor-split-left"
+                                    >
++                                     <span className="uppercase tracking-[0.2em]">
+-                                     <div className="editor-chrome">
+                                      ...
+                                    ...
+                                  ...
+                                ...
+                      ...
+                    ...
+          ...
+
+[01:20:25.017] Browser ERROR   uncaughtError: Error: Maximum update depth exceeded. This can happen when a component repeatedly calls setState inside componentWillUpdate or componentDidUpdate. React limits the number of nested updates to prevent infinite loops.
+[01:42:43.494] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:43:16.493] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:43:18.651] Browser ERROR   The result of getServerSnapshot should be cached to avoid an infinite loop
+[01:43:18.651] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollAndFocusHandler segmentPath={[...]}>
+        <InnerScrollAndFocusHandler segmentPath={[...]} focusAndScrollRef={{apply:false, ...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="budget-relay/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+                <RedirectBoundary>
+                  <RedirectErrorBoundary router={{...}}>
+                    <InnerLayoutRouter url="/problems/..." tree={[...]} params={{slug:"budg..."}} ...>
+                      <SegmentViewNode type="page" pagePath="problems/[...">
+                        <SegmentTrieNode>
+                        <ProblemDetailPage>
+                          <div className="page-shell...">
+                            <div>
+                            <div>
+                            <ProblemRunner title="Budget Relay" problemSlug="budget-relay" problemId="internal:b..." ...>
+                              <div
++                               className="glass rounded-3xl p-6 shadow-card"
+-                               className="glass card-sheen rounded-3xl border border-white/15 p-6 shadow-card md:p-7"
+                              >
+                                <div className="flex flex-...">
+                                  <div>
+                                    <div
++                                     className="text-xs uppercase tracking-[0.2em] text-white/50"
+-                                     className="text-xs uppercase tracking-[0.2em] text-haze"
+                                    >
++                                     Problem Runner
+                                    <h2
++                                     className="mt-2 text-2xl font-semibold"
+-                                     className="mt-2 text-2xl font-semibold text-mist"
+                                    >
++                                     Run your solution
+                                    <div
++                                     className="mt-2 text-sm text-white/60"
+-                                     className="mt-2 text-sm text-haze"
+                                    >
++                                     Budget Relay
+                                  <div className="flex flex-...">
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Python
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     Java
+                                    <button
+                                      type="button"
+                                      onClick={function onClick}
++                                     className="rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ..."
+-                                     className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] tran..."
+                                    >
++                                     C++
+                                <div
++                                 className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]"
+-                                 className="mt-6"
+                                >
+                                  <div
+-                                   className={"editor-split "}
+-                                   style={{--split-left:"60.00%"}}
+                                  >
+                                    <div
++                                     className="flex items-center justify-between text-xs text-white/60"
+-                                     className="editor-split-left"
+                                    >
++                                     <span className="uppercase tracking-[0.2em]">
+-                                     <div className="editor-chrome">
+                                      ...
+                                    ...
+                                  ...
+                                ...
+                      ...
+                    ...
+          ...
+
+[01:43:18.651] Browser ERROR   uncaughtError: Error: Maximum update depth exceeded. This can happen when a component repeatedly calls setState inside componentWillUpdate or componentDidUpdate. React limits the number of nested updates to prevent infinite loops.

@@ -2,6 +2,8 @@
 
 import { useMemo, useRef, useState } from "react";
 import type { Lesson } from "@/lib/lessons";
+import { PremiumCodeEditor } from "@/components/PremiumCodeEditor";
+import { SplitPane } from "@/components/SplitPane";
 
 const LANGUAGES = ["Python", "Java", "C++"] as const;
 
@@ -99,6 +101,7 @@ export function InteractiveLessonPlayer({ lesson }: { lesson: Lesson }) {
     rateRemaining: null,
     rateResetSec: null
   });
+  const [resultAnimationSeed, setResultAnimationSeed] = useState(0);
   const [completed, setCompleted] = useState<string[]>(() => {
     if (typeof window === "undefined") {
       return [];
@@ -219,6 +222,7 @@ export function InteractiveLessonPlayer({ lesson }: { lesson: Lesson }) {
         setVerdict("Error");
         setOutput(payload.error || "Runner request failed.");
         setRuntime("-");
+        setResultAnimationSeed((prev) => prev + 1);
         return;
       }
 
@@ -242,6 +246,7 @@ export function InteractiveLessonPlayer({ lesson }: { lesson: Lesson }) {
         } as TestResult;
       });
 
+      setResultAnimationSeed((prev) => prev + 1);
       setTestResults(mapped);
 
       const hasError = mapped.some((item) => item.status === "Error");
@@ -325,146 +330,167 @@ export function InteractiveLessonPlayer({ lesson }: { lesson: Lesson }) {
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="glass card-sheen rounded-3xl border border-white/15 p-6 shadow-card">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div className="text-xs uppercase tracking-[0.2em] text-haze">Checkpoint</div>
-              <h3 className="mt-2 text-xl font-semibold text-mist">{activeCheckpoint.title}</h3>
-              <p className="mt-2 text-sm text-haze">{activeCheckpoint.notes || "No notes."}</p>
-            </div>
-            <div className="flex gap-2">
-              {LANGUAGES.map((entry) => (
+      <div>
+        <SplitPane
+          storageKey={`algoforge:split:lesson-player:${lesson.id}`}
+          left={
+            <div className="editor-chrome">
+              <div className="editor-command-strip">
+                <div>
+                  <div className="text-xs uppercase tracking-[0.2em] text-haze">Checkpoint</div>
+                  <h3 className="mt-1 text-lg font-semibold text-mist">{activeCheckpoint.title}</h3>
+                </div>
+                <div className="flex gap-2">
+                  {LANGUAGES.map((entry) => (
+                    <button
+                      key={entry}
+                      type="button"
+                      onClick={() => setLanguage(entry)}
+                      className={`rounded-full border px-3 py-1 text-xs uppercase tracking-[0.2em] transition ${
+                        language === entry
+                          ? "border-electric/40 bg-electric/10 text-electric"
+                          : "border-white/20 bg-white/[0.03] text-haze hover:text-mist"
+                      }`}
+                    >
+                      {entry}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <p className="mt-3 text-sm text-haze">{activeCheckpoint.notes || "No notes."}</p>
+              <div className="editor-status-row">
+                <span className="editor-status-pill">Cmd/Ctrl + Enter to run</span>
+                <span className="editor-status-pill">Timestamp locked editor</span>
+                <span className="editor-status-pill">Checkpoint-scoped tests</span>
+              </div>
+              <PremiumCodeEditor
+                ariaLabel={`${lesson.title} checkpoint editor`}
+                language={language}
+                value={activeCode}
+                height={388}
+                onChange={(value) => {
+                  setCodeByCheckpoint((prev) => ({
+                    ...prev,
+                    [activeCheckpoint.id]: {
+                      ...(prev[activeCheckpoint.id] || {
+                        Python: activeCheckpoint.starterCode.Python,
+                        Java: activeCheckpoint.starterCode.Java,
+                        "C++": activeCheckpoint.starterCode["C++"]
+                      }),
+                      [language]: value
+                    }
+                  }));
+                }}
+                onRunShortcut={() => {
+                  void runCheckpoint("run");
+                }}
+              />
+
+              <div className="mt-4 grid grid-cols-2 gap-3">
                 <button
-                  key={entry}
                   type="button"
-                  onClick={() => setLanguage(entry)}
-                  className={`rounded-full border px-3 py-1 text-xs uppercase tracking-[0.2em] transition ${
-                    language === entry
-                      ? "border-electric/40 bg-electric/10 text-electric"
-                      : "border-white/20 bg-white/[0.03] text-haze hover:text-mist"
-                  }`}
+                  onClick={() => runCheckpoint("run")}
+                  className="rounded-xl border border-aurora/45 bg-gradient-to-b from-aurora to-electric px-4 py-3 text-sm font-semibold text-ink shadow-glow transition hover:-translate-y-0.5"
                 >
-                  {entry}
+                  Run checkpoint
                 </button>
-              ))}
-            </div>
-          </div>
-
-          <textarea
-            value={activeCode}
-            onChange={(event) => {
-              const value = event.target.value;
-              setCodeByCheckpoint((prev) => ({
-                ...prev,
-                [activeCheckpoint.id]: {
-                  ...(prev[activeCheckpoint.id] || {
-                    Python: activeCheckpoint.starterCode.Python,
-                    Java: activeCheckpoint.starterCode.Java,
-                    "C++": activeCheckpoint.starterCode["C++"]
-                  }),
-                  [language]: value
-                }
-              }));
-            }}
-            className="mt-4 h-[360px] w-full rounded-2xl border border-white/12 bg-black/55 p-4 font-mono text-xs text-mist outline-none transition focus:border-electric/60"
-          />
-
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            <button
-              type="button"
-              onClick={() => runCheckpoint("run")}
-              className="rounded-xl border border-aurora/45 bg-gradient-to-b from-aurora to-electric px-4 py-3 text-sm font-semibold text-ink shadow-glow transition hover:-translate-y-0.5"
-            >
-              Run checkpoint
-            </button>
-            <button
-              type="button"
-              onClick={() => runCheckpoint("submit")}
-              className="rounded-xl border border-electric/60 px-4 py-3 text-sm font-semibold text-electric transition hover:bg-electric/10"
-            >
-              Submit checkpoint
-            </button>
-          </div>
-        </div>
-
-        <div className="space-y-4">
-          <div className="glass card-sheen rounded-3xl border border-white/15 p-5 shadow-card">
-            <div className="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-haze">
-              <span>Output</span>
-              <span className="rounded-full border border-white/12 bg-white/[0.04] px-2 py-1 text-[10px] text-mist">{verdict}</span>
-            </div>
-            <pre className="mt-3 whitespace-pre-wrap text-xs text-mist">{output}</pre>
-            <div className="mt-3 text-[11px] uppercase tracking-[0.2em] text-haze">Runtime: {runtime}</div>
-          </div>
-
-          <div className="glass card-sheen rounded-3xl border border-white/15 p-5 shadow-card text-xs text-haze">
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <div className="text-[11px] uppercase tracking-[0.2em] text-haze">Cache</div>
-                <div className="mt-1 text-mist">{runnerMeta.cacheStatus}</div>
+                <button
+                  type="button"
+                  onClick={() => runCheckpoint("submit")}
+                  className="rounded-xl border border-electric/60 px-4 py-3 text-sm font-semibold text-electric transition hover:bg-electric/10"
+                >
+                  Submit checkpoint
+                </button>
               </div>
-              <div>
-                <div className="text-[11px] uppercase tracking-[0.2em] text-haze">Queue wait</div>
-                <div className="mt-1 text-mist">{runnerMeta.queueMs !== null ? `${runnerMeta.queueMs}ms` : "-"}</div>
-              </div>
-              <div>
-                <div className="text-[11px] uppercase tracking-[0.2em] text-haze">Rate budget</div>
-                <div className="mt-1 text-mist">
-                  {runnerMeta.rateRemaining !== null && runnerMeta.rateLimit !== null
-                    ? `${runnerMeta.rateRemaining}/${runnerMeta.rateLimit}`
-                    : "-"}
+            </div>
+          }
+          right={
+            <div className="space-y-4">
+              <div className="glass card-sheen rounded-3xl border border-white/15 p-5 shadow-card">
+                <div className="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-haze">
+                  <span>Output</span>
+                  <span className="rounded-full border border-white/12 bg-white/[0.04] px-2 py-1 text-[10px] text-mist">{verdict}</span>
                 </div>
+                <pre className="mt-3 whitespace-pre-wrap text-xs text-mist">{output}</pre>
+                <div className="mt-3 text-[11px] uppercase tracking-[0.2em] text-haze">Runtime: {runtime}</div>
               </div>
-              <div>
-                <div className="text-[11px] uppercase tracking-[0.2em] text-haze">Reset in</div>
-                <div className="mt-1 text-mist">{runnerMeta.rateResetSec !== null ? `${runnerMeta.rateResetSec}s` : "-"}</div>
-              </div>
-            </div>
-          </div>
 
-          <div className="glass card-sheen rounded-3xl border border-white/15 p-5 shadow-card">
-            <div className="text-xs uppercase tracking-[0.2em] text-haze">Checkpoint tests</div>
-            <div className="mt-3 grid gap-3">
-              {testResults.length === 0 ? (
-                <div className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text-haze">
-                  No runs yet for this checkpoint.
-                </div>
-              ) : (
-                testResults.map((result, index) => (
-                  <div
-                    key={`${result.label}-${index}`}
-                    className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="text-[11px] uppercase tracking-[0.2em] text-haze">{result.label}</div>
-                      <span
-                        className={`rounded-full px-2 py-1 text-[10px] uppercase tracking-[0.2em] ${
-                          result.status === "Passed"
-                            ? "bg-electric text-ink"
-                            : result.status === "Failed"
-                              ? "bg-ember text-ink"
-                              : result.status === "Error"
-                                ? "bg-white/10 text-white"
-                                : "border border-white/20 text-white/60"
-                        }`}
-                      >
-                        {result.status}
-                      </span>
-                    </div>
-                    <div className="mt-2 text-haze">
-                      {result.expected ? `Expected: ${result.expected}` : result.hidden ? "Hidden assertion" : "No expected output"}
-                    </div>
-                    {result.diagnostic ? (
-                      <div className="mt-1 text-[11px] text-haze">{result.diagnostic}</div>
-                    ) : null}
-                    <div className="mt-1 text-[11px] text-haze">{result.timeMs ? `${result.timeMs}ms` : "-"}</div>
+              <div className="glass card-sheen rounded-3xl border border-white/15 p-5 shadow-card text-xs text-haze">
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <div className="text-[11px] uppercase tracking-[0.2em] text-haze">Cache</div>
+                    <div className="mt-1 text-mist">{runnerMeta.cacheStatus}</div>
                   </div>
-                ))
-              )}
+                  <div>
+                    <div className="text-[11px] uppercase tracking-[0.2em] text-haze">Queue wait</div>
+                    <div className="mt-1 text-mist">{runnerMeta.queueMs !== null ? `${runnerMeta.queueMs}ms` : "-"}</div>
+                  </div>
+                  <div>
+                    <div className="text-[11px] uppercase tracking-[0.2em] text-haze">Rate budget</div>
+                    <div className="mt-1 text-mist">
+                      {runnerMeta.rateRemaining !== null && runnerMeta.rateLimit !== null
+                        ? `${runnerMeta.rateRemaining}/${runnerMeta.rateLimit}`
+                        : "-"}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[11px] uppercase tracking-[0.2em] text-haze">Reset in</div>
+                    <div className="mt-1 text-mist">{runnerMeta.rateResetSec !== null ? `${runnerMeta.rateResetSec}s` : "-"}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="glass card-sheen rounded-3xl border border-white/15 p-5 shadow-card">
+                <div className="text-xs uppercase tracking-[0.2em] text-haze">Checkpoint tests</div>
+                <div className="mt-3 grid gap-3">
+                  {testResults.length === 0 ? (
+                    <div className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text-haze">
+                      No runs yet for this checkpoint.
+                    </div>
+                  ) : (
+                    testResults.map((result, index) => {
+                      const shouldAnimate = result.status !== "Pending";
+
+                      return (
+                        <div
+                          key={`${resultAnimationSeed}-${result.label}-${index}`}
+                          className={`premium-result-row rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs ${
+                            shouldAnimate ? "is-animated" : ""
+                          }`}
+                          style={shouldAnimate ? { animationDelay: `${index * 45}ms` } : undefined}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="text-[11px] uppercase tracking-[0.2em] text-haze">{result.label}</div>
+                            <span
+                              className={`rounded-full px-2 py-1 text-[10px] uppercase tracking-[0.2em] ${
+                                result.status === "Passed"
+                                  ? "bg-electric text-ink"
+                                  : result.status === "Failed"
+                                    ? "bg-ember text-ink"
+                                    : result.status === "Error"
+                                      ? "bg-white/10 text-white"
+                                      : "border border-white/20 text-white/60"
+                              }`}
+                            >
+                              {result.status}
+                            </span>
+                          </div>
+                          <div className="mt-2 text-haze">
+                            {result.expected ? `Expected: ${result.expected}` : result.hidden ? "Hidden assertion" : "No expected output"}
+                          </div>
+                          {result.diagnostic ? (
+                            <div className="mt-1 text-[11px] text-haze">{result.diagnostic}</div>
+                          ) : null}
+                          <div className="mt-1 text-[11px] text-haze">{result.timeMs ? `${result.timeMs}ms` : "-"}</div>
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
+          }
+        />
       </div>
     </div>
   );

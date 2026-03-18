@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
+import { PremiumCodeEditor } from "@/components/PremiumCodeEditor";
+import { SplitPane } from "@/components/SplitPane";
 
 const LANGUAGES = ["Python", "Java", "C++"] as const;
 const MAX_ATTEMPTS = 8;
@@ -102,7 +104,7 @@ function formatRunTime(isoValue: string) {
 
 export function ProblemRunner({
   title,
-  problemSlug: _problemSlug,
+  problemSlug,
   problemId,
   samples,
   starterCode,
@@ -124,6 +126,7 @@ export function ProblemRunner({
     queueMs: null
   });
   const [attempts, setAttempts] = useState<AttemptRecord[]>([]);
+  const [resultAnimationSeed, setResultAnimationSeed] = useState(0);
 
   const sampleCase = useMemo(() => samples[0], [samples]);
 
@@ -154,6 +157,7 @@ export function ProblemRunner({
       setVerdict("Error");
       setOutput(response.error);
       setRuntime("-");
+      setResultAnimationSeed((prev) => prev + 1);
       setTestResults(
         labels.map((label) => ({
           label,
@@ -190,6 +194,7 @@ export function ProblemRunner({
       } as TestResult;
     });
 
+    setResultAnimationSeed((prev) => prev + 1);
     setTestResults(results);
 
     const combinedRuntime = results
@@ -410,149 +415,165 @@ export function ProblemRunner({
         </div>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-        <div>
-          <div className="flex items-center justify-between text-xs text-haze">
-            <span className="uppercase tracking-[0.2em]">Editor</span>
-            <button
-              type="button"
-              onClick={handleReset}
-              className="rounded-full border border-white/20 px-3 py-1 text-xs text-haze transition hover:border-electric/40 hover:text-mist"
-            >
-              Reset template
-            </button>
-          </div>
-          <textarea
-            value={codeByLang[language]}
-            onChange={(event) =>
-              setCodeByLang((prev) => ({
-                ...prev,
-                [language]: event.target.value
-              }))
-            }
-            className="mt-3 h-[360px] w-full rounded-2xl border border-white/12 bg-black/55 p-4 font-mono text-xs text-mist outline-none transition focus:border-electric/60"
-          />
-          <div className="mt-3 flex flex-wrap gap-3 text-xs text-haze">
-            <span className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1">Auto-save</span>
-            <span className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1">Language templates</span>
-            <span className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1">Complexity guide</span>
-          </div>
-        </div>
-
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center gap-2">
-            {["sample", "custom", "tests"].map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => setRunMode(mode as RunMode)}
-                className={`rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] transition ${
-                  runMode === mode
-                    ? "border-electric/40 bg-electric/10 text-electric"
-                    : "border-white/20 bg-white/[0.03] text-haze hover:text-mist"
-                }`}
-              >
-                {mode} run
-              </button>
-            ))}
-          </div>
-          <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-4">
-            <div className="text-xs uppercase tracking-[0.2em] text-haze">
-              Input
-            </div>
-            {runMode === "sample" && sampleCase ? (
-              <pre className="mt-3 whitespace-pre-wrap text-xs text-mist">
-                {sampleCase.input}
-              </pre>
-            ) : null}
-            {runMode === "custom" ? (
-              <textarea
-                value={customInput}
-                onChange={(event) => setCustomInput(event.target.value)}
-                placeholder="Paste custom input here"
-                className="mt-3 h-32 w-full rounded-xl border border-white/12 bg-black/45 p-3 text-xs text-mist outline-none transition focus:border-electric/60"
+      <div className="mt-6">
+        <SplitPane
+          storageKey={`algoforge:split:problem-runner:${problemSlug}`}
+          left={
+            <div className="editor-chrome">
+              <div className="editor-command-strip">
+                <div className="text-xs uppercase tracking-[0.2em] text-haze">
+                  Editor · {language}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="rounded-full border border-white/20 px-3 py-1 text-xs text-haze transition hover:border-electric/40 hover:text-mist"
+                >
+                  Reset template
+                </button>
+              </div>
+              <div className="editor-status-row">
+                <span className="editor-status-pill">Cmd/Ctrl + Enter to run</span>
+                <span className="editor-status-pill">Auto-save session</span>
+                <span className="editor-status-pill">Premium trace surface</span>
+              </div>
+              <PremiumCodeEditor
+                ariaLabel={`${title} ${language} editor`}
+                language={language}
+                value={codeByLang[language]}
+                height={388}
+                onChange={(value) =>
+                  setCodeByLang((prev) => ({
+                    ...prev,
+                    [language]: value
+                  }))
+                }
+                onRunShortcut={() => {
+                  void runExecution("run");
+                }}
               />
-            ) : null}
-            {runMode === "tests" ? (
-              <div className="mt-3 grid gap-2">
-                {samples.map((sample) => (
-                  <div
-                    key={sample.label}
-                    className="rounded-xl border border-white/10 bg-black/30 p-3 text-xs text-mist"
-                  >
-                    <div className="text-[11px] uppercase tracking-[0.2em] text-haze">
-                      {sample.label}
-                    </div>
-                    <pre className="mt-2 whitespace-pre-wrap">{sample.input}</pre>
+            </div>
+          }
+          right={
+            <div className="space-y-4">
+              <div className="editor-command-strip">
+                <div className="text-xs uppercase tracking-[0.2em] text-haze">Run Mode</div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {["sample", "custom", "tests"].map((mode) => (
+                    <button
+                      key={mode}
+                      type="button"
+                      onClick={() => setRunMode(mode as RunMode)}
+                      className={`rounded-full border px-3.5 py-1.5 text-[11px] uppercase tracking-[0.2em] transition ${
+                        runMode === mode
+                          ? "border-electric/40 bg-electric/10 text-electric"
+                          : "border-white/20 bg-white/[0.03] text-haze hover:text-mist"
+                      }`}
+                    >
+                      {mode}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-4">
+                <div className="text-xs uppercase tracking-[0.2em] text-haze">
+                  Input
+                </div>
+                {runMode === "sample" && sampleCase ? (
+                  <pre className="mt-3 whitespace-pre-wrap text-xs text-mist">
+                    {sampleCase.input}
+                  </pre>
+                ) : null}
+                {runMode === "custom" ? (
+                  <textarea
+                    value={customInput}
+                    onChange={(event) => setCustomInput(event.target.value)}
+                    placeholder="Paste custom input here"
+                    className="input-shell mt-3 h-32 w-full p-3 text-xs"
+                  />
+                ) : null}
+                {runMode === "tests" ? (
+                  <div className="mt-3 grid gap-2">
+                    {samples.map((sample) => (
+                      <div
+                        key={sample.label}
+                        className="rounded-xl border border-white/10 bg-black/30 p-3 text-xs text-mist"
+                      >
+                        <div className="text-[11px] uppercase tracking-[0.2em] text-haze">
+                          {sample.label}
+                        </div>
+                        <pre className="mt-2 whitespace-pre-wrap">{sample.input}</pre>
+                      </div>
+                    ))}
                   </div>
-                ))}
+                ) : null}
               </div>
-            ) : null}
-          </div>
-          <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-4">
-            <div className="flex items-center justify-between text-xs text-haze">
-              <span className="uppercase tracking-[0.2em]">Output</span>
-              <span className="rounded-full border border-white/12 bg-white/[0.04] px-2 py-1 text-[10px] uppercase tracking-[0.2em] text-mist">
-                {verdict}
-              </span>
+              <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-4">
+                <div className="flex items-center justify-between text-xs text-haze">
+                  <span className="uppercase tracking-[0.2em]">Output</span>
+                  <span className="rounded-full border border-white/12 bg-white/[0.04] px-2 py-1 text-[10px] uppercase tracking-[0.2em] text-mist transition-colors">
+                    {verdict}
+                  </span>
+                </div>
+                <pre className="mt-3 whitespace-pre-wrap text-xs text-mist">
+                  {output}
+                </pre>
+                <div className="mt-3 text-[11px] uppercase tracking-[0.2em] text-haze">
+                  Runtime: {runtime}
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => runExecution("run")}
+                  className="w-full rounded-xl border border-aurora/45 bg-gradient-to-b from-aurora to-electric px-4 py-3 text-sm font-semibold text-ink shadow-glow transition hover:-translate-y-0.5"
+                >
+                  Run {runMode}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => runExecution("submit")}
+                  disabled={!supportsSubmit}
+                  className="w-full rounded-xl border border-electric/60 px-4 py-3 text-sm font-semibold text-electric transition hover:bg-electric/10 disabled:cursor-not-allowed disabled:border-white/30 disabled:text-white/40"
+                >
+                  {supportsSubmit ? "Submit" : "Submit unavailable"}
+                </button>
+              </div>
+              <div className="rounded-2xl border border-white/12 bg-black/30 px-4 py-3 text-xs text-haze">
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <div className="text-[11px] uppercase tracking-[0.2em] text-haze">Cache</div>
+                    <div className="mt-1 text-mist">{runnerMeta.cacheStatus}</div>
+                  </div>
+                  <div>
+                    <div className="text-[11px] uppercase tracking-[0.2em] text-haze">Queue wait</div>
+                    <div className="mt-1 text-mist">
+                      {runnerMeta.queueMs !== null ? `${runnerMeta.queueMs}ms` : "-"}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[11px] uppercase tracking-[0.2em] text-haze">
+                      Rate budget
+                    </div>
+                    <div className="mt-1 text-mist">
+                      {runnerMeta.rateRemaining !== null && runnerMeta.rateLimit !== null
+                        ? `${runnerMeta.rateRemaining}/${runnerMeta.rateLimit}`
+                        : "-"}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[11px] uppercase tracking-[0.2em] text-haze">
+                      Reset in
+                    </div>
+                    <div className="mt-1 text-mist">
+                      {runnerMeta.rateResetSec !== null ? `${runnerMeta.rateResetSec}s` : "-"}
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <pre className="mt-3 whitespace-pre-wrap text-xs text-mist">
-              {output}
-            </pre>
-            <div className="mt-3 text-[11px] uppercase tracking-[0.2em] text-haze">
-              Runtime: {runtime}
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <button
-              type="button"
-              onClick={() => runExecution("run")}
-              className="w-full rounded-xl border border-aurora/45 bg-gradient-to-b from-aurora to-electric px-4 py-3 text-sm font-semibold text-ink shadow-glow transition hover:-translate-y-0.5"
-            >
-              Run {runMode}
-            </button>
-            <button
-              type="button"
-              onClick={() => runExecution("submit")}
-              disabled={!supportsSubmit}
-              className="w-full rounded-xl border border-electric/60 px-4 py-3 text-sm font-semibold text-electric transition hover:bg-electric/10 disabled:cursor-not-allowed disabled:border-white/30 disabled:text-white/40"
-            >
-              {supportsSubmit ? "Submit" : "Submit unavailable"}
-            </button>
-          </div>
-          <div className="rounded-2xl border border-white/12 bg-black/30 px-4 py-3 text-xs text-haze">
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <div className="text-[11px] uppercase tracking-[0.2em] text-haze">Cache</div>
-                <div className="mt-1 text-mist">{runnerMeta.cacheStatus}</div>
-              </div>
-              <div>
-                <div className="text-[11px] uppercase tracking-[0.2em] text-haze">Queue wait</div>
-                <div className="mt-1 text-mist">
-                  {runnerMeta.queueMs !== null ? `${runnerMeta.queueMs}ms` : "-"}
-                </div>
-              </div>
-              <div>
-                <div className="text-[11px] uppercase tracking-[0.2em] text-haze">
-                  Rate budget
-                </div>
-                <div className="mt-1 text-mist">
-                  {runnerMeta.rateRemaining !== null && runnerMeta.rateLimit !== null
-                    ? `${runnerMeta.rateRemaining}/${runnerMeta.rateLimit}`
-                    : "-"}
-                </div>
-              </div>
-              <div>
-                <div className="text-[11px] uppercase tracking-[0.2em] text-haze">
-                  Reset in
-                </div>
-                <div className="mt-1 text-mist">
-                  {runnerMeta.rateResetSec !== null ? `${runnerMeta.rateResetSec}s` : "-"}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+          }
+        />
       </div>
 
       <div className="mt-6 rounded-2xl border border-white/12 bg-white/[0.04] p-5">
@@ -565,10 +586,14 @@ export function ProblemRunner({
               status: "Pending",
               expected: sample.output
             }))) as TestResult[]).map((result, index) => {
+            const shouldAnimate = result.status !== "Pending";
             return (
               <div
-                key={`${result.label}-${index}`}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs"
+                key={`${resultAnimationSeed}-${result.label}-${index}`}
+                className={`premium-result-row flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs ${
+                  shouldAnimate ? "is-animated" : ""
+                }`}
+                style={shouldAnimate ? { animationDelay: `${index * 45}ms` } : undefined}
               >
                 <div>
                   <div className="text-[11px] uppercase tracking-[0.2em] text-haze">
@@ -621,7 +646,7 @@ export function ProblemRunner({
             attempts.map((attempt) => (
               <div
                 key={attempt.id}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs"
+                className="premium-result-row flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs"
               >
                 <div className="text-mist">
                   <div className="text-[11px] uppercase tracking-[0.2em] text-haze">
