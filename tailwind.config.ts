@@ -5,30 +5,30 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ["'Space Grotesk'", "'IBM Plex Sans'", "sans-serif"],
-        body: ["'IBM Plex Sans'", "'Space Grotesk'", "sans-serif"]
+        display: ["'Urbanist'", "'Manrope'", "sans-serif"],
+        body: ["'Manrope'", "'Urbanist'", "sans-serif"]
       },
       colors: {
-        ink: "#0b1020",
-        night: "#0f172a",
-        slate: "#1f2937",
-        haze: "#8aa2c1",
-        mist: "#d6e2f4",
-        electric: "#00d2d2",
-        ember: "#ff7a59",
-        aurora: "#7cdbff",
-        glow: "#fbe272",
-        steel: "#1b2437"
+        ink: "#070b14",
+        night: "#0d1322",
+        slate: "#1b263d",
+        haze: "#8ea3c5",
+        mist: "#e9eefb",
+        electric: "#5bc0ff",
+        ember: "#f6b56a",
+        aurora: "#9de7ff",
+        glow: "#d8f3ff",
+        steel: "#111a2f"
       },
       boxShadow: {
-        glow: "0 0 0 1px rgba(0,210,210,0.4), 0 18px 45px -20px rgba(0,210,210,0.7)",
-        card: "0 20px 60px -35px rgba(15, 23, 42, 0.6)",
-        inset: "inset 0 0 0 1px rgba(148,163,184,0.2)"
+        glow: "0 0 0 1px rgba(91,192,255,0.42), 0 20px 42px -24px rgba(91,192,255,0.62)",
+        card: "0 26px 62px -42px rgba(2, 6, 18, 0.88)",
+        inset: "inset 0 0 0 1px rgba(159,177,209,0.22)"
       },
       backgroundImage: {
-        "hero-radial": "radial-gradient(1200px 500px at 20% 10%, rgba(124,219,255,0.18), transparent 60%), radial-gradient(900px 600px at 90% 20%, rgba(0,210,210,0.16), transparent 55%)",
-        "grid": "linear-gradient(to right, rgba(148,163,184,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.08) 1px, transparent 1px)",
-        "footer-glow": "radial-gradient(450px 160px at 50% 0%, rgba(255,122,89,0.25), transparent 70%)"
+        "hero-radial": "radial-gradient(1150px 520px at 18% 8%, rgba(157,231,255,0.17), transparent 60%), radial-gradient(860px 610px at 88% 18%, rgba(91,192,255,0.13), transparent 56%)",
+        "grid": "linear-gradient(to right, rgba(159,177,209,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(159,177,209,0.07) 1px, transparent 1px)",
+        "footer-glow": "radial-gradient(460px 180px at 50% 0%, rgba(91,192,255,0.17), transparent 72%)"
       }
     }
   },

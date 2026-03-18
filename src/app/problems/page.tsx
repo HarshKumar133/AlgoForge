@@ -75,16 +75,21 @@ export default async function ProblemsPage({
   });
 
   return (
-    <div className="mx-auto max-w-6xl space-y-10 px-6 py-14">
-      <div className="flex flex-wrap items-end justify-between gap-6">
+    <div className="page-shell space-y-8">
+      <div className="page-hero card-sheen flex flex-wrap items-end justify-between gap-6 px-7 py-8 md:px-8">
         <div className="space-y-4">
           <Badge label="Problem Bank" />
-          <h1 className="text-4xl font-semibold">Unlimited DSA catalog with source filters.</h1>
-          <p className="max-w-2xl text-white/70">
+          <h1 className="text-4xl font-semibold text-mist">Unlimited DSA catalog with source filters.</h1>
+          <p className="max-w-2xl text-haze">
             Browse problems by topic, difficulty, and platform. Deeplink sources are labeled clearly.
           </p>
         </div>
-        <Button href="/pricing" label="Unlock All" variant="primary" />
+        <div className="flex items-center gap-3">
+          <div className="rounded-2xl border border-white/12 bg-white/5 px-4 py-3 text-xs uppercase tracking-[0.2em] text-haze">
+            {page.total} total questions
+          </div>
+          <Button href="/pricing" label="Unlock All" variant="primary" />
+        </div>
       </div>
 
       <div className="glass card-sheen rounded-3xl p-5 shadow-card">
@@ -93,12 +98,12 @@ export default async function ProblemsPage({
             name="search"
             defaultValue={search || ""}
             placeholder="Search problems"
-            className="rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-sm text-white outline-none"
+            className="input-shell px-3 py-2.5"
           />
           <select
             name="source"
             defaultValue={source || ""}
-            className="rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-sm text-white outline-none"
+            className="input-shell px-3 py-2.5"
           >
             <option value="">All sources</option>
             {SOURCE_OPTIONS.map((option) => (
@@ -110,7 +115,7 @@ export default async function ProblemsPage({
           <select
             name="difficulty"
             defaultValue={difficulty || ""}
-            className="rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-sm text-white outline-none"
+            className="input-shell px-3 py-2.5"
           >
             <option value="">All difficulty</option>
             {DIFFICULTIES.map((entry) => (
@@ -121,7 +126,7 @@ export default async function ProblemsPage({
           </select>
           <button
             type="submit"
-            className="rounded-full bg-electric px-4 py-2 text-sm font-semibold text-ink"
+            className="rounded-xl border border-aurora/45 bg-gradient-to-b from-aurora to-electric px-4 py-2 text-sm font-semibold text-ink shadow-glow transition hover:-translate-y-0.5"
           >
             Apply
           </button>
@@ -129,9 +134,9 @@ export default async function ProblemsPage({
 
         <div className="mt-4 flex flex-wrap gap-2">
           <Link
-            href={`/problems${withQuery({ search, source, difficulty, cursor: undefined })}`}
-            className={`rounded-full border px-3 py-1 text-xs uppercase tracking-[0.2em] ${
-              !topic ? "border-electric/50 text-electric" : "border-white/20 text-white/65"
+              href={`/problems${withQuery({ search, source, difficulty, cursor: undefined })}`}
+            className={`rounded-full border px-3 py-1 text-xs uppercase tracking-[0.2em] transition ${
+              !topic ? "border-electric/50 bg-electric/10 text-electric" : "border-white/20 text-haze hover:text-mist"
             }`}
           >
             All topics
@@ -146,10 +151,10 @@ export default async function ProblemsPage({
                 difficulty,
                 cursor: undefined
               })}`}
-              className={`rounded-full border px-3 py-1 text-xs uppercase tracking-[0.2em] ${
+              className={`rounded-full border px-3 py-1 text-xs uppercase tracking-[0.2em] transition ${
                 topic === section.topic
-                  ? "border-electric/50 text-electric"
-                  : "border-white/20 text-white/65"
+                  ? "border-electric/50 bg-electric/10 text-electric"
+                  : "border-white/20 text-haze hover:text-mist"
               }`}
             >
               {section.topic} ({section.count})
@@ -158,7 +163,7 @@ export default async function ProblemsPage({
         </div>
       </div>
 
-      <div className="text-sm text-white/70">
+      <div className="text-sm text-haze">
         Showing {page.items.length} of {page.total} results
       </div>
 
@@ -166,28 +171,28 @@ export default async function ProblemsPage({
         {page.items.map((problem, index) => (
           <div
             key={problem.id}
-            className="glass card-sheen flex flex-wrap items-center justify-between gap-4 rounded-3xl px-6 py-4 shadow-card"
+            className="glass card-sheen flex flex-wrap items-center justify-between gap-4 rounded-3xl px-6 py-4 shadow-card transition hover:-translate-y-0.5"
           >
             <div>
-              <div className="text-xs uppercase tracking-[0.2em] text-white/50">
+              <div className="text-xs uppercase tracking-[0.2em] text-haze">
                 Problem {index + 1}
               </div>
-              <h2 className="mt-2 text-2xl font-semibold">{problem.title}</h2>
-              <p className="mt-2 text-sm text-white/70">{problem.summary}</p>
-              <div className="mt-2 flex flex-wrap gap-3 text-xs text-white/60">
-                <span className="rounded-full bg-white/10 px-3 py-1">{problem.topic}</span>
-                <span className="rounded-full bg-white/10 px-3 py-1">{problem.difficulty}</span>
-                <span className="rounded-full bg-white/10 px-3 py-1">{problem.source}</span>
-                <span className="rounded-full bg-white/10 px-3 py-1">~{problem.timeEstimateMin} min</span>
+              <h2 className="mt-2 text-2xl font-semibold text-mist">{problem.title}</h2>
+              <p className="mt-2 text-sm text-haze">{problem.summary}</p>
+              <div className="mt-2 flex flex-wrap gap-3 text-xs text-haze">
+                <span className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1">{problem.topic}</span>
+                <span className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1">{problem.difficulty}</span>
+                <span className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1">{problem.source}</span>
+                <span className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1">~{problem.timeEstimateMin} min</span>
               </div>
             </div>
             <div className="flex items-center gap-3">
               {problem.sourcePolicy === "deeplink" ? (
-                <span className="rounded-full border border-white/20 px-4 py-2 text-xs uppercase tracking-[0.2em] text-white/60">
+                <span className="rounded-full border border-white/20 px-4 py-2 text-xs uppercase tracking-[0.2em] text-haze">
                   Deeplink source
                 </span>
               ) : null}
-              <Link href={`/problems/${problem.slug}`} className="text-sm text-electric">
+              <Link href={`/problems/${problem.slug}`} className="text-sm font-semibold text-electric hover:text-aurora">
                 Open runner →
               </Link>
             </div>
@@ -205,7 +210,7 @@ export default async function ProblemsPage({
               search,
               cursor: page.nextCursor
             })}`}
-            className="rounded-full border border-electric/60 px-5 py-2 text-sm font-semibold text-electric transition hover:bg-electric/10"
+            className="rounded-xl border border-electric/60 px-5 py-2 text-sm font-semibold text-electric transition hover:bg-electric/10 hover:text-aurora"
           >
             Load more
           </Link>

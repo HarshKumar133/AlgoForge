@@ -4,11 +4,11 @@ import { pricing } from "@/lib/data";
 
 export default function PricingPage() {
   return (
-    <div className="mx-auto max-w-6xl space-y-10 px-6 py-14">
-      <div className="space-y-4">
+    <div className="page-shell space-y-8">
+      <div className="page-hero card-sheen space-y-4 px-7 py-8 md:px-8">
         <Badge label="Pricing" />
-        <h1 className="text-4xl font-semibold">Flexible plans for every learner.</h1>
-        <p className="max-w-2xl text-white/70">
+        <h1 className="text-4xl font-semibold text-mist">Flexible plans for every learner.</h1>
+        <p className="max-w-2xl text-haze">
           Start free, then upgrade when you want unlimited lessons, mock interviews, and mentor
           feedback.
         </p>
@@ -22,10 +22,10 @@ export default function PricingPage() {
             }`}
           >
             <div>
-              <div className="text-xs uppercase tracking-[0.2em] text-white/50">{plan.name}</div>
-              <div className="mt-4 text-3xl font-semibold text-white">{plan.price}</div>
-              <div className="mt-1 text-sm text-white/60">{plan.cadence}</div>
-              <div className="mt-5 grid gap-3 text-sm text-white/70">
+              <div className="text-xs uppercase tracking-[0.2em] text-haze">{plan.name}</div>
+              <div className="mt-4 text-3xl font-semibold text-mist">{plan.price}</div>
+              <div className="mt-1 text-sm text-haze">{plan.cadence}</div>
+              <div className="mt-5 grid gap-3 text-sm text-haze">
                 {plan.features.map((feature) => (
                   <div key={feature} className="flex items-center gap-3">
                     <span className="h-2 w-2 rounded-full bg-electric" />
@@ -44,7 +44,7 @@ export default function PricingPage() {
           </div>
         ))}
       </div>
-      <div className="glass rounded-3xl p-6 text-sm text-white/70">
+      <div className="glass card-sheen rounded-3xl p-6 text-sm text-haze">
         Need team onboarding or custom interview prep? Email us at hello@algoforge.ai.
       </div>
     </div>

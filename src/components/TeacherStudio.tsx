@@ -186,22 +186,22 @@ export function TeacherStudio() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 px-6 py-12">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="page-shell max-w-7xl space-y-8">
+      <div className="page-hero card-sheen flex flex-wrap items-center justify-between gap-4 px-7 py-8 md:px-8">
         <div>
-          <div className="text-xs uppercase tracking-[0.2em] text-white/50">Teacher studio</div>
-          <h1 className="mt-2 text-3xl font-semibold">Interactive lesson authoring</h1>
-          <p className="mt-2 text-sm text-white/70">
+          <div className="text-xs uppercase tracking-[0.2em] text-haze">Teacher studio</div>
+          <h1 className="mt-2 text-3xl font-semibold text-mist">Interactive lesson authoring</h1>
+          <p className="mt-2 text-sm text-haze">
             Build timeline checkpoints, attach problems, configure tests, and publish when validation passes.
           </p>
         </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="glass rounded-3xl p-5 shadow-card">
-          <div className="text-xs uppercase tracking-[0.2em] text-white/50">Lessons</div>
+        <div className="glass card-sheen rounded-3xl border border-white/15 p-5 shadow-card">
+          <div className="text-xs uppercase tracking-[0.2em] text-haze">Lessons</div>
           {loading ? (
-            <div className="mt-4 text-sm text-white/60">Loading…</div>
+            <div className="mt-4 text-sm text-haze">Loading…</div>
           ) : (
             <div className="mt-4 grid gap-3">
               {lessons.map((lesson) => (
@@ -211,12 +211,12 @@ export function TeacherStudio() {
                   onClick={() => setSelectedLessonId(lesson.id)}
                   className={`rounded-2xl border px-4 py-3 text-left text-sm ${
                     selectedLessonId === lesson.id
-                      ? "border-electric/50 bg-electric/10 text-white"
-                      : "border-white/10 bg-black/30 text-white/70"
+                      ? "border-electric/50 bg-electric/10 text-mist"
+                      : "border-white/10 bg-black/30 text-haze"
                   }`}
                 >
-                  <div className="font-semibold">{lesson.title}</div>
-                  <div className="mt-1 text-xs uppercase tracking-[0.2em] text-white/50">
+                  <div className="font-semibold text-mist">{lesson.title}</div>
+                  <div className="mt-1 text-xs uppercase tracking-[0.2em] text-haze">
                     {lesson.status} · {lesson.checkpoints.length} checkpoints
                   </div>
                 </button>
@@ -226,31 +226,31 @@ export function TeacherStudio() {
         </div>
 
         <div className="space-y-6">
-          <div className="glass rounded-3xl p-5 shadow-card">
-            <div className="text-xs uppercase tracking-[0.2em] text-white/50">Metadata</div>
+          <div className="glass card-sheen rounded-3xl border border-white/15 p-5 shadow-card">
+            <div className="text-xs uppercase tracking-[0.2em] text-haze">Metadata</div>
             <div className="mt-4 grid gap-3">
               <input
                 value={titleInput}
                 onChange={(event) => setTitleInput(event.target.value)}
                 placeholder="Lesson title"
-                className="rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-sm text-white outline-none"
+                className="input-shell px-3 py-2.5"
               />
               <textarea
                 value={descriptionInput}
                 onChange={(event) => setDescriptionInput(event.target.value)}
                 placeholder="Description"
-                className="h-24 rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-sm text-white outline-none"
+                className="input-shell h-24 px-3 py-2.5"
               />
               <input
                 value={playbackUrlInput}
                 onChange={(event) => setPlaybackUrlInput(event.target.value)}
                 placeholder="Video playback URL"
-                className="rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-sm text-white outline-none"
+                className="input-shell px-3 py-2.5"
               />
               <select
                 value={statusInput}
                 onChange={(event) => setStatusInput(event.target.value as "draft" | "published")}
-                className="rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-sm text-white outline-none"
+                className="input-shell px-3 py-2.5"
               >
                 <option value="draft">Draft</option>
                 <option value="published">Published</option>
@@ -260,34 +260,34 @@ export function TeacherStudio() {
               <button
                 type="button"
                 onClick={createNewLesson}
-                className="rounded-full border border-electric/60 px-4 py-2 text-sm font-semibold text-electric"
+                className="rounded-xl border border-electric/60 px-4 py-2 text-sm font-semibold text-electric transition hover:bg-electric/10"
               >
                 Create lesson
               </button>
               <button
                 type="button"
                 onClick={saveMetadata}
-                className="rounded-full bg-electric px-4 py-2 text-sm font-semibold text-ink"
+                className="rounded-xl border border-aurora/45 bg-gradient-to-b from-aurora to-electric px-4 py-2 text-sm font-semibold text-ink shadow-glow transition hover:-translate-y-0.5"
               >
                 Save metadata
               </button>
             </div>
-            {metaMessage ? <div className="mt-3 text-xs text-white/70">{metaMessage}</div> : null}
+            {metaMessage ? <div className="mt-3 text-xs text-haze">{metaMessage}</div> : null}
           </div>
 
-          <div className="glass rounded-3xl p-5 shadow-card">
-            <div className="text-xs uppercase tracking-[0.2em] text-white/50">Problem search</div>
+          <div className="glass card-sheen rounded-3xl border border-white/15 p-5 shadow-card">
+            <div className="text-xs uppercase tracking-[0.2em] text-haze">Problem search</div>
             <input
               value={problemSearch}
               onChange={(event) => setProblemSearch(event.target.value)}
               placeholder="Search unified catalog"
-              className="mt-3 w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-sm text-white outline-none"
+              className="input-shell mt-3 w-full px-3 py-2.5"
             />
             <div className="mt-3 grid gap-2">
               {problemResults.map((problem) => (
-                <div key={problem.id} className="rounded-xl border border-white/10 bg-black/30 px-3 py-2 text-xs text-white/75">
-                  <div className="font-semibold text-white">{problem.title}</div>
-                  <div className="mt-1">
+                <div key={problem.id} className="rounded-xl border border-white/10 bg-black/30 px-3 py-2 text-xs text-haze">
+                  <div className="font-semibold text-mist">{problem.title}</div>
+                  <div className="mt-1 text-haze">
                     {problem.id} · {problem.source} · {problem.topic} · {problem.difficulty}
                   </div>
                 </div>
@@ -295,21 +295,21 @@ export function TeacherStudio() {
             </div>
           </div>
 
-          <div className="glass rounded-3xl p-5 shadow-card">
-            <div className="text-xs uppercase tracking-[0.2em] text-white/50">Checkpoint timeline JSON</div>
+          <div className="glass card-sheen rounded-3xl border border-white/15 p-5 shadow-card">
+            <div className="text-xs uppercase tracking-[0.2em] text-haze">Checkpoint timeline JSON</div>
             <textarea
               value={checkpointsEditor}
               onChange={(event) => setCheckpointsEditor(event.target.value)}
-              className="mt-3 h-[360px] w-full rounded-xl border border-white/15 bg-black/40 p-3 font-mono text-xs text-white outline-none"
+              className="mt-3 h-[360px] w-full rounded-xl border border-white/15 bg-black/50 p-3 font-mono text-xs text-mist outline-none transition focus:border-electric/60"
             />
             <button
               type="button"
               onClick={saveCheckpoints}
-              className="mt-3 rounded-full bg-electric px-4 py-2 text-sm font-semibold text-ink"
+              className="mt-3 rounded-xl border border-aurora/45 bg-gradient-to-b from-aurora to-electric px-4 py-2 text-sm font-semibold text-ink shadow-glow transition hover:-translate-y-0.5"
             >
               Save checkpoints
             </button>
-            {checkpointMessage ? <div className="mt-3 text-xs text-white/70">{checkpointMessage}</div> : null}
+            {checkpointMessage ? <div className="mt-3 text-xs text-haze">{checkpointMessage}</div> : null}
           </div>
         </div>
       </div>

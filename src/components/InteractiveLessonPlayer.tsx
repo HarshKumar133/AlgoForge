@@ -278,19 +278,19 @@ export function InteractiveLessonPlayer({ lesson }: { lesson: Lesson }) {
 
   return (
     <div className="space-y-6">
-      <div className="glass rounded-3xl p-6 shadow-card">
+      <div className="glass card-sheen rounded-3xl border border-white/15 p-6 shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="text-xs uppercase tracking-[0.2em] text-white/50">Interactive lesson</div>
-            <h2 className="mt-2 text-2xl font-semibold">{lesson.title}</h2>
-            <p className="mt-2 max-w-2xl text-sm text-white/70">{lesson.description}</p>
+            <div className="text-xs uppercase tracking-[0.2em] text-haze">Interactive lesson</div>
+            <h2 className="mt-2 text-2xl font-semibold text-mist">{lesson.title}</h2>
+            <p className="mt-2 max-w-2xl text-sm text-haze">{lesson.description}</p>
           </div>
-          <div className="text-xs uppercase tracking-[0.2em] text-white/50">
+          <div className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-xs uppercase tracking-[0.2em] text-haze">
             {completed.length}/{lesson.checkpoints.length} checkpoints complete
           </div>
         </div>
 
-        <div className="mt-5 rounded-2xl border border-white/10 bg-black/40 p-2">
+        <div className="mt-5 rounded-2xl border border-white/12 bg-black/45 p-2">
           <video
             ref={videoRef}
             controls
@@ -310,12 +310,12 @@ export function InteractiveLessonPlayer({ lesson }: { lesson: Lesson }) {
                 key={checkpoint.id}
                 type="button"
                 onClick={() => seekToCheckpoint(checkpoint.id)}
-                className={`rounded-full px-3 py-2 text-xs uppercase tracking-[0.2em] transition ${
+                className={`rounded-full border px-3 py-2 text-xs uppercase tracking-[0.2em] transition ${
                   isActive
-                    ? "bg-electric text-ink"
+                    ? "border-electric/40 bg-electric/10 text-electric"
                     : isDone
-                      ? "border border-electric/50 text-electric"
-                      : "border border-white/20 text-white/60 hover:text-white"
+                      ? "border-electric/40 bg-electric/5 text-electric"
+                      : "border-white/20 bg-white/[0.03] text-haze hover:text-mist"
                 }`}
               >
                 {formatSeconds(checkpoint.timestampSec)} · {checkpoint.title}
@@ -326,12 +326,12 @@ export function InteractiveLessonPlayer({ lesson }: { lesson: Lesson }) {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="glass rounded-3xl p-6 shadow-card">
+        <div className="glass card-sheen rounded-3xl border border-white/15 p-6 shadow-card">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div className="text-xs uppercase tracking-[0.2em] text-white/50">Checkpoint</div>
-              <h3 className="mt-2 text-xl font-semibold">{activeCheckpoint.title}</h3>
-              <p className="mt-2 text-sm text-white/70">{activeCheckpoint.notes || "No notes."}</p>
+              <div className="text-xs uppercase tracking-[0.2em] text-haze">Checkpoint</div>
+              <h3 className="mt-2 text-xl font-semibold text-mist">{activeCheckpoint.title}</h3>
+              <p className="mt-2 text-sm text-haze">{activeCheckpoint.notes || "No notes."}</p>
             </div>
             <div className="flex gap-2">
               {LANGUAGES.map((entry) => (
@@ -339,10 +339,10 @@ export function InteractiveLessonPlayer({ lesson }: { lesson: Lesson }) {
                   key={entry}
                   type="button"
                   onClick={() => setLanguage(entry)}
-                  className={`rounded-full px-3 py-1 text-xs uppercase tracking-[0.2em] ${
+                  className={`rounded-full border px-3 py-1 text-xs uppercase tracking-[0.2em] transition ${
                     language === entry
-                      ? "bg-electric text-ink"
-                      : "border border-white/20 text-white/60"
+                      ? "border-electric/40 bg-electric/10 text-electric"
+                      : "border-white/20 bg-white/[0.03] text-haze hover:text-mist"
                   }`}
                 >
                   {entry}
@@ -367,21 +367,21 @@ export function InteractiveLessonPlayer({ lesson }: { lesson: Lesson }) {
                 }
               }));
             }}
-            className="mt-4 h-[360px] w-full rounded-2xl border border-white/10 bg-black/50 p-4 font-mono text-xs text-white/85 outline-none focus:border-electric/60"
+            className="mt-4 h-[360px] w-full rounded-2xl border border-white/12 bg-black/55 p-4 font-mono text-xs text-mist outline-none transition focus:border-electric/60"
           />
 
           <div className="mt-4 grid grid-cols-2 gap-3">
             <button
               type="button"
               onClick={() => runCheckpoint("run")}
-              className="rounded-full bg-electric px-4 py-3 text-sm font-semibold text-ink shadow-glow transition hover:shadow-electric/40"
+              className="rounded-xl border border-aurora/45 bg-gradient-to-b from-aurora to-electric px-4 py-3 text-sm font-semibold text-ink shadow-glow transition hover:-translate-y-0.5"
             >
               Run checkpoint
             </button>
             <button
               type="button"
               onClick={() => runCheckpoint("submit")}
-              className="rounded-full border border-electric/60 px-4 py-3 text-sm font-semibold text-electric transition hover:bg-electric/10"
+              className="rounded-xl border border-electric/60 px-4 py-3 text-sm font-semibold text-electric transition hover:bg-electric/10"
             >
               Submit checkpoint
             </button>
@@ -389,45 +389,45 @@ export function InteractiveLessonPlayer({ lesson }: { lesson: Lesson }) {
         </div>
 
         <div className="space-y-4">
-          <div className="glass rounded-3xl p-5 shadow-card">
-            <div className="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-white/50">
+          <div className="glass card-sheen rounded-3xl border border-white/15 p-5 shadow-card">
+            <div className="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-haze">
               <span>Output</span>
-              <span className="rounded-full bg-white/10 px-2 py-1 text-[10px] text-white/80">{verdict}</span>
+              <span className="rounded-full border border-white/12 bg-white/[0.04] px-2 py-1 text-[10px] text-mist">{verdict}</span>
             </div>
-            <pre className="mt-3 whitespace-pre-wrap text-xs text-white/80">{output}</pre>
-            <div className="mt-3 text-[11px] uppercase tracking-[0.2em] text-white/40">Runtime: {runtime}</div>
+            <pre className="mt-3 whitespace-pre-wrap text-xs text-mist">{output}</pre>
+            <div className="mt-3 text-[11px] uppercase tracking-[0.2em] text-haze">Runtime: {runtime}</div>
           </div>
 
-          <div className="glass rounded-3xl p-5 shadow-card text-xs text-white/70">
+          <div className="glass card-sheen rounded-3xl border border-white/15 p-5 shadow-card text-xs text-haze">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">Cache</div>
-                <div className="mt-1">{runnerMeta.cacheStatus}</div>
+                <div className="text-[11px] uppercase tracking-[0.2em] text-haze">Cache</div>
+                <div className="mt-1 text-mist">{runnerMeta.cacheStatus}</div>
               </div>
               <div>
-                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">Queue wait</div>
-                <div className="mt-1">{runnerMeta.queueMs !== null ? `${runnerMeta.queueMs}ms` : "-"}</div>
+                <div className="text-[11px] uppercase tracking-[0.2em] text-haze">Queue wait</div>
+                <div className="mt-1 text-mist">{runnerMeta.queueMs !== null ? `${runnerMeta.queueMs}ms` : "-"}</div>
               </div>
               <div>
-                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">Rate budget</div>
-                <div className="mt-1">
+                <div className="text-[11px] uppercase tracking-[0.2em] text-haze">Rate budget</div>
+                <div className="mt-1 text-mist">
                   {runnerMeta.rateRemaining !== null && runnerMeta.rateLimit !== null
                     ? `${runnerMeta.rateRemaining}/${runnerMeta.rateLimit}`
                     : "-"}
                 </div>
               </div>
               <div>
-                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">Reset in</div>
-                <div className="mt-1">{runnerMeta.rateResetSec !== null ? `${runnerMeta.rateResetSec}s` : "-"}</div>
+                <div className="text-[11px] uppercase tracking-[0.2em] text-haze">Reset in</div>
+                <div className="mt-1 text-mist">{runnerMeta.rateResetSec !== null ? `${runnerMeta.rateResetSec}s` : "-"}</div>
               </div>
             </div>
           </div>
 
-          <div className="glass rounded-3xl p-5 shadow-card">
-            <div className="text-xs uppercase tracking-[0.2em] text-white/50">Checkpoint tests</div>
+          <div className="glass card-sheen rounded-3xl border border-white/15 p-5 shadow-card">
+            <div className="text-xs uppercase tracking-[0.2em] text-haze">Checkpoint tests</div>
             <div className="mt-3 grid gap-3">
               {testResults.length === 0 ? (
-                <div className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text-white/60">
+                <div className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text-haze">
                   No runs yet for this checkpoint.
                 </div>
               ) : (
@@ -437,7 +437,7 @@ export function InteractiveLessonPlayer({ lesson }: { lesson: Lesson }) {
                     className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">{result.label}</div>
+                      <div className="text-[11px] uppercase tracking-[0.2em] text-haze">{result.label}</div>
                       <span
                         className={`rounded-full px-2 py-1 text-[10px] uppercase tracking-[0.2em] ${
                           result.status === "Passed"
@@ -452,13 +452,13 @@ export function InteractiveLessonPlayer({ lesson }: { lesson: Lesson }) {
                         {result.status}
                       </span>
                     </div>
-                    <div className="mt-2 text-white/70">
+                    <div className="mt-2 text-haze">
                       {result.expected ? `Expected: ${result.expected}` : result.hidden ? "Hidden assertion" : "No expected output"}
                     </div>
                     {result.diagnostic ? (
-                      <div className="mt-1 text-[11px] text-white/50">{result.diagnostic}</div>
+                      <div className="mt-1 text-[11px] text-haze">{result.diagnostic}</div>
                     ) : null}
-                    <div className="mt-1 text-[11px] text-white/50">{result.timeMs ? `${result.timeMs}ms` : "-"}</div>
+                    <div className="mt-1 text-[11px] text-haze">{result.timeMs ? `${result.timeMs}ms` : "-"}</div>
                   </div>
                 ))
               )}

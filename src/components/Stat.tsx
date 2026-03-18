@@ -5,9 +5,9 @@ type StatProps = {
 
 export function Stat({ value, label }: StatProps) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
-      <div className="text-2xl font-semibold text-white">{value}</div>
-      <div className="mt-1 text-xs uppercase tracking-[0.2em] text-white/50">{label}</div>
+    <div className="glass card-sheen rounded-2xl px-5 py-5 shadow-card">
+      <div className="text-3xl font-semibold text-mist">{value}</div>
+      <div className="mt-2 text-[11px] uppercase tracking-[0.22em] text-haze">{label}</div>
     </div>
   );
 }

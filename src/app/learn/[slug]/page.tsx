@@ -20,12 +20,12 @@ export default async function LessonPlayerPage({
   }
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 px-6 py-12">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="page-shell max-w-7xl space-y-8">
+      <div className="page-hero card-sheen flex flex-wrap items-center justify-between gap-4 px-7 py-8 md:px-8">
         <div>
           <Badge label="Lesson Player" />
-          <h1 className="mt-3 text-3xl font-semibold">{lesson.title}</h1>
-          <p className="mt-2 max-w-3xl text-sm text-white/70">
+          <h1 className="mt-3 text-3xl font-semibold text-mist">{lesson.title}</h1>
+          <p className="mt-2 max-w-3xl text-sm text-haze">
             Scrimba-style workflow: pause the video, edit code directly at checkpoint timestamps, then run or submit.
           </p>
         </div>

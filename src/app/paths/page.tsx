@@ -5,12 +5,12 @@ import { paths } from "@/lib/data";
 
 export default function PathsPage() {
   return (
-    <div className="mx-auto max-w-6xl space-y-10 px-6 py-14">
-      <div className="flex flex-wrap items-end justify-between gap-6">
+    <div className="page-shell space-y-8">
+      <div className="page-hero card-sheen flex flex-wrap items-end justify-between gap-6 px-7 py-8 md:px-8">
         <div className="space-y-4">
           <Badge label="Learning Paths" />
-          <h1 className="text-4xl font-semibold">Guided DSA programs for every stage.</h1>
-          <p className="max-w-2xl text-white/70">
+          <h1 className="text-4xl font-semibold text-mist">Guided DSA programs for every stage.</h1>
+          <p className="max-w-2xl text-haze">
             Each path blends lessons, drills, and live practice to make Python, Java, and C++ feel
             intuitive in interviews.
           </p>
@@ -21,19 +21,19 @@ export default function PathsPage() {
         {paths.map((path) => (
           <div
             key={path.title}
-            className="glass card-sheen flex flex-col justify-between rounded-3xl p-6 shadow-card"
+            className="glass card-sheen flex flex-col justify-between rounded-3xl p-6 shadow-card transition hover:-translate-y-0.5"
           >
             <div>
-              <div className="text-xs uppercase tracking-[0.2em] text-white/50">{path.length}</div>
-              <h2 className="mt-4 text-2xl font-semibold">{path.title}</h2>
-              <p className="mt-3 text-sm text-white/70">{path.description}</p>
+              <div className="text-xs uppercase tracking-[0.2em] text-haze">{path.length}</div>
+              <h2 className="mt-4 text-2xl font-semibold text-mist">{path.title}</h2>
+              <p className="mt-3 text-sm text-haze">{path.description}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {path.focus.map((tag) => (
                   <Tag key={tag} label={tag} />
                 ))}
               </div>
             </div>
-            <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/70">
+            <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-haze">
               {path.outcomes}
             </div>
           </div>

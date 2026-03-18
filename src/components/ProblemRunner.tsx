@@ -383,14 +383,14 @@ export function ProblemRunner({
   };
 
   return (
-    <div className="glass rounded-3xl p-6 shadow-card">
+    <div className="glass card-sheen rounded-3xl border border-white/15 p-6 shadow-card md:p-7">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="text-xs uppercase tracking-[0.2em] text-white/50">
+          <div className="text-xs uppercase tracking-[0.2em] text-haze">
             Problem Runner
           </div>
-          <h2 className="mt-2 text-2xl font-semibold">Run your solution</h2>
-          <div className="mt-2 text-sm text-white/60">{title}</div>
+          <h2 className="mt-2 text-2xl font-semibold text-mist">Run your solution</h2>
+          <div className="mt-2 text-sm text-haze">{title}</div>
         </div>
         <div className="flex flex-wrap gap-2">
           {LANGUAGES.map((lang) => (
@@ -398,10 +398,10 @@ export function ProblemRunner({
               key={lang}
               type="button"
               onClick={() => setLanguage(lang)}
-              className={`rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ${
+              className={`rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] transition ${
                 language === lang
-                  ? "bg-electric text-ink"
-                  : "border border-white/20 text-white/60 hover:text-white"
+                  ? "border-electric/40 bg-electric/10 text-electric"
+                  : "border-white/20 bg-white/[0.03] text-haze hover:text-mist"
               }`}
             >
               {lang}
@@ -412,12 +412,12 @@ export function ProblemRunner({
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
         <div>
-          <div className="flex items-center justify-between text-xs text-white/60">
+          <div className="flex items-center justify-between text-xs text-haze">
             <span className="uppercase tracking-[0.2em]">Editor</span>
             <button
               type="button"
               onClick={handleReset}
-              className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/60 hover:text-white"
+              className="rounded-full border border-white/20 px-3 py-1 text-xs text-haze transition hover:border-electric/40 hover:text-mist"
             >
               Reset template
             </button>
@@ -430,12 +430,12 @@ export function ProblemRunner({
                 [language]: event.target.value
               }))
             }
-            className="mt-3 h-[360px] w-full rounded-2xl border border-white/10 bg-black/50 p-4 font-mono text-xs text-white/80 outline-none focus:border-electric/60"
+            className="mt-3 h-[360px] w-full rounded-2xl border border-white/12 bg-black/55 p-4 font-mono text-xs text-mist outline-none transition focus:border-electric/60"
           />
-          <div className="mt-3 flex flex-wrap gap-3 text-xs text-white/60">
-            <span className="rounded-full bg-white/10 px-3 py-1">Auto-save</span>
-            <span className="rounded-full bg-white/10 px-3 py-1">Language templates</span>
-            <span className="rounded-full bg-white/10 px-3 py-1">Complexity guide</span>
+          <div className="mt-3 flex flex-wrap gap-3 text-xs text-haze">
+            <span className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1">Auto-save</span>
+            <span className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1">Language templates</span>
+            <span className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1">Complexity guide</span>
           </div>
         </div>
 
@@ -446,22 +446,22 @@ export function ProblemRunner({
                 key={mode}
                 type="button"
                 onClick={() => setRunMode(mode as RunMode)}
-                className={`rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition ${
+                className={`rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] transition ${
                   runMode === mode
-                    ? "bg-white/10 text-white"
-                    : "border border-white/20 text-white/50 hover:text-white"
+                    ? "border-electric/40 bg-electric/10 text-electric"
+                    : "border-white/20 bg-white/[0.03] text-haze hover:text-mist"
                 }`}
               >
                 {mode} run
               </button>
             ))}
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-            <div className="text-xs uppercase tracking-[0.2em] text-white/50">
+          <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-4">
+            <div className="text-xs uppercase tracking-[0.2em] text-haze">
               Input
             </div>
             {runMode === "sample" && sampleCase ? (
-              <pre className="mt-3 whitespace-pre-wrap text-xs text-white/80">
+              <pre className="mt-3 whitespace-pre-wrap text-xs text-mist">
                 {sampleCase.input}
               </pre>
             ) : null}
@@ -470,7 +470,7 @@ export function ProblemRunner({
                 value={customInput}
                 onChange={(event) => setCustomInput(event.target.value)}
                 placeholder="Paste custom input here"
-                className="mt-3 h-32 w-full rounded-xl border border-white/10 bg-black/40 p-3 text-xs text-white/80 outline-none focus:border-electric/60"
+                className="mt-3 h-32 w-full rounded-xl border border-white/12 bg-black/45 p-3 text-xs text-mist outline-none transition focus:border-electric/60"
               />
             ) : null}
             {runMode === "tests" ? (
@@ -478,9 +478,9 @@ export function ProblemRunner({
                 {samples.map((sample) => (
                   <div
                     key={sample.label}
-                    className="rounded-xl border border-white/10 bg-black/30 p-3 text-xs text-white/80"
+                    className="rounded-xl border border-white/10 bg-black/30 p-3 text-xs text-mist"
                   >
-                    <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">
+                    <div className="text-[11px] uppercase tracking-[0.2em] text-haze">
                       {sample.label}
                     </div>
                     <pre className="mt-2 whitespace-pre-wrap">{sample.input}</pre>
@@ -489,17 +489,17 @@ export function ProblemRunner({
               </div>
             ) : null}
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-            <div className="flex items-center justify-between text-xs text-white/50">
+          <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-4">
+            <div className="flex items-center justify-between text-xs text-haze">
               <span className="uppercase tracking-[0.2em]">Output</span>
-              <span className="rounded-full bg-white/10 px-2 py-1 text-[10px] uppercase tracking-[0.2em]">
+              <span className="rounded-full border border-white/12 bg-white/[0.04] px-2 py-1 text-[10px] uppercase tracking-[0.2em] text-mist">
                 {verdict}
               </span>
             </div>
-            <pre className="mt-3 whitespace-pre-wrap text-xs text-white/80">
+            <pre className="mt-3 whitespace-pre-wrap text-xs text-mist">
               {output}
             </pre>
-            <div className="mt-3 text-[11px] uppercase tracking-[0.2em] text-white/40">
+            <div className="mt-3 text-[11px] uppercase tracking-[0.2em] text-haze">
               Runtime: {runtime}
             </div>
           </div>
@@ -507,7 +507,7 @@ export function ProblemRunner({
             <button
               type="button"
               onClick={() => runExecution("run")}
-              className="w-full rounded-full bg-electric px-4 py-3 text-sm font-semibold text-ink shadow-glow transition hover:shadow-lg hover:shadow-electric/40"
+              className="w-full rounded-xl border border-aurora/45 bg-gradient-to-b from-aurora to-electric px-4 py-3 text-sm font-semibold text-ink shadow-glow transition hover:-translate-y-0.5"
             >
               Run {runMode}
             </button>
@@ -515,38 +515,38 @@ export function ProblemRunner({
               type="button"
               onClick={() => runExecution("submit")}
               disabled={!supportsSubmit}
-              className="w-full rounded-full border border-electric/60 px-4 py-3 text-sm font-semibold text-electric transition hover:bg-electric/10 disabled:cursor-not-allowed disabled:border-white/30 disabled:text-white/40"
+              className="w-full rounded-xl border border-electric/60 px-4 py-3 text-sm font-semibold text-electric transition hover:bg-electric/10 disabled:cursor-not-allowed disabled:border-white/30 disabled:text-white/40"
             >
               {supportsSubmit ? "Submit" : "Submit unavailable"}
             </button>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text-white/70">
+          <div className="rounded-2xl border border-white/12 bg-black/30 px-4 py-3 text-xs text-haze">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">Cache</div>
-                <div className="mt-1">{runnerMeta.cacheStatus}</div>
+                <div className="text-[11px] uppercase tracking-[0.2em] text-haze">Cache</div>
+                <div className="mt-1 text-mist">{runnerMeta.cacheStatus}</div>
               </div>
               <div>
-                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">Queue wait</div>
-                <div className="mt-1">
+                <div className="text-[11px] uppercase tracking-[0.2em] text-haze">Queue wait</div>
+                <div className="mt-1 text-mist">
                   {runnerMeta.queueMs !== null ? `${runnerMeta.queueMs}ms` : "-"}
                 </div>
               </div>
               <div>
-                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">
+                <div className="text-[11px] uppercase tracking-[0.2em] text-haze">
                   Rate budget
                 </div>
-                <div className="mt-1">
+                <div className="mt-1 text-mist">
                   {runnerMeta.rateRemaining !== null && runnerMeta.rateLimit !== null
                     ? `${runnerMeta.rateRemaining}/${runnerMeta.rateLimit}`
                     : "-"}
                 </div>
               </div>
               <div>
-                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">
+                <div className="text-[11px] uppercase tracking-[0.2em] text-haze">
                   Reset in
                 </div>
-                <div className="mt-1">
+                <div className="mt-1 text-mist">
                   {runnerMeta.rateResetSec !== null ? `${runnerMeta.rateResetSec}s` : "-"}
                 </div>
               </div>
@@ -555,8 +555,8 @@ export function ProblemRunner({
         </div>
       </div>
 
-      <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5">
-        <div className="text-xs uppercase tracking-[0.2em] text-white/50">Run tests</div>
+      <div className="mt-6 rounded-2xl border border-white/12 bg-white/[0.04] p-5">
+        <div className="text-xs uppercase tracking-[0.2em] text-haze">Run tests</div>
         <div className="mt-4 grid gap-3">
           {((testResults.length > 0
             ? testResults
@@ -571,14 +571,14 @@ export function ProblemRunner({
                 className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs"
               >
                 <div>
-                  <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">
+                  <div className="text-[11px] uppercase tracking-[0.2em] text-haze">
                     {result.label}
                   </div>
-                  <div className="mt-1 text-white/80">
+                  <div className="mt-1 text-mist">
                     {result.expected ? `Expected: ${result.expected}` : result.hidden ? "Hidden assertion" : "No expected output"}
                   </div>
                   {result.diagnostic ? (
-                    <div className="mt-1 text-[11px] text-white/50">{result.diagnostic}</div>
+                    <div className="mt-1 text-[11px] text-haze">{result.diagnostic}</div>
                   ) : null}
                 </div>
                 <div className="flex items-center gap-3">
@@ -595,7 +595,7 @@ export function ProblemRunner({
                   >
                     {result?.status ?? "Pending"}
                   </span>
-                  <span className="text-white/50">
+                  <span className="text-haze">
                     {result?.timeMs ? `${result.timeMs}ms` : "-"}
                   </span>
                 </div>
@@ -605,16 +605,16 @@ export function ProblemRunner({
         </div>
       </div>
 
-      <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5">
+      <div className="mt-6 rounded-2xl border border-white/12 bg-white/[0.04] p-5">
         <div className="flex items-center justify-between gap-3">
-          <div className="text-xs uppercase tracking-[0.2em] text-white/50">Recent runs</div>
-          <div className="text-[11px] uppercase tracking-[0.2em] text-white/40">
+          <div className="text-xs uppercase tracking-[0.2em] text-haze">Recent runs</div>
+          <div className="text-[11px] uppercase tracking-[0.2em] text-haze/90">
             Stored this session
           </div>
         </div>
         <div className="mt-4 grid gap-3">
           {attempts.length === 0 ? (
-            <div className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text-white/60">
+            <div className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text-haze">
               No runs yet for this problem.
             </div>
           ) : (
@@ -623,20 +623,20 @@ export function ProblemRunner({
                 key={attempt.id}
                 className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs"
               >
-                <div className="text-white/80">
-                  <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">
+                <div className="text-mist">
+                  <div className="text-[11px] uppercase tracking-[0.2em] text-haze">
                     {formatRunTime(attempt.runAt)}
                   </div>
                   <div className="mt-1">
                     {attempt.language} · {attempt.mode === "submit" ? "submit" : `${attempt.mode} run`}
                   </div>
-                  <div className="mt-1 text-[11px] uppercase tracking-[0.2em] text-white/50">
+                  <div className="mt-1 text-[11px] uppercase tracking-[0.2em] text-haze">
                     {attempt.cacheStatus || "BYPASS"} cache
                     {typeof attempt.executionMs === "number" ? ` · exec ${attempt.executionMs}ms` : ""}
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-white/50">{attempt.runtimeMs}ms</span>
+                  <span className="text-haze">{attempt.runtimeMs}ms</span>
                   <span
                     className={`rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.2em] ${
                       attempt.verdict === "Accepted"
