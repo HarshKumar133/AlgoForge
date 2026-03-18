@@ -15,7 +15,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-ink text-white">
+      <body suppressHydrationWarning className="min-h-screen bg-ink text-white">
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />

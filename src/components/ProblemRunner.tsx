@@ -1,12 +1,9 @@
 "use client";
 
-import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 const LANGUAGES = ["Python", "Java", "C++"] as const;
 const MAX_ATTEMPTS = 8;
-const ATTEMPT_UPDATE_EVENT = "algoforge:attempts:update";
-let hydrationReady = false;
-const hydrationListeners = new Set<() => void>();
 
 type Language = (typeof LANGUAGES)[number];
 
@@ -21,11 +18,14 @@ type StarterCode = Record<Language, string>;
 type ProblemRunnerProps = {
   title: string;
   problemSlug: string;
+  problemId: string;
   samples: SampleCase[];
   starterCode: StarterCode;
+  supportsSubmit?: boolean;
 };
 
 type RunMode = "sample" | "custom" | "tests";
+type AttemptMode = RunMode | "submit";
 
 type Verdict = "Ready" | "Running" | "Accepted" | "Wrong Answer" | "Error" | "Pending";
 
@@ -36,13 +36,15 @@ type TestResult = {
   expected?: string;
   timeMs?: number;
   stderr?: string;
+  hidden?: boolean;
+  diagnostic?: string;
 };
 
 type AttemptRecord = {
   id: string;
   runAt: string;
   language: Language;
-  mode: RunMode;
+  mode: AttemptMode;
   verdict: Verdict;
   runtimeMs: number;
   executionMs?: number;
@@ -61,14 +63,18 @@ type RunnerMetaState = {
 
 type ExecuteResponse = {
   results: Array<{
+    label: string;
     stdout: string;
     stderr: string;
     exitCode: number | null;
     timeMs: number;
     expected?: string;
     passed?: boolean;
+    hidden?: boolean;
+    diagnostic?: string;
   }>;
   meta?: {
+    mode?: "run" | "submit";
     cacheStatus?: CacheStatus;
     rateLimit?: {
       limit?: number;
@@ -86,74 +92,6 @@ type RunSummary = {
   output: string;
 };
 
-function storageKey(problemSlug: string) {
-  return `algoforge:attempts:${problemSlug}`;
-}
-
-function readAttempts(problemSlug: string) {
-  if (typeof window === "undefined") {
-    return [] as AttemptRecord[];
-  }
-
-  try {
-    const raw = window.localStorage.getItem(storageKey(problemSlug));
-    if (!raw) {
-      return [] as AttemptRecord[];
-    }
-    const parsed = JSON.parse(raw) as AttemptRecord[];
-    return Array.isArray(parsed) ? parsed.slice(0, MAX_ATTEMPTS) : [];
-  } catch {
-    return [] as AttemptRecord[];
-  }
-}
-
-function subscribeAttempts(onStoreChange: () => void) {
-  if (typeof window === "undefined") {
-    return () => undefined;
-  }
-
-  const handler = () => onStoreChange();
-  window.addEventListener(ATTEMPT_UPDATE_EVENT, handler);
-  window.addEventListener("storage", handler);
-  return () => {
-    window.removeEventListener(ATTEMPT_UPDATE_EVENT, handler);
-    window.removeEventListener("storage", handler);
-  };
-}
-
-function notifyAttemptUpdate() {
-  if (typeof window === "undefined") {
-    return;
-  }
-
-  window.dispatchEvent(new Event(ATTEMPT_UPDATE_EVENT));
-}
-
-function subscribeHydration(onStoreChange: () => void) {
-  if (typeof window === "undefined") {
-    return () => undefined;
-  }
-
-  hydrationListeners.add(onStoreChange);
-
-  if (!hydrationReady) {
-    hydrationReady = true;
-    queueMicrotask(() => {
-      for (const listener of hydrationListeners) {
-        listener();
-      }
-    });
-  }
-
-  return () => {
-    hydrationListeners.delete(onStoreChange);
-  };
-}
-
-function getHydrationSnapshot() {
-  return hydrationReady;
-}
-
 function formatRunTime(isoValue: string) {
   const parsed = new Date(isoValue);
   if (Number.isNaN(parsed.getTime())) {
@@ -164,13 +102,15 @@ function formatRunTime(isoValue: string) {
 
 export function ProblemRunner({
   title,
-  problemSlug,
+  problemSlug: _problemSlug,
+  problemId,
   samples,
-  starterCode
+  starterCode,
+  supportsSubmit = true
 }: ProblemRunnerProps) {
   const [language, setLanguage] = useState<Language>("Python");
   const [codeByLang, setCodeByLang] = useState<Record<Language, string>>(() => starterCode);
-  const [runMode, setRunMode] = useState<RunMode>("sample");
+  const [runMode, setRunMode] = useState<RunMode>(samples.length > 0 ? "sample" : "custom");
   const [customInput, setCustomInput] = useState<string>("");
   const [output, setOutput] = useState<string>(() => samples[0]?.output ?? "");
   const [verdict, setVerdict] = useState<Verdict>("Ready");
@@ -183,18 +123,9 @@ export function ProblemRunner({
     rateResetSec: null,
     queueMs: null
   });
-  const attempts = useSyncExternalStore(
-    subscribeAttempts,
-    () => readAttempts(problemSlug),
-    () => [] as AttemptRecord[]
-  );
+  const [attempts, setAttempts] = useState<AttemptRecord[]>([]);
 
   const sampleCase = useMemo(() => samples[0], [samples]);
-  const isHydrated = useSyncExternalStore(
-    subscribeHydration,
-    getHydrationSnapshot,
-    () => false
-  );
 
   const toNumber = (value: string | null | undefined) => {
     if (value === null || value === undefined) {
@@ -205,33 +136,19 @@ export function ProblemRunner({
     return Number.isFinite(parsed) ? parsed : null;
   };
 
-  const persistAttempts = useCallback((nextAttempts: AttemptRecord[]) => {
-    if (typeof window === "undefined") {
-      return;
-    }
-
-    try {
-      window.localStorage.setItem(storageKey(problemSlug), JSON.stringify(nextAttempts));
-      notifyAttemptUpdate();
-    } catch {
-      // Ignore localStorage failures; runner remains usable.
-    }
-  }, [problemSlug]);
-
   const recordAttempt = useCallback((entry: Omit<AttemptRecord, "id">) => {
     const nextEntry: AttemptRecord = {
       ...entry,
       id: `${Date.now()}-${Math.random().toString(16).slice(2, 8)}`
     };
 
-    const nextAttempts = [nextEntry, ...attempts].slice(0, MAX_ATTEMPTS);
-    persistAttempts(nextAttempts);
-  }, [attempts, persistAttempts]);
+    setAttempts((prev) => [nextEntry, ...prev].slice(0, MAX_ATTEMPTS));
+  }, []);
 
   const updateResultsFromResponse = (
     response: ExecuteResponse,
     labels: string[],
-    withExpected: boolean
+    strictVerdict: boolean
   ): RunSummary => {
     if (response.error) {
       setVerdict("Error");
@@ -252,21 +169,24 @@ export function ProblemRunner({
     }
 
     const results = response.results.map((result, index) => {
+      const hasVerdict = typeof result.passed === "boolean";
       const status = result.exitCode !== 0
         ? "Error"
-        : withExpected
+        : hasVerdict
           ? result.passed
             ? "Passed"
             : "Failed"
           : "Ran";
 
       return {
-        label: labels[index] ?? `Test ${index + 1}`,
+        label: result.label || labels[index] || `Test ${index + 1}`,
         status,
         output: result.stdout.trim(),
         expected: result.expected,
         timeMs: result.timeMs,
-        stderr: result.stderr
+        stderr: result.stderr,
+        hidden: result.hidden,
+        diagnostic: result.diagnostic
       } as TestResult;
     });
 
@@ -279,9 +199,11 @@ export function ProblemRunner({
     setRuntime(`${combinedRuntime}ms`);
 
     let nextVerdict: Verdict = "Pending";
-    if (withExpected) {
-      const anyError = results.some((item) => item.status === "Error");
-      const anyFailed = results.some((item) => item.status === "Failed");
+    const anyError = results.some((item) => item.status === "Error");
+    const anyFailed = results.some((item) => item.status === "Failed");
+    const hasAssertions = strictVerdict || results.some((item) => item.status === "Passed" || item.status === "Failed");
+
+    if (hasAssertions) {
       if (anyError) {
         nextVerdict = "Error";
       } else if (anyFailed) {
@@ -294,7 +216,11 @@ export function ProblemRunner({
     setVerdict(nextVerdict);
 
     const firstResult = results[0];
-    const nextOutput = firstResult?.output?.trim() || firstResult?.stderr?.trim() || "No output";
+    const nextOutput =
+      firstResult?.output?.trim() ||
+      firstResult?.stderr?.trim() ||
+      firstResult?.diagnostic ||
+      "No output";
     setOutput(nextOutput);
 
     return {
@@ -304,7 +230,14 @@ export function ProblemRunner({
     };
   };
 
-  const runExecution = async (mode: RunMode) => {
+  const runExecution = async (action: "run" | "submit") => {
+    if (action === "submit" && !supportsSubmit) {
+      setVerdict("Error");
+      setOutput("Submit is unavailable for this source. Use run mode for local practice.");
+      setRuntime("-");
+      return;
+    }
+
     const code = codeByLang[language]?.trim();
     if (!code) {
       setVerdict("Error");
@@ -316,43 +249,52 @@ export function ProblemRunner({
     setVerdict("Running");
     setOutput("Running...");
 
-    let tests: Array<{ input: string; expected?: string; label?: string }> = [];
-    if (mode === "sample") {
-      if (!sampleCase) {
-        setVerdict("Error");
-        setOutput("Error: no sample input available.");
-        return;
+    let tests: Array<{ input: string; expected?: string; label?: string; hidden?: boolean }> = [];
+    if (action === "run") {
+      if (runMode === "sample") {
+        if (!sampleCase) {
+          setVerdict("Error");
+          setOutput("Error: no sample input available.");
+          return;
+        }
+        tests = [{ input: sampleCase.input, expected: sampleCase.output, label: sampleCase.label }];
+        setTestResults([
+          { label: sampleCase.label, status: "Pending", expected: sampleCase.output }
+        ]);
       }
-      tests = [{ input: sampleCase.input, expected: sampleCase.output, label: sampleCase.label }];
+
+      if (runMode === "custom") {
+        if (!customInput.trim()) {
+          setVerdict("Error");
+          setOutput("Error: custom input is empty.");
+          setRuntime("-");
+          return;
+        }
+        tests = [{ input: customInput.trim(), label: "Custom" }];
+        setTestResults([]);
+      }
+
+      if (runMode === "tests") {
+        tests = samples.map((sample) => ({
+          input: sample.input,
+          expected: sample.output,
+          label: sample.label
+        }));
+        setTestResults(
+          samples.map((sample) => ({
+            label: sample.label,
+            status: "Pending",
+            expected: sample.output
+          }))
+        );
+      }
+    } else {
       setTestResults([
-        { label: sampleCase.label, status: "Pending", expected: sampleCase.output }
+        {
+          label: "Hidden tests",
+          status: "Pending"
+        }
       ]);
-    }
-
-    if (mode === "custom") {
-      if (!customInput.trim()) {
-        setVerdict("Error");
-        setOutput("Error: custom input is empty.");
-        setRuntime("-");
-        return;
-      }
-      tests = [{ input: customInput.trim(), label: "Custom" }];
-      setTestResults([]);
-    }
-
-    if (mode === "tests") {
-      tests = samples.map((sample) => ({
-        input: sample.input,
-        expected: sample.output,
-        label: sample.label
-      }));
-      setTestResults(
-        samples.map((sample) => ({
-          label: sample.label,
-          status: "Pending",
-          expected: sample.output
-        }))
-      );
     }
 
     const requestStartedAt = performance.now();
@@ -364,7 +306,9 @@ export function ProblemRunner({
         body: JSON.stringify({
           language,
           code,
-          tests
+          tests,
+          mode: action,
+          problemId
         })
       });
 
@@ -400,13 +344,13 @@ export function ProblemRunner({
       const summary = updateResultsFromResponse(
         response.ok ? payload : { results: [], error: payload.error ?? "Runner error" },
         tests.map((test) => test.label ?? "Test"),
-        mode !== "custom"
+        action === "submit" || runMode !== "custom"
       );
 
       recordAttempt({
         runAt: new Date().toISOString(),
         language,
-        mode,
+        mode: action === "submit" ? "submit" : runMode,
         verdict: summary.verdict,
         runtimeMs: requestLatencyMs,
         executionMs: summary.runtimeMs,
@@ -422,7 +366,7 @@ export function ProblemRunner({
       recordAttempt({
         runAt: new Date().toISOString(),
         language,
-        mode,
+        mode: action === "submit" ? "submit" : runMode,
         verdict: "Error",
         runtimeMs: requestLatencyMs,
         executionMs: 0,
@@ -559,13 +503,23 @@ export function ProblemRunner({
               Runtime: {runtime}
             </div>
           </div>
-          <button
-            type="button"
-            onClick={() => runExecution(runMode)}
-            className="w-full rounded-full bg-electric px-4 py-3 text-sm font-semibold text-ink shadow-glow transition hover:shadow-lg hover:shadow-electric/40"
-          >
-            Run {runMode}
-          </button>
+          <div className="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => runExecution("run")}
+              className="w-full rounded-full bg-electric px-4 py-3 text-sm font-semibold text-ink shadow-glow transition hover:shadow-lg hover:shadow-electric/40"
+            >
+              Run {runMode}
+            </button>
+            <button
+              type="button"
+              onClick={() => runExecution("submit")}
+              disabled={!supportsSubmit}
+              className="w-full rounded-full border border-electric/60 px-4 py-3 text-sm font-semibold text-electric transition hover:bg-electric/10 disabled:cursor-not-allowed disabled:border-white/30 disabled:text-white/40"
+            >
+              {supportsSubmit ? "Submit" : "Submit unavailable"}
+            </button>
+          </div>
           <div className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text-white/70">
             <div className="grid grid-cols-2 gap-3">
               <div>
@@ -604,20 +558,28 @@ export function ProblemRunner({
       <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5">
         <div className="text-xs uppercase tracking-[0.2em] text-white/50">Run tests</div>
         <div className="mt-4 grid gap-3">
-          {samples.map((sample, index) => {
-            const result = testResults[index];
+          {((testResults.length > 0
+            ? testResults
+            : samples.map((sample) => ({
+              label: sample.label,
+              status: "Pending",
+              expected: sample.output
+            }))) as TestResult[]).map((result, index) => {
             return (
               <div
-                key={sample.label}
+                key={`${result.label}-${index}`}
                 className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs"
               >
                 <div>
                   <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">
-                    {sample.label}
+                    {result.label}
                   </div>
                   <div className="mt-1 text-white/80">
-                    Expected: {sample.output}
+                    {result.expected ? `Expected: ${result.expected}` : result.hidden ? "Hidden assertion" : "No expected output"}
                   </div>
+                  {result.diagnostic ? (
+                    <div className="mt-1 text-[11px] text-white/50">{result.diagnostic}</div>
+                  ) : null}
                 </div>
                 <div className="flex items-center gap-3">
                   <span
@@ -647,15 +609,11 @@ export function ProblemRunner({
         <div className="flex items-center justify-between gap-3">
           <div className="text-xs uppercase tracking-[0.2em] text-white/50">Recent runs</div>
           <div className="text-[11px] uppercase tracking-[0.2em] text-white/40">
-            Stored per problem
+            Stored this session
           </div>
         </div>
         <div className="mt-4 grid gap-3">
-          {!isHydrated ? (
-            <div className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text-white/60">
-              Loading run history...
-            </div>
-          ) : attempts.length === 0 ? (
+          {attempts.length === 0 ? (
             <div className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text-white/60">
               No runs yet for this problem.
             </div>
@@ -670,7 +628,7 @@ export function ProblemRunner({
                     {formatRunTime(attempt.runAt)}
                   </div>
                   <div className="mt-1">
-                    {attempt.language} · {attempt.mode} run
+                    {attempt.language} · {attempt.mode === "submit" ? "submit" : `${attempt.mode} run`}
                   </div>
                   <div className="mt-1 text-[11px] uppercase tracking-[0.2em] text-white/50">
                     {attempt.cacheStatus || "BYPASS"} cache

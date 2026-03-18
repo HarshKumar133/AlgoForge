@@ -1,0 +1,471 @@
+"use client";
+
+import { useMemo, useRef, useState } from "react";
+import type { Lesson } from "@/lib/lessons";
+
+const LANGUAGES = ["Python", "Java", "C++"] as const;
+
+type Language = (typeof LANGUAGES)[number];
+type CacheStatus = "HIT" | "MISS" | "BYPASS";
+
+type TestResult = {
+  label: string;
+  status: "Pending" | "Passed" | "Failed" | "Error" | "Ran";
+  output?: string;
+  expected?: string;
+  hidden?: boolean;
+  timeMs?: number;
+  diagnostic?: string;
+};
+
+type ExecuteResponse = {
+  results: Array<{
+    label: string;
+    stdout: string;
+    stderr: string;
+    exitCode: number | null;
+    timeMs: number;
+    expected?: string;
+    passed?: boolean;
+    hidden?: boolean;
+    diagnostic?: string;
+  }>;
+  meta?: {
+    cacheStatus?: CacheStatus;
+    queueMs?: number;
+    rateLimit?: {
+      limit?: number;
+      remaining?: number;
+      resetSec?: number;
+    };
+  };
+  error?: string;
+};
+
+type RunnerMetaState = {
+  cacheStatus: CacheStatus;
+  queueMs: number | null;
+  rateLimit: number | null;
+  rateRemaining: number | null;
+  rateResetSec: number | null;
+};
+
+function progressKey(lessonId: string) {
+  return `algoforge:lesson-progress:${lessonId}`;
+}
+
+function formatSeconds(total: number) {
+  const minutes = Math.floor(total / 60)
+    .toString()
+    .padStart(2, "0");
+  const seconds = Math.floor(total % 60)
+    .toString()
+    .padStart(2, "0");
+  return `${minutes}:${seconds}`;
+}
+
+function toNumber(value: string | null | undefined) {
+  if (value === null || value === undefined) {
+    return null;
+  }
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+export function InteractiveLessonPlayer({ lesson }: { lesson: Lesson }) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [activeCheckpointId, setActiveCheckpointId] = useState<string>(lesson.checkpoints[0]?.id || "");
+  const [language, setLanguage] = useState<Language>("Python");
+  const [codeByCheckpoint, setCodeByCheckpoint] = useState<Record<string, Record<Language, string>>>(() => {
+    const seeded: Record<string, Record<Language, string>> = {};
+    for (const checkpoint of lesson.checkpoints) {
+      seeded[checkpoint.id] = {
+        Python: checkpoint.starterCode.Python,
+        Java: checkpoint.starterCode.Java,
+        "C++": checkpoint.starterCode["C++"]
+      };
+    }
+    return seeded;
+  });
+
+  const [output, setOutput] = useState("Press run on a checkpoint to execute code.");
+  const [verdict, setVerdict] = useState<"Ready" | "Running" | "Accepted" | "Wrong Answer" | "Error">("Ready");
+  const [runtime, setRuntime] = useState("-");
+  const [testResults, setTestResults] = useState<TestResult[]>([]);
+  const [runnerMeta, setRunnerMeta] = useState<RunnerMetaState>({
+    cacheStatus: "BYPASS",
+    queueMs: null,
+    rateLimit: null,
+    rateRemaining: null,
+    rateResetSec: null
+  });
+  const [completed, setCompleted] = useState<string[]>(() => {
+    if (typeof window === "undefined") {
+      return [];
+    }
+
+    try {
+      const raw = window.localStorage.getItem(progressKey(lesson.id));
+      if (!raw) {
+        return [];
+      }
+      const parsed = JSON.parse(raw) as string[];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const activeCheckpoint = useMemo(
+    () => lesson.checkpoints.find((checkpoint) => checkpoint.id === activeCheckpointId) || lesson.checkpoints[0],
+    [activeCheckpointId, lesson.checkpoints]
+  );
+
+  if (!activeCheckpoint) {
+    return (
+      <div className="glass rounded-3xl p-6 shadow-card">
+        No checkpoints found for this lesson.
+      </div>
+    );
+  }
+
+  const activeCode = codeByCheckpoint[activeCheckpoint.id]?.[language] || activeCheckpoint.starterCode[language];
+
+  const persistCompleted = (next: string[]) => {
+    setCompleted(next);
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem(progressKey(lesson.id), JSON.stringify(next));
+    }
+  };
+
+  const seekToCheckpoint = (checkpointId: string) => {
+    const checkpoint = lesson.checkpoints.find((entry) => entry.id === checkpointId);
+    if (!checkpoint) {
+      return;
+    }
+
+    setActiveCheckpointId(checkpointId);
+    if (videoRef.current) {
+      videoRef.current.currentTime = checkpoint.timestampSec;
+      videoRef.current.pause();
+    }
+  };
+
+  const runCheckpoint = async (action: "run" | "submit") => {
+    const code = activeCode.trim();
+    if (!code) {
+      setVerdict("Error");
+      setOutput("Code is empty.");
+      return;
+    }
+
+    const visibleTests = activeCheckpoint.tests
+      .filter((test) => !test.hidden)
+      .map((test) => ({ input: test.input, expected: test.expected, label: test.label }));
+
+    if (action === "run" && visibleTests.length === 0) {
+      setVerdict("Error");
+      setOutput("No visible tests on this checkpoint.");
+      return;
+    }
+
+    setVerdict("Running");
+    setOutput("Running...");
+    setTestResults(
+      action === "run"
+        ? visibleTests.map((test) => ({ label: test.label, status: "Pending", expected: test.expected }))
+        : [{ label: "Hidden tests", status: "Pending", hidden: true }]
+    );
+
+    const startedAt = performance.now();
+
+    try {
+      const response = await fetch("/api/execute", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          language,
+          code,
+          mode: action,
+          problemId: activeCheckpoint.problemId,
+          lessonId: lesson.id,
+          checkpointId: activeCheckpoint.id,
+          tests: action === "run" ? visibleTests : undefined
+        })
+      });
+
+      const payload = (await response.json()) as ExecuteResponse;
+
+      const headerCacheStatus = response.headers.get("x-runner-cache");
+      const cacheStatus: CacheStatus =
+        headerCacheStatus === "HIT" || headerCacheStatus === "MISS" || headerCacheStatus === "BYPASS"
+          ? headerCacheStatus
+          : payload.meta?.cacheStatus || "BYPASS";
+
+      setRunnerMeta({
+        cacheStatus,
+        queueMs: toNumber(response.headers.get("x-runner-queue-ms")) ?? payload.meta?.queueMs ?? null,
+        rateLimit:
+          toNumber(response.headers.get("x-ratelimit-limit")) ?? payload.meta?.rateLimit?.limit ?? null,
+        rateRemaining:
+          toNumber(response.headers.get("x-ratelimit-remaining")) ?? payload.meta?.rateLimit?.remaining ?? null,
+        rateResetSec:
+          toNumber(response.headers.get("x-ratelimit-reset")) ?? payload.meta?.rateLimit?.resetSec ?? null
+      });
+
+      if (!response.ok || payload.error) {
+        setVerdict("Error");
+        setOutput(payload.error || "Runner request failed.");
+        setRuntime("-");
+        return;
+      }
+
+      const mapped = payload.results.map((result) => {
+        const hasVerdict = typeof result.passed === "boolean";
+        return {
+          label: result.label,
+          status:
+            result.exitCode !== 0
+              ? "Error"
+              : hasVerdict
+                ? result.passed
+                  ? "Passed"
+                  : "Failed"
+                : "Ran",
+          output: result.stdout.trim(),
+          expected: result.expected,
+          hidden: result.hidden,
+          timeMs: result.timeMs,
+          diagnostic: result.diagnostic
+        } as TestResult;
+      });
+
+      setTestResults(mapped);
+
+      const hasError = mapped.some((item) => item.status === "Error");
+      const hasFailed = mapped.some((item) => item.status === "Failed");
+
+      if (hasError) {
+        setVerdict("Error");
+      } else if (hasFailed) {
+        setVerdict("Wrong Answer");
+      } else {
+        setVerdict("Accepted");
+      }
+
+      const totalRuntime = mapped.reduce((acc, item) => acc + (item.timeMs || 0), 0);
+      setRuntime(`${totalRuntime}ms`);
+      setOutput(
+        mapped[0]?.output || mapped[0]?.diagnostic || "Execution finished without output."
+      );
+
+      if (action === "submit" && !hasError && !hasFailed) {
+        const nextCompleted = Array.from(new Set([...completed, activeCheckpoint.id]));
+        persistCompleted(nextCompleted);
+      }
+
+      const requestRuntime = Math.max(1, Math.round(performance.now() - startedAt));
+      setRuntime(`${totalRuntime}ms (request ${requestRuntime}ms)`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Runner request failed.";
+      setVerdict("Error");
+      setOutput(message);
+      setRuntime("-");
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="glass rounded-3xl p-6 shadow-card">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div className="text-xs uppercase tracking-[0.2em] text-white/50">Interactive lesson</div>
+            <h2 className="mt-2 text-2xl font-semibold">{lesson.title}</h2>
+            <p className="mt-2 max-w-2xl text-sm text-white/70">{lesson.description}</p>
+          </div>
+          <div className="text-xs uppercase tracking-[0.2em] text-white/50">
+            {completed.length}/{lesson.checkpoints.length} checkpoints complete
+          </div>
+        </div>
+
+        <div className="mt-5 rounded-2xl border border-white/10 bg-black/40 p-2">
+          <video
+            ref={videoRef}
+            controls
+            className="h-[320px] w-full rounded-xl object-cover bg-black"
+            src={lesson.video.playbackUrl}
+            poster={lesson.video.posterUrl}
+            preload="metadata"
+          />
+        </div>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          {lesson.checkpoints.map((checkpoint) => {
+            const isActive = checkpoint.id === activeCheckpoint.id;
+            const isDone = completed.includes(checkpoint.id);
+            return (
+              <button
+                key={checkpoint.id}
+                type="button"
+                onClick={() => seekToCheckpoint(checkpoint.id)}
+                className={`rounded-full px-3 py-2 text-xs uppercase tracking-[0.2em] transition ${
+                  isActive
+                    ? "bg-electric text-ink"
+                    : isDone
+                      ? "border border-electric/50 text-electric"
+                      : "border border-white/20 text-white/60 hover:text-white"
+                }`}
+              >
+                {formatSeconds(checkpoint.timestampSec)} · {checkpoint.title}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="glass rounded-3xl p-6 shadow-card">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div className="text-xs uppercase tracking-[0.2em] text-white/50">Checkpoint</div>
+              <h3 className="mt-2 text-xl font-semibold">{activeCheckpoint.title}</h3>
+              <p className="mt-2 text-sm text-white/70">{activeCheckpoint.notes || "No notes."}</p>
+            </div>
+            <div className="flex gap-2">
+              {LANGUAGES.map((entry) => (
+                <button
+                  key={entry}
+                  type="button"
+                  onClick={() => setLanguage(entry)}
+                  className={`rounded-full px-3 py-1 text-xs uppercase tracking-[0.2em] ${
+                    language === entry
+                      ? "bg-electric text-ink"
+                      : "border border-white/20 text-white/60"
+                  }`}
+                >
+                  {entry}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <textarea
+            value={activeCode}
+            onChange={(event) => {
+              const value = event.target.value;
+              setCodeByCheckpoint((prev) => ({
+                ...prev,
+                [activeCheckpoint.id]: {
+                  ...(prev[activeCheckpoint.id] || {
+                    Python: activeCheckpoint.starterCode.Python,
+                    Java: activeCheckpoint.starterCode.Java,
+                    "C++": activeCheckpoint.starterCode["C++"]
+                  }),
+                  [language]: value
+                }
+              }));
+            }}
+            className="mt-4 h-[360px] w-full rounded-2xl border border-white/10 bg-black/50 p-4 font-mono text-xs text-white/85 outline-none focus:border-electric/60"
+          />
+
+          <div className="mt-4 grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => runCheckpoint("run")}
+              className="rounded-full bg-electric px-4 py-3 text-sm font-semibold text-ink shadow-glow transition hover:shadow-electric/40"
+            >
+              Run checkpoint
+            </button>
+            <button
+              type="button"
+              onClick={() => runCheckpoint("submit")}
+              className="rounded-full border border-electric/60 px-4 py-3 text-sm font-semibold text-electric transition hover:bg-electric/10"
+            >
+              Submit checkpoint
+            </button>
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          <div className="glass rounded-3xl p-5 shadow-card">
+            <div className="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-white/50">
+              <span>Output</span>
+              <span className="rounded-full bg-white/10 px-2 py-1 text-[10px] text-white/80">{verdict}</span>
+            </div>
+            <pre className="mt-3 whitespace-pre-wrap text-xs text-white/80">{output}</pre>
+            <div className="mt-3 text-[11px] uppercase tracking-[0.2em] text-white/40">Runtime: {runtime}</div>
+          </div>
+
+          <div className="glass rounded-3xl p-5 shadow-card text-xs text-white/70">
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">Cache</div>
+                <div className="mt-1">{runnerMeta.cacheStatus}</div>
+              </div>
+              <div>
+                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">Queue wait</div>
+                <div className="mt-1">{runnerMeta.queueMs !== null ? `${runnerMeta.queueMs}ms` : "-"}</div>
+              </div>
+              <div>
+                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">Rate budget</div>
+                <div className="mt-1">
+                  {runnerMeta.rateRemaining !== null && runnerMeta.rateLimit !== null
+                    ? `${runnerMeta.rateRemaining}/${runnerMeta.rateLimit}`
+                    : "-"}
+                </div>
+              </div>
+              <div>
+                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">Reset in</div>
+                <div className="mt-1">{runnerMeta.rateResetSec !== null ? `${runnerMeta.rateResetSec}s` : "-"}</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="glass rounded-3xl p-5 shadow-card">
+            <div className="text-xs uppercase tracking-[0.2em] text-white/50">Checkpoint tests</div>
+            <div className="mt-3 grid gap-3">
+              {testResults.length === 0 ? (
+                <div className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs text-white/60">
+                  No runs yet for this checkpoint.
+                </div>
+              ) : (
+                testResults.map((result, index) => (
+                  <div
+                    key={`${result.label}-${index}`}
+                    className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-xs"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">{result.label}</div>
+                      <span
+                        className={`rounded-full px-2 py-1 text-[10px] uppercase tracking-[0.2em] ${
+                          result.status === "Passed"
+                            ? "bg-electric text-ink"
+                            : result.status === "Failed"
+                              ? "bg-ember text-ink"
+                              : result.status === "Error"
+                                ? "bg-white/10 text-white"
+                                : "border border-white/20 text-white/60"
+                        }`}
+                      >
+                        {result.status}
+                      </span>
+                    </div>
+                    <div className="mt-2 text-white/70">
+                      {result.expected ? `Expected: ${result.expected}` : result.hidden ? "Hidden assertion" : "No expected output"}
+                    </div>
+                    {result.diagnostic ? (
+                      <div className="mt-1 text-[11px] text-white/50">{result.diagnostic}</div>
+                    ) : null}
+                    <div className="mt-1 text-[11px] text-white/50">{result.timeMs ? `${result.timeMs}ms` : "-"}</div>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

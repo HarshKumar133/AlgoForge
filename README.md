@@ -57,6 +57,38 @@ The execute API now includes:
 - `RUNNER_MAX_CONCURRENT`
 - `RUNNER_CACHE_TTL_MS`
 - `RUNNER_CACHE_MAX_ENTRIES`
+- `CATALOG_SYNC_TTL_MS`
+- `CATALOG_MAX_ITEMS`
+- `CATALOG_CODEFORCES_MAX_ITEMS`
+- `AI_MAX_TEXT_BYTES`
+- `AI_MAX_CODE_BYTES`
+- `AI_CACHE_TTL_MS`
+- `AI_CACHE_MAX_ENTRIES`
+- `NEXT_PUBLIC_DEFAULT_ROLE`
+
+## Problem Catalog + Lesson APIs
+
+This repo now includes milestone scaffolding for Scrimba-style DSA workflows:
+
+1. Unified problem catalog with adapters:
+   - Internal embedded problems
+   - Codeforces API sync (official API)
+   - LeetCode/GFG/CodeChef deep-link metadata entries
+2. Execution API supports `mode: run | submit` and optional `problemId`, `lessonId`, `checkpointId`.
+3. Lesson APIs:
+   - `GET/POST /api/lessons`
+   - `GET/PUT /api/lessons/:id`
+   - `GET/PUT /api/lessons/:id/checkpoints`
+4. AI safety-scaffold endpoints:
+   - `POST /api/ai/hints`
+   - `POST /api/ai/tests`
+
+## Teacher Mode Simulation
+
+- Authentication is intentionally not implemented yet.
+- Teacher UX is accessible through role simulation:
+  - Visit `/studio?role=teacher`
+  - Set default role with `NEXT_PUBLIC_DEFAULT_ROLE`
 
 ## Caching Strategy
 

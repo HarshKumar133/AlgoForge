@@ -1,1 +1,11 @@
-{"version":4,"routes":{"/problems/skyline-hikes":{},"/problems/budget-relay":{},"/problems/signal-relay":{},"/problems/time-capsule":{}},"dynamicRoutes":{"/problems/[slug]":{"dataRoute":null,"dataRouteRegex":null,"fallback":false,"fallbackRevalidate":false,"fallbackSourceRoute":"/problems/[slug]","routeRegex":"^\\/problems\\/([^/]+?)(?:\\/)?$","allowHeader":[]}},"notFoundRoutes":[],"preview":{"previewModeId":"3b3a7c25f1243bd75354ef884d7b14a3","previewModeSigningKey":"b4d120d06d801e8d22c8ec208ceb4c3833e782101b22d978abeec8519c35896b","previewModeEncryptionKey":"3a959eab325e2d25ecc204ba9039cc091e613d3d5c0ebc848c65388fcb232879"}}
+{
+  "version": 4,
+  "routes": {},
+  "dynamicRoutes": {},
+  "notFoundRoutes": [],
+  "preview": {
+    "previewModeId": "cd1bcee0fbb09bf0ea9d56da1add8dfa",
+    "previewModeSigningKey": "2455fedb7725edb156ecd6d9a3810872a691198b78d5585cb00a0e84cee5078f",
+    "previewModeEncryptionKey": "972256876b9b4b0f68c7f667d3be7e6c435f7647e23e3abe6dafba6d06ce0ccc"
+  }
+}

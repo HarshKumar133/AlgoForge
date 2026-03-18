@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
-import { events, problems } from "@/lib/data";
+import { events } from "@/lib/data";
+import { getProblemCatalogPage } from "@/lib/catalog/service";
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const recommended = await getProblemCatalogPage({ limit: 2, source: "internal" });
+
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-6 py-14">
       <div className="flex flex-wrap items-center justify-between gap-6">
@@ -64,9 +67,9 @@ export default function DashboardPage() {
       <div className="glass rounded-3xl p-6 shadow-card">
         <h2 className="text-2xl font-semibold">Recommended drills</h2>
         <div className="mt-5 grid gap-4 md:grid-cols-2">
-          {problems.slice(0, 2).map((problem) => (
+          {recommended.items.map((problem) => (
             <div
-              key={problem.title}
+              key={problem.id}
               className="rounded-2xl border border-white/10 bg-white/5 px-4 py-4 text-sm"
             >
               <div className="text-xs uppercase tracking-[0.2em] text-white/50">
@@ -74,7 +77,7 @@ export default function DashboardPage() {
               </div>
               <div className="mt-2 text-lg font-semibold text-white">{problem.title}</div>
               <p className="mt-2 text-white/70">
-                Focus: {problem.tag} · Estimated {problem.time}
+                Focus: {problem.topic} · Estimated {problem.timeEstimateMin} min
               </p>
               <Link href={`/problems/${problem.slug}`} className="mt-3 inline-flex text-electric">
                 Open runner →

@@ -22,6 +22,8 @@ export type RunnerResult = {
   stderr: string;
   exitCode: number | null;
   timeMs: number;
+  timedOut?: boolean;
+  signal?: string | null;
 };
 
 const DEFAULT_IMAGES: Record<RunnerLanguage, string> = {
@@ -124,12 +126,15 @@ async function runSingle({
       code?: number | null;
       signal?: string;
       message?: string;
+      killed?: boolean;
     };
     return {
       stdout: clampOutput(err.stdout ?? ""),
       stderr: clampOutput(err.stderr ?? err.message ?? "Runner error"),
       exitCode: err.code ?? null,
-      timeMs: timeoutMs
+      timeMs: timeoutMs,
+      timedOut: Boolean(err.killed || err.signal === "SIGTERM"),
+      signal: err.signal ?? null
     };
   } finally {
     await fs.rm(tempDir, { recursive: true, force: true });
