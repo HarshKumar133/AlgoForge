@@ -36,8 +36,8 @@ function extensionForLanguage(language: PremiumEditorLanguage): Extension {
 const premiumTheme = EditorView.theme(
   {
     "&": {
-      backgroundColor: "rgba(4, 8, 18, 0.74)",
-      color: "#e9eefb"
+      backgroundColor: "#000000",
+      color: "#d9d9eaff"
     },
     ".cm-content": {
       caretColor: "#9de7ff",
@@ -47,11 +47,12 @@ const premiumTheme = EditorView.theme(
       padding: "14px 12px 16px 12px"
     },
     ".cm-scroller": {
-      fontFamily: "inherit"
+      fontFamily: "inherit",
+      backgroundColor: "#000000"
     },
     ".cm-gutters": {
       border: "none",
-      backgroundColor: "rgba(255, 255, 255, 0.02)",
+      backgroundColor: "#000000",
       color: "rgba(159, 177, 209, 0.75)"
     },
     ".cm-activeLine": {

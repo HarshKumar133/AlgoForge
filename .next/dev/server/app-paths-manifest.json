@@ -1,8 +1,0 @@
-{
-  "/page": "app/page.js",
-  "/problems/[slug]/page": "app/problems/[slug]/page.js",
-  "/problems/page": "app/problems/page.js",
-  "/community/page": "app/community/page.js",
-  "/paths/page": "app/paths/page.js",
-  "/pricing/page": "app/pricing/page.js"
-}
